@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Chandra Prakash · Senior AI Product Manager</title>
-  <meta name="description" content="Chandra Prakash — Senior AI Product Manager building agentic AI, multimodal RAG and LLM evaluation. I build what I spec: open-source tools for AI, developers and markets.">
+  <meta name="description" content="Chandra Prakash — Senior AI Product Manager with 9+ years building agentic AI, multimodal RAG and LLM evaluation. I build what I spec: open-source tools for AI, developers and markets.">
   <meta name="theme-color" content="#0b0c10" media="(prefers-color-scheme: dark)">
   <meta name="theme-color" content="#f6f4ef" media="(prefers-color-scheme: light)">
   <meta property="og:title" content="Chandra Prakash · Senior AI Product Manager">
@@ -80,14 +80,14 @@
           <figcaption class="console__badge">Evals first, then launch</figcaption>
         </figure>
         <div class="hero__text">
-        <p class="eyebrow reveal"><span class="dot"></span> Senior AI PM · Laminar Group · San Francisco</p>
+        <p class="eyebrow reveal"><span class="dot"></span> Senior AI Product Manager · San Francisco, CA</p>
         <h1 class="hero__title reveal">
           I build AI products<br>
           <em>— and the tools</em> behind them.
         </h1>
         <p class="hero__lede reveal">
-          6+ years turning customer problems into 0→1 AI and data products: agentic systems,
-          multimodal RAG, evals and recommendation. I also build what I spec — everything below is
+          9+ years turning customer problems into 0→1 AI and data products: agentic AI,
+          multimodal RAG, evals and personalized recommendation. I also build what I spec — everything below is
           working, open-source software.
         </p>
         <div class="hero__cta reveal">
@@ -115,6 +115,21 @@
       </div>
     </section>
 
+    <!-- CLIENTS -->
+    <section class="clients" aria-labelledby="clientsTitle">
+      <div class="wrap">
+        <p class="clients__title reveal" id="clientsTitle">At Laminar, the AI I shipped served project teams delivering for</p>
+        <ul class="clients__row reveal">
+          <li><span class="clogo" style="--src:url(img/logos/amazon.svg)" role="img" aria-label="Amazon"></span><small>Data centers</small></li>
+          <li><span class="clogo" style="--src:url(img/logos/google.svg)" role="img" aria-label="Google"></span><small>Data centers</small></li>
+          <li><span class="clogo clogo--tall" style="--src:url(img/logos/rolls-royce.svg)" role="img" aria-label="Rolls-Royce"></span><small>Nuclear power</small></li>
+          <li><span class="clogo clogo--wide" style="--src:url(img/logos/balfour-beatty.svg)" role="img" aria-label="Balfour Beatty"></span><small>Infrastructure</small></li>
+          <li><span class="cword">EMICO</span><small>Engineering</small></li>
+          <li><span class="clogo clogo--wide" style="--src:url(img/logos/technip.svg)" role="img" aria-label="Technip"></span><small>Energy</small></li>
+        </ul>
+      </div>
+    </section>
+
     <!-- WORK -->
     <section class="section" id="work">
       <div class="wrap">
@@ -132,28 +147,45 @@
         </div>
 
         <div class="projects" id="projects">
-          <article class="card card--feature reveal" data-cat="dev">
-            <div class="card__visual v-facet" aria-hidden="true">
-              <div class="dev d1"></div><div class="dev d2"></div><div class="dev d3"></div><div class="dev d4"></div>
+          <!-- EVOO: spotlight -->
+          <article class="card card--spotlight reveal" data-cat="ai">
+            <div class="spot__media" aria-hidden="true">
+              <div class="spot__glow"></div>
+              <img class="spot__logo" src="img/logos/evoo.webp" width="96" height="96" alt="">
+              <div class="wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <p class="spot__demo"><span class="strike">um so let's meet tomorrow, no, day after tomorrow</span><span class="clean">Let's meet day after tomorrow.</span></p>
             </div>
-            <div class="card__body">
-              <div class="card__meta"><span class="tag">Developer tools</span><span class="lang">TypeScript · Electron</span></div>
-              <h3>facet</h3>
-              <p>See a site on 290+ phones, tablets and desktops at once, find layout bugs on each, and check pages from a CLI or AI agents via MCP.</p>
+            <div class="spot__body">
+              <div class="card__meta"><span class="tag">Flagship · AI &amp; agents</span><span class="lang">Swift · MLX · on-device</span></div>
+              <h3>EVOO</h3>
+              <p class="spot__lede">Free voice dictation for Mac that runs 100% on your Mac. Hold <kbd>fn</kbd>, speak, release — clean text appears in any app. No accounts, no cloud, no API keys.</p>
+              <div class="spot__model">
+                <span class="badge-new">Own model</span>
+                <p><strong>Evoo AI v1</strong> — Qwen3-0.6B that I fine-tuned on 43,000 dictations. On 300 it never saw, it gets almost <strong>2× as many exactly right</strong> as the stock model (78 vs 43), in ~0.3 s on an 8 GB M1.</p>
+              </div>
+              <dl class="spot__stats">
+                <div><dt>App downloads</dt><dd data-count="349" data-suffix="+">349+</dd></div>
+                <div><dt>Model downloads</dt><dd data-count="458" data-suffix="+">458+</dd></div>
+                <div><dt>Training dictations</dt><dd>43K</dd></div>
+                <div><dt>Languages</dt><dd data-count="25">25</dd></div>
+              </dl>
               <div class="card__links">
-                <a href="https://chndr-prksh.github.io/facet/" target="_blank" rel="noopener" class="link-live">Live site ↗</a>
-                <a href="https://github.com/chndr-prksh/facet" target="_blank" rel="noopener">Source</a>
+                <a href="https://chndr-prksh.github.io/evoo/" target="_blank" rel="noopener" class="link-live">Website ↗</a>
+                <a href="https://huggingface.co/e2chndr/evoo-ai-v1" target="_blank" rel="noopener">Model on Hugging Face</a>
+                <a href="https://github.com/chndr-prksh/evoo" target="_blank" rel="noopener">Source</a>
               </div>
             </div>
           </article>
 
+          <!-- MURMUR -->
           <article class="card card--feature reveal" data-cat="ai">
             <div class="card__visual v-murmur" aria-hidden="true">
               <canvas class="dots"></canvas>
+              <span class="v-chip">1,000,000 simulated people</span>
             </div>
             <div class="card__body">
-              <div class="card__meta"><span class="tag">AI &amp; agents</span><span class="lang">JavaScript · Claude</span></div>
-              <h3>murmur</h3>
+              <div class="card__meta"><span class="tag">Featured · AI &amp; agents</span><span class="lang">JavaScript · Claude</span></div>
+              <h3>MURMUR</h3>
               <p>Ask what happens next: news-grounded forecasts by Claude, with a one-million-person reaction simulation that runs entirely in your browser.</p>
               <div class="card__links">
                 <a href="https://chndr-prksh.github.io/murmur/" target="_blank" rel="noopener" class="link-live">Try it ↗</a>
@@ -162,26 +194,68 @@
             </div>
           </article>
 
+          <!-- ENTERPRISE AI CHAT AGENT -->
+          <article class="card card--feature reveal" data-cat="ai">
+            <div class="card__visual v-chat" aria-hidden="true">
+              <div class="bubble bubble--me">Summarise the delay risks in the March site reports.</div>
+              <div class="bubble bubble--ai">
+                <span class="typing"><i></i><i></i><i></i></span>
+                <span class="ai-text">3 risks found: steel delivery, crane permit, design RFI backlog.</span>
+                <span class="cites"><b>report-03.pdf</b><b>rfi-log.xlsx</b><b>site-photo.jpg</b></span>
+              </div>
+              <div class="agents"><span>LinkedIn agent</span><span>Ads agent</span><span>Blog agent</span></div>
+            </div>
+            <div class="card__body">
+              <div class="card__meta"><span class="tag">Featured · AI &amp; agents</span><span class="lang">TypeScript · RAG</span></div>
+              <h3>ENTERPRISE AI CHAT AGENT</h3>
+              <p>Enterprise-grade agent platform: RAG over your files, a file-search API and configurable multi-agent creation (LinkedIn, Google Ads, blog agents) for document analysis and content generation.</p>
+              <div class="card__links">
+                <a href="https://shape-ai-chat-286222700686.us-west1.run.app/" target="_blank" rel="noopener" class="link-live">Live app ↗</a>
+                <a href="https://github.com/chndr-prksh/Enterprise-AI-Chat-Agent" target="_blank" rel="noopener">Source</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- FACET (wide) -->
+          <article class="card card--wide reveal" data-cat="dev">
+            <div class="card__visual v-facet" aria-hidden="true">
+              <div class="dev d1"></div><div class="dev d2"></div><div class="dev d3"></div><div class="dev d4"></div>
+            </div>
+            <div class="card__body">
+              <div class="card__meta"><span class="tag">Developer tools</span><span class="lang">TypeScript · Electron</span></div>
+              <h3>FACET</h3>
+              <p>See a site on 290+ phones, tablets and desktops at once, find layout bugs on each, and check pages from a CLI or AI agents via MCP.</p>
+              <div class="card__links">
+                <a href="https://chndr-prksh.github.io/facet/" target="_blank" rel="noopener" class="link-live">Live site ↗</a>
+                <a href="https://github.com/chndr-prksh/facet" target="_blank" rel="noopener">Source</a>
+              </div>
+            </div>
+          </article>
+
           <article class="card reveal" data-cat="ai">
             <div class="card__meta"><span class="tag">AI &amp; agents</span><span class="lang">Evals · CI</span></div>
-            <h3>shipgate</h3>
+            <h3>SHIPGATE</h3>
             <p>Define "good" before shipping. A tiny go/no-go eval harness that scores an AI feature against a quality bar and returns GO / NO-GO with a CI exit code.</p>
             <div class="card__links"><a href="https://github.com/chndr-prksh/shipgate" target="_blank" rel="noopener">Source</a></div>
           </article>
 
           <article class="card reveal" data-cat="ai">
-            <div class="card__meta"><span class="tag">AI &amp; agents</span><span class="lang">Swift · on-device</span></div>
-            <h3>evoo</h3>
-            <p>Free voice dictation for Mac that runs 100% on your Mac. Hold fn, speak, release.</p>
-            <div class="card__links">
-              <a href="https://chndr-prksh.github.io/evoo/" target="_blank" rel="noopener" class="link-live">Website ↗</a>
-              <a href="https://github.com/chndr-prksh/evoo" target="_blank" rel="noopener">Source</a>
-            </div>
+            <div class="card__meta"><span class="tag">AI &amp; agents</span><span class="lang">TypeScript · multimodal</span></div>
+            <h3>LOOKOUT ASSIST</h3>
+            <p>A multimodal "point-and-understand" assistant for unfamiliar objects, appliance panels, foreign-language road signs and software crashes.</p>
+            <div class="card__links"><a href="https://github.com/chndr-prksh/Lookout-Assist" target="_blank" rel="noopener">Source</a></div>
+          </article>
+
+          <article class="card reveal" data-cat="ai">
+            <div class="card__meta"><span class="tag">AI &amp; agents</span><span class="lang">TypeScript · Gemini</span></div>
+            <h3>AD INTEL FOR LINKEDIN</h3>
+            <p>Crawls the LinkedIn Ad Library, enriches creatives with Gemini and generates brand and competitor dashboards.</p>
+            <div class="card__links"><a href="https://github.com/chndr-prksh/Ad-Intel-LinkedIn-" target="_blank" rel="noopener">Source</a></div>
           </article>
 
           <article class="card reveal" data-cat="markets">
             <div class="card__meta"><span class="tag">Markets &amp; data</span><span class="lang">Python · Actions</span></div>
-            <h3>ledgerline</h3>
+            <h3>LEDGERLINE</h3>
             <p>Daily rule-based buy / exit / sell signals for liquid US and NSE stocks, with an open method, an honest backtest and a public append-only log.</p>
             <div class="card__links">
               <a href="https://chndr-prksh.github.io/ledgerline/" target="_blank" rel="noopener" class="link-live">Live site ↗</a>
@@ -189,9 +263,9 @@
             </div>
           </article>
 
-          <article class="card reveal" data-cat="markets">
+          <article class="card card--half reveal" data-cat="markets">
             <div class="card__meta"><span class="tag">Markets &amp; data</span><span class="lang">TypeScript</span></div>
-            <h3>pigeonai</h3>
+            <h3>PIGEONAI</h3>
             <p>Open-source NSE stock scanner and charting site with 53 scans on split- and bonus-adjusted end-of-day data.</p>
             <div class="card__links">
               <a href="https://chndr-prksh.github.io/pigeonai/" target="_blank" rel="noopener" class="link-live">Live site ↗</a>
@@ -199,40 +273,9 @@
             </div>
           </article>
 
-          <article class="card reveal" data-cat="ai">
-            <div class="card__meta"><span class="tag">AI &amp; agents</span><span class="lang">TypeScript · RAG</span></div>
-            <h3>Enterprise AI Chat Agent</h3>
-            <p>Agent platform with RAG, a file-search API and configurable multi-agent creation for document analysis and content generation.</p>
-            <div class="card__links">
-              <a href="https://shape-ai-chat-286222700686.us-west1.run.app/" target="_blank" rel="noopener" class="link-live">Live app ↗</a>
-              <a href="https://github.com/chndr-prksh/Enterprise-AI-Chat-Agent" target="_blank" rel="noopener">Source</a>
-            </div>
-          </article>
-
-          <article class="card reveal" data-cat="ai">
-            <div class="card__meta"><span class="tag">AI &amp; agents</span><span class="lang">TypeScript · multimodal</span></div>
-            <h3>Lookout Assist</h3>
-            <p>A multimodal "point-and-understand" assistant for unfamiliar objects, appliance panels, foreign-language road signs and software crashes.</p>
-            <div class="card__links"><a href="https://github.com/chndr-prksh/Lookout-Assist" target="_blank" rel="noopener">Source</a></div>
-          </article>
-
-          <article class="card reveal" data-cat="ai">
-            <div class="card__meta"><span class="tag">AI &amp; agents</span><span class="lang">TypeScript · Gemini</span></div>
-            <h3>Ad Intel for LinkedIn</h3>
-            <p>Crawls the LinkedIn Ad Library, enriches creatives with Gemini and generates brand and competitor dashboards.</p>
-            <div class="card__links"><a href="https://github.com/chndr-prksh/Ad-Intel-LinkedIn-" target="_blank" rel="noopener">Source</a></div>
-          </article>
-
-          <article class="card reveal" data-cat="markets">
-            <div class="card__meta"><span class="tag">Markets &amp; data</span><span class="lang">Python · scraper</span></div>
-            <h3>pm-jobs-usa</h3>
-            <p>Product manager openings in the USA from 60+ company career boards, refreshed automatically every 24 hours.</p>
-            <div class="card__links"><a href="https://github.com/chndr-prksh/pm-jobs-usa" target="_blank" rel="noopener">Source</a></div>
-          </article>
-
-          <article class="card reveal" data-cat="markets">
+          <article class="card card--half reveal" data-cat="markets">
             <div class="card__meta"><span class="tag">Markets &amp; data</span><span class="lang">Python · Sheets</span></div>
-            <h3>US Stock Scanner</h3>
+            <h3>US STOCK SCANNER</h3>
             <p>Computes technical indicators for NYSE and NASDAQ stocks and publishes the results to Google Sheets.</p>
             <div class="card__links"><a href="https://github.com/chndr-prksh/US-Stock-Scanner" target="_blank" rel="noopener">Source</a></div>
           </article>
@@ -251,39 +294,52 @@
 
         <ol class="timeline">
           <li class="role reveal">
-            <div class="role__when"><span>Dec 2023 — Present</span><span class="role__where">San Francisco, CA</span></div>
+            <div class="role__when">
+              <div class="role__logos">
+                <span class="logo-tile"><img src="img/logos/laminar.webp" width="64" height="64" alt="Laminar Projects logo"></span>
+                <span class="logo-tile logo-tile--sm"><img src="img/logos/shape.webp" width="64" height="64" alt="Shape logo"></span>
+              </div>
+              <span>Dec 2023 — Jul 2026</span><span class="role__where">San Francisco, CA</span>
+            </div>
             <div class="role__body">
               <h3>Senior AI Product Manager <span class="at">@ Laminar Group</span></h3>
-              <p class="role__ctx">Enterprise SaaS · work-management platform for 100+ enterprises managing $10B+ in annual project value</p>
+              <p class="role__ctx">Enterprise SaaS · <a href="https://www.laminarprojects.com" target="_blank" rel="noopener">Laminar Projects</a> &amp; <a href="https://www.shape.construction" target="_blank" rel="noopener">Shape</a>, a work-management platform for 100+ enterprises managing $10B+ in annual project value</p>
               <ul>
-                <li>Own the AI product portfolio; launched packaged AI tiers that drove <strong>$3M in incremental ARR</strong>.</li>
-                <li>Led 0→1 multi-agent solutions that turn documents, images, chats, forms and tables into grounded outputs — with autonomy boundaries, tool permissions and confidence-based escalation, reaching <strong>&gt;80% task completion</strong> and near-zero critical incidents.</li>
-                <li>Raised AI answer acceptance from <strong>61% to 84%</strong> by turning failure patterns into evals: golden datasets, human-calibrated LLM-as-judge, regression gates and human-in-the-loop review.</li>
-                <li>Tuned quality, latency and inference cost via model selection, complexity-based routing and caching; set quality SLOs and cost-per-task economics across 100+ tenants.</li>
+                <li>Owned the AI product portfolio: identified high-value AI workflows, shaped strategy and monetization, and launched packaged AI tiers that drove <strong>$3M in incremental ARR</strong>.</li>
+                <li>Led 0→1 multi-agent solutions that synthesize documents, images, chats, forms and tables into grounded, actionable outputs — with autonomy boundaries, tool permissions and confidence-based escalation, reaching <strong>&gt;80% task completion</strong> and near-zero critical incidents.</li>
+                <li>Raised AI answer acceptance from <strong>61% to 84%</strong> by turning customer feedback and failure patterns into eval sets: golden datasets, human-calibrated LLM-as-judge, regression gates and human-in-the-loop review.</li>
+                <li>Treated quality, latency and inference cost as core product trade-offs — model selection, complexity-based routing, caching — and set quality SLOs and cost-per-task economics for deployment across 100+ enterprise tenants.</li>
               </ul>
             </div>
           </li>
           <li class="role reveal">
-            <div class="role__when"><span>Apr 2021 — Dec 2023</span><span class="role__where">Bangalore, India</span></div>
+            <div class="role__when">
+              <div class="role__logos"><span class="logo-tile logo-tile--light"><img src="img/logos/trinkerr.svg" width="64" height="64" alt="Trinkerr logo"></span></div>
+              <span>Apr 2021 — Dec 2023</span><span class="role__where">Bangalore, India</span>
+            </div>
             <div class="role__body">
-              <h3>Product Manager <span class="at">@ Trinkerr</span></h3>
-              <p class="role__ctx">Social network for the trading community</p>
+              <h3>Technical Product Manager <span class="at">@ Trinkerr</span></h3>
+              <p class="role__ctx">Fintech · Accel-backed, Series A · 1M+ users · a social network for the trading community</p>
               <ul>
-                <li>Shaped strategy and launch through 100+ customer interviews, competitive and regulatory research, and a beta to validate product-market fit.</li>
-                <li>Moved the feed from chronological to personalized ranking with data science — <strong>+15% session duration</strong>, <strong>+12% retention</strong>.</li>
-                <li>Designed creator incentives and reputation mechanics — <strong>+31% creator participation</strong>.</li>
-                <li>Ran continuous A/B tests on media previews and thread nesting — <strong>+22% engagement</strong>.</li>
+                <li>Shaped strategy and launch through 100+ customer interviews, competitive analysis and regulatory research, validating product-market fit with a beta before full rollout.</li>
+                <li>Moved the feed from chronological to algorithmic personalization — defined ranking objectives, prioritized behavioral signals and ran ranking experiments with data science: <strong>+15% DAU session duration</strong>, <strong>+12% retention</strong>.</li>
+                <li>Designed the creator growth roadmap with incentive and reputation mechanics — <strong>+31% creator participation</strong>.</li>
+                <li>Championed continuous A/B testing and iterative UX (media previews, thread nesting) — <strong>+22% engagement</strong> in likes, reposts and replies.</li>
               </ul>
             </div>
           </li>
           <li class="role reveal">
-            <div class="role__when"><span>Jul 2017 — Mar 2021</span><span class="role__where">Bangalore, India</span></div>
+            <div class="role__when">
+              <div class="role__logos"><span class="logo-tile logo-tile--mono" aria-label="Inveskia Trading" role="img"><b>IT</b></span></div>
+              <span>Jul 2017 — Mar 2021</span><span class="role__where">Bangalore, India</span>
+            </div>
             <div class="role__body">
               <h3>Co-Founder, Head of Product &amp; Tech <span class="at">@ Inveskia Trading</span></h3>
-              <p class="role__ctx">Analytics platform for stocks, futures &amp; options</p>
+              <p class="role__ctx">Fintech · <a href="https://inveskia.com" target="_blank" rel="noopener">analytics platform</a> for stocks, futures &amp; options</p>
               <ul>
-                <li>Built and monetized the platform from 0→1 to <strong>$60K ARR</strong> in premium subscriptions.</li>
-                <li>Shipped stock and options scanners, portfolio tracking, watchlists and screening tools that consolidated trader workflows into one product.</li>
+                <li>Built and monetized the stock analytics platform from 0→1 to <strong>$60K ARR</strong> in premium subscriptions.</li>
+                <li>Led strategy and development of stock and options scanners, portfolio tracking, watchlists and market-screening tools, consolidating multiple trading workflows into one platform.</li>
+                <li>Designed end-to-end trader workflows for stock discovery, technical analysis and options research.</li>
               </ul>
             </div>
           </li>
@@ -300,26 +356,45 @@
           <p class="section__sub">I combine customer discovery, strategy and experimentation with hands-on technical execution — so specs come with prototypes, and evals come before launch.</p>
         </div>
 
-        <div class="about__grid">
-          <div class="panel reveal">
-            <h3 class="panel__title">Education</h3>
-            <ul class="edu">
-              <li><span class="edu__deg">MS, Business Analytics</span><span class="edu__school">Foster School of Business, University of Washington</span><span class="edu__yr">Expected 2027</span></li>
-              <li><span class="edu__deg">Professional Degree, Product Management</span><span class="edu__school">Indian School of Business, Hyderabad</span><span class="edu__yr">2023</span></li>
-              <li><span class="edu__deg">BSc, Economics &amp; Mathematics</span><span class="edu__school">University of Delhi</span><span class="edu__yr">2017</span></li>
-            </ul>
-          </div>
-
-          <div class="panel reveal">
-            <h3 class="panel__title">Toolkit</h3>
-            <div class="skills">
-              <p class="skills__label">Product</p>
-              <ul class="pills"><li>0→1</li><li>Discovery</li><li>Roadmapping</li><li>A/B testing</li><li>UX research</li><li>Go-to-market</li><li>Competitive analysis</li><li>Stakeholder management</li></ul>
-              <p class="skills__label">AI</p>
-              <ul class="pills"><li>LLM agents</li><li>RAG architecture</li><li>Evals</li><li>Guardrails</li><li>Fallback strategies</li><li>Prompt engineering</li><li>Conversational AI</li><li>ASR</li><li>LangChain</li></ul>
-              <p class="skills__label">Tools</p>
-              <ul class="pills"><li>Claude Code</li><li>Cursor</li><li>Gemini</li><li>n8n</li><li>LangSmith</li><li>Python</li><li>SQL</li><li>Figma</li><li>Tableau</li></ul>
+        <div class="edu-cards">
+          <article class="edu-card reveal">
+            <div class="edu-card__img"><img src="img/edu/foster.webp" width="900" height="508" alt="PACCAR Hall, Foster School of Business, University of Washington" loading="lazy"></div>
+            <span class="edu-card__logo"><img src="img/edu/uw.svg" width="60" height="42" alt="University of Washington logo"></span>
+            <div class="edu-card__body">
+              <span class="edu-card__yr">Expected 2027</span>
+              <h3>MS, Business Analytics</h3>
+              <p>Foster School of Business, University of Washington · Seattle, WA</p>
             </div>
+          </article>
+          <article class="edu-card reveal">
+            <div class="edu-card__img"><img src="img/edu/isb.webp" width="800" height="600" alt="Indian School of Business campus, Hyderabad" loading="lazy"></div>
+            <span class="edu-card__logo edu-card__logo--wide"><img src="img/edu/isb-logo.webp" width="110" height="50" alt="Indian School of Business logo"></span>
+            <div class="edu-card__body">
+              <span class="edu-card__yr">2023</span>
+              <h3>Professional Degree, Product Management</h3>
+              <p>Indian School of Business · Hyderabad, India</p>
+            </div>
+          </article>
+          <article class="edu-card reveal">
+            <div class="edu-card__img"><img src="img/edu/du.webp" width="500" height="375" alt="University of Delhi, Arts Faculty building" loading="lazy"></div>
+            <span class="edu-card__logo"><img src="img/edu/du-logo.webp" width="50" height="50" alt="University of Delhi logo"></span>
+            <div class="edu-card__body">
+              <span class="edu-card__yr">2017</span>
+              <h3>BSc, Economics &amp; Mathematics</h3>
+              <p>University of Delhi · New Delhi, India</p>
+            </div>
+          </article>
+        </div>
+
+        <div class="panel reveal">
+          <h3 class="panel__title">Toolkit</h3>
+          <div class="skills">
+            <div><p class="skills__label">Product</p>
+            <ul class="pills"><li>Roadmapping</li><li>Discovery</li><li>0→1</li><li>Scaling</li><li>MVP</li><li>A/B testing</li><li>Experimentation</li><li>UX research</li><li>Market research</li><li>Competitive analysis</li><li>Go-to-market</li><li>Stakeholder management</li><li>Agile</li></ul></div>
+            <div><p class="skills__label">AI</p>
+            <ul class="pills"><li>LLM agents</li><li>Guardrails</li><li>Fallback strategies</li><li>Model evaluation &amp; evals</li><li>Conversational AI</li><li>RAG architecture</li><li>Prompt engineering</li><li>ASR / voice-to-text</li><li>ETL architecture</li><li>LangChain</li></ul></div>
+            <div><p class="skills__label">Tools</p>
+            <ul class="pills"><li>Claude Code</li><li>Cursor</li><li>Gemini</li><li>n8n</li><li>LangSmith</li><li>LibreChat</li><li>Figma</li><li>Tableau</li><li>SQL</li><li>Python</li><li>GitHub</li><li>Jira</li><li>Notion</li></ul></div>
           </div>
         </div>
       </div>
@@ -331,10 +406,11 @@
         <div class="contact__card reveal">
           <p class="kicker">04 — Contact</p>
           <h2>Building something with AI?<br><em>Let's talk.</em></h2>
-          <p>The best way to reach me is on LinkedIn.</p>
+          <p>Email me or reach out on LinkedIn.</p>
           <div class="hero__cta">
-            <a class="btn btn--primary" href="https://www.linkedin.com/in/chndrprksh/" target="_blank" rel="noopener">Message on LinkedIn ↗</a>
-            <a class="btn btn--ghost" href="https://github.com/chndr-prksh" target="_blank" rel="noopener">Follow on GitHub</a>
+            <a class="btn btn--primary" href="mailto:e2chndr@gmail.com">e2chndr@gmail.com</a>
+            <a class="btn btn--ghost" href="https://www.linkedin.com/in/chndrprksh/" target="_blank" rel="noopener">LinkedIn ↗</a>
+            <a class="btn btn--ghost" href="https://github.com/chndr-prksh" target="_blank" rel="noopener">GitHub</a>
           </div>
         </div>
       </div>
@@ -344,7 +420,7 @@
   <footer class="footer">
     <div class="wrap footer__inner">
       <span>© <span id="year">2026</span> Chandra Prakash</span>
-      <span>Hand-built, hosted on GitHub Pages.</span>
+      <span class="credits">Campus photos via Wikimedia Commons: <a href="https://commons.wikimedia.org/wiki/File:Paccar_Hall.jpg" target="_blank" rel="noopener">PACCAR Hall</a> by Sonic3KMaster (CC BY-SA 3.0), <a href="https://commons.wikimedia.org/wiki/File:Indian_School_of_Business_Hyderabad_Campus.jpg" target="_blank" rel="noopener">ISB campus</a> by Telugu abbayi (CC BY-SA 4.0), <a href="https://commons.wikimedia.org/wiki/File:Delhiuni.jpg" target="_blank" rel="noopener">University of Delhi</a> (public domain). Logos are trademarks of their owners.</span>
       <a href="#top">Back to top ↑</a>
     </div>
   </footer>
