@@ -120,6 +120,118 @@
     });
   });
 
+  /* Hero console: cycles through demo runs of my own tools */
+  var body = document.getElementById('consoleBody');
+  if (body) {
+    var RUNS = [
+      {
+        lines: [
+          ['cmd', 'shipgate run answer-quality --bar quality.yaml'],
+          ['dim', 'loading golden set + human-calibrated judge…'],
+          ['row', 'answer acceptance', '84%', '≥ 80%'],
+          ['row', 'agent task completion', '>80%', '≥ 80%'],
+          ['row', 'critical incidents', '0', '= 0'],
+          ['row', 'regression vs. main', 'none', 'none']
+        ],
+        verdict: 'GO · exit 0',
+        note: 'Define "good" before you ship.'
+      },
+      {
+        lines: [
+          ['cmd', 'facet audit chndr-prksh.github.io --devices all'],
+          ['dim', 'rendering on 290+ phones, tablets, desktops…'],
+          ['row', 'horizontal overflow', '0', '= 0'],
+          ['row', 'tap targets', 'pass', 'pass'],
+          ['row', 'text clipping', '0', '= 0'],
+          ['row', 'light + dark', 'pass', 'pass']
+        ],
+        verdict: 'PASS',
+        note: 'One page, every screen. CLI + MCP for agents.'
+      },
+      {
+        lines: [
+          ['cmd', 'ledgerline signals --markets US,NSE'],
+          ['dim', 'free EOD data · open, rule-based method'],
+          ['row', 'universe', 'liquid US + NSE', ''],
+          ['row', 'signals', 'buy · exit · sell', ''],
+          ['row', 'backtest', 'published', ''],
+          ['row', 'signal log', 'append-only', '']
+        ],
+        verdict: 'PUBLISHED',
+        note: 'Signals on the record. Not financial advice.'
+      }
+    ];
+    var tabs = document.querySelectorAll('.console__tabs button');
+    var verdict = document.getElementById('verdict');
+    var note = document.getElementById('consoleNote');
+    var bar = document.getElementById('consoleProgress');
+    var timers = [], cur = 0, visible = true, HOLD = 3600;
+
+    function esc(t) { return t.replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
+    function pad(t, n) { while (t.length < n) t += ' '; return t; }
+    function lineHtml(l) {
+      if (l[0] === 'row') {
+        var mark = l[3] ? '<span class="ok">✓</span> <span class="dim">' + esc(l[3]) + '</span>' : '<span class="ok">✓</span>';
+        return '<span class="ln">' + esc(pad(l[1], 22)) + '<span class="val">' + esc(pad(l[2], 8)) + '</span> ' + mark + '</span>';
+      }
+      return '<span class="ln ' + l[0] + '">' + esc(l[1]) + '</span>';
+    }
+    function clear() { timers.forEach(clearTimeout); timers = []; }
+    function later(fn, ms) { timers.push(setTimeout(fn, ms)); }
+    function setTab(i) {
+      tabs.forEach(function (t, j) {
+        t.classList.toggle('is-active', i === j);
+        t.setAttribute('aria-selected', String(i === j));
+      });
+    }
+    function show(i, animate) {
+      clear(); cur = i; setTab(i);
+      var run = RUNS[i];
+      note.textContent = run.note;
+      verdict.classList.remove('is-go'); verdict.textContent = 'running…';
+      bar.style.transition = 'none'; bar.style.width = '0';
+      if (!animate) {
+        body.innerHTML = run.lines.map(lineHtml).join('');
+        verdict.textContent = run.verdict; verdict.classList.add('is-go');
+        return;
+      }
+      var cmd = run.lines[0][1], html = '', k = 0;
+      body.innerHTML = '<span class="ln cmd"></span>';
+      var cmdEl = body.firstChild;
+      (function type() {
+        if (k <= cmd.length) {
+          cmdEl.innerHTML = esc(cmd.slice(0, k)) + '<span class="caret"></span>';
+          k++; later(type, 22 + Math.random() * 30);
+          return;
+        }
+        cmdEl.textContent = cmd;
+        html = body.innerHTML;
+        run.lines.slice(1).forEach(function (l, n) {
+          later(function () { html += lineHtml(l); body.innerHTML = html + '<span class="caret"></span>'; }, 300 + n * 380);
+        });
+        var done = 300 + (run.lines.length - 1) * 380 + 250;
+        later(function () {
+          body.innerHTML = html;
+          verdict.textContent = run.verdict; verdict.classList.add('is-go');
+          requestAnimationFrame(function () {
+            bar.style.transition = 'width ' + HOLD + 'ms linear'; bar.style.width = '100%';
+          });
+        }, done);
+        later(function () { if (visible) show((cur + 1) % RUNS.length, true); }, done + HOLD);
+      })();
+    }
+    tabs.forEach(function (t, i) { t.addEventListener('click', function () { show(i, !reduce); }); });
+    if (reduce || !('IntersectionObserver' in window)) show(0, false);
+    else {
+      show(0, true);
+      new IntersectionObserver(function (en) {
+        var was = visible; visible = en[0].isIntersecting;
+        if (visible && !was) show(cur, true);
+        if (!visible) clear();
+      }).observe(body);
+    }
+  }
+
   /* murmur card: drifting crowd of dots that "react" in waves */
   var canvas = document.querySelector('.v-murmur canvas');
   if (canvas && canvas.getContext) {

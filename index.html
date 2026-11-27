@@ -30,7 +30,7 @@
   <header class="nav" id="nav">
     <div class="nav__inner">
       <a class="brand" href="#top" aria-label="Chandra Prakash, home">
-        <span class="brand__mark">CP</span>
+        <span class="brand__mark"><img src="img/avatar.webp" width="80" height="80" alt=""></span>
         <span class="brand__name">Chandra Prakash</span>
       </a>
       <nav class="nav__links" id="navLinks" aria-label="Primary">
@@ -60,14 +60,24 @@
       </div>
       <div class="wrap hero__inner">
         <div class="hero__grid">
-        <figure class="portrait reveal">
-          <div class="portrait__frame">
-            <picture>
-              <source srcset="img/chandra.webp" type="image/webp">
-              <img src="img/chandra.jpg" width="800" height="997" alt="Portrait of Chandra Prakash" fetchpriority="high">
-            </picture>
+        <figure class="console reveal" aria-label="Demo: how I define good before shipping">
+          <div class="console__bar">
+            <span class="console__lights" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="console__title">~/build-in-public</span>
+            <span class="console__live"><span class="dot"></span> demo</span>
           </div>
-          <figcaption class="portrait__badge"><span class="dot"></span> Building in public</figcaption>
+          <div class="console__tabs" role="tablist" aria-label="Demo runs">
+            <button role="tab" class="is-active" data-run="0">shipgate</button>
+            <button role="tab" data-run="1">facet</button>
+            <button role="tab" data-run="2">ledgerline</button>
+          </div>
+          <pre class="console__body" id="consoleBody" aria-live="off"></pre>
+          <div class="console__foot">
+            <span class="verdict" id="verdict">…</span>
+            <span class="console__note" id="consoleNote">Define "good" before you ship.</span>
+          </div>
+          <div class="console__progress" aria-hidden="true"><span id="consoleProgress"></span></div>
+          <figcaption class="console__badge">Evals first, then launch</figcaption>
         </figure>
         <div class="hero__text">
         <p class="eyebrow reveal"><span class="dot"></span> Senior AI PM · Laminar Group · San Francisco</p>
