@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Chandra Prakash · Senior AI Product Manager</title>
-  <meta name="description" content="Chandra Prakash — Senior AI Product Manager with 9+ years building agentic AI, multimodal RAG and LLM evaluation. I build what I spec: open-source tools for AI, developers and markets.">
+  <meta name="description" content="Chandra Prakash — Senior AI Product Manager with 9+ years building agentic AI, multimodal RAG and LLM evaluation. Case studies of enterprise AI agents, plus open-source tools I build in public.">
   <meta name="theme-color" content="#0b0c10" media="(prefers-color-scheme: dark)">
   <meta name="theme-color" content="#f6f4ef" media="(prefers-color-scheme: light)">
   <meta property="og:title" content="Chandra Prakash · Senior AI Product Manager">
@@ -16,7 +16,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=4">
+  <link rel="stylesheet" href="styles.css?v=7">
+  <link rel="stylesheet" href="case.css?v=10">
   <script>
     (function () {
       var t = localStorage.getItem('theme');
@@ -34,7 +35,8 @@
         <span class="brand__name">Chandra Prakash</span>
       </a>
       <nav class="nav__links" id="navLinks" aria-label="Primary">
-        <a href="#work">Work</a>
+        <a href="#cases">Case studies</a>
+        <a href="#work">Projects</a>
         <a href="#experience">Experience</a>
         <a href="#about">About</a>
         <a href="#contact">Contact</a>
@@ -89,7 +91,7 @@
           9+ years shipping 0→1 AI products — agents, multimodal RAG and evals. I also build what I spec.
         </p>
         <div class="hero__cta reveal">
-          <a class="btn btn--primary" href="#work">See the work
+          <a class="btn btn--primary" href="#cases">Read case studies
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
           </a>
           <a class="btn btn--ghost" href="https://www.linkedin.com/in/chndrprksh/" target="_blank" rel="noopener">LinkedIn</a>
@@ -131,12 +133,119 @@
       </div>
           </section>
 
+    <!-- CASE STUDIES -->
+    <section class="section" id="cases">
+      <div class="wrap">
+        <div class="section__head reveal">
+          <p class="kicker">01 — Case studies</p>
+          <h2>Products I led, <em>and how I thought about them</em></h2>
+          <p class="section__sub">Each one runs from the first signal to measured impact: discovery, options, trade-offs, design, evals and launch.</p>
+        </div>
+        <div class="how reveal" aria-label="How I work">
+          <div><i>01</i><b>Signal</b><span>Where the problem showed up</span></div>
+          <div><i>02</i><b>Discovery</b><span>Users, data, constraints</span></div>
+          <div><i>03</i><b>Framing</b><span>The real problem, restated</span></div>
+          <div><i>04</i><b>The bet</b><span>Options and trade-offs</span></div>
+          <div><i>05</i><b>Build + evals</b><span>Define “good” first</span></div>
+          <div><i>06</i><b>Launch</b><span>Staged, measured</span></div>
+        </div>
+        <div class="cases" style="margin-top:18px">
+          <article class="case-card case-card--lead reveal">
+            <div class="case-card__art" aria-hidden="true"><div class="screen" style="right:22px"><div class="s-bar"><span class="lights"><i></i><i></i><i></i></span><span class="url">Agent Studio › Delay early-warning</span></div>
+  <div class="s-app no-side" style="min-height:0;grid-template-columns:minmax(0,1fr) 190px">
+    <div class="s-main" style="padding:12px"><div class="s-canvas" style="min-height:0;padding:12px">
+      <div class="s-step"><span class="ic" style="background:#7b8496">ON</span><div><b>Daily report submitted</b><span>trigger</span></div><span class="s-pill">event</span></div><div class="s-link"></div>
+      <div class="s-step"><span class="ic" style="background:#2f5bea">RD</span><div><b>Diaries, issues, weather</b><span>permission-scoped</span></div><span class="s-pill brand">read</span></div><div class="s-link"></div>
+      <div class="s-step"><span class="ic" style="background:#8b5cf6">AI</span><div><b>Link events to schedule</b><span>routed by complexity</span></div><span class="s-pill">reason</span></div><div class="s-link"></div>
+      <div class="s-step sel"><span class="ic" style="background:#b25e09">WR</span><div><b>Create early-warning</b><span>Change Tracker</span></div><span class="s-pill warn">approval</span></div>
+    </div></div>
+    <div class="s-panel" style="gap:10px">
+      <div><span class="s-lbl">Autonomy</span><div class="s-seg"><span>Suggest</span><span class="on">Approve</span><span>Act</span></div></div>
+      <div><span class="s-lbl">Policies</span><div style="display:flex;gap:4px;flex-wrap:wrap"><span class="s-pill brand">No rates to subs</span><span class="s-pill brand">Cite facts</span></div></div>
+      <div class="s-card"><span class="s-lbl">Release gate</span><div class="s-row"><span>Golden set</span><span class="s-pill ok sdot">91%</span></div></div>
+    </div></div></div></div>
+            <div class="case-card__body">
+              <p class="case-card__meta"><img src="img/logos/laminar.webp" alt="" width="22" height="22">Laminar · Flagship</p>
+              <h3>Enterprise AI Agent Platform</h3>
+              <p>A 0→1 platform that lets 100+ enterprises build purpose-built agents on their own project data. I owned it end to end: data pipeline, agent builder, security and governance, Policy Studio, evals and monitoring.</p>
+              <div class="res"><div><b>$3M</b><span>incremental ARR</span></div><div><b>&gt;80%</b><span>task completion</span></div><div><b>61→84%</b><span>answer acceptance</span></div></div>
+              <div class="tags"><span>Agents</span><span>Governance</span><span>Evals</span><span>Platform</span></div>
+              <span class="go">Read the case study</span>
+            </div>
+            <a class="cover" href="work/agent-platform/" aria-label="Read the case study: Enterprise AI Agent Platform"></a>
+          </article>
+          <article class="case-card case-card--half reveal">
+            <div class="case-card__art" aria-hidden="true"><div class="screen"><div class="s-main" style="padding:14px 16px">
+  <div class="s-row"><b style="font-size:13px">EOT-07 · Late steel delivery</b><span class="s-pill warn sdot">Gap found</span></div>
+  <p style="font-size:12px;line-height:1.65;margin-top:8px">Planned delivery of Level 3 steel did not arrive and the crane stood down for six hours <span class="s-cite">D-0303</span>. Erection was recorded as blocked <span class="s-cite">ISS-214</span>. <span class="s-hl">No record covers 14–16 March.</span></p>
+  <div class="s-row" style="margin-top:10px"><span class="s-faint">Evidence strength</span><span class="s-pill ok">Cause: strong</span></div>
+  <div class="s-bar-h" style="margin-top:6px"><i class="ok" style="width:84%"></i></div></div></div></div>
+            <div class="case-card__body">
+              <p class="case-card__meta"><img src="img/logos/laminar.webp" alt="" width="22" height="22">Laminar</p>
+              <h3>Claims Agent</h3>
+              <p>Turns scattered site records into a dated, cited claim chronology, and flags where the evidence is thin.</p>
+              
+              <div class="tags"><span>Multimodal RAG</span><span>Multi-agent</span><span>Cite or drop</span></div>
+              <span class="go">Read the case study</span>
+            </div>
+            <a class="cover" href="work/claims-agent/" aria-label="Read the case study: Claims Agent"></a>
+          </article>
+          <article class="case-card case-card--half reveal">
+            <div class="case-card__art" aria-hidden="true"><div class="screen"><div class="s-main" style="padding:12px 14px">
+  <div class="s-row"><b style="font-size:13px">Asset health</b><span class="s-pill brand">Critical path</span></div>
+  <table class="s-tbl" style="margin-top:6px"><tbody><tr><td><b>TC-02</b> <span class="s-faint">Tower crane</span></td><td style="width:42%"><div class="s-row"><span class="s-pill bad">High</span><b>0.72</b></div><div class="s-bar-h" style="margin-top:4px"><i class="bad" style="width:72%"></i></div></td></tr><tr><td><b>GEN-04</b> <span class="s-faint">Generator</span></td><td style="width:42%"><div class="s-row"><span class="s-pill warn">Watch</span><b>0.58</b></div><div class="s-bar-h" style="margin-top:4px"><i class="warn" style="width:57%"></i></div></td></tr><tr><td><b>HP-11</b> <span class="s-faint">Pump</span></td><td style="width:42%"><div class="s-row"><span class="s-pill warn">Watch</span><b>0.41</b></div><div class="s-bar-h" style="margin-top:4px"><i class="warn" style="width:41%"></i></div></td></tr></tbody></table></div></div></div>
+            <div class="case-card__body">
+              <p class="case-card__meta"><img src="img/logos/laminar.webp" alt="" width="22" height="22">Laminar</p>
+              <h3>Predictive Maintenance Agent</h3>
+              <p>Reads daily site diaries, scores failure risk for each asset and ranks it by the work a failure would stop.</p>
+              
+              <div class="tags"><span>LLM + ML</span><span>Alert design</span><span>Ops</span></div>
+              <span class="go">Read the case study</span>
+            </div>
+            <a class="cover" href="work/predictive-maintenance/" aria-label="Read the case study: Predictive Maintenance Agent"></a>
+          </article>
+          <article class="case-card case-card--half reveal">
+            <div class="case-card__art" aria-hidden="true"><div class="phone" style="position:absolute;left:50%;top:22px;transform:translateX(-50%);width:230px"><div class="screen" style="height:420px"><div class="p-status"><span>9:41</span><span class="isl"></span><span>●●●</span></div><div class="p-body">
+  <div class="s-row"><span class="p-title">Check &amp; submit</span><span class="s-pill ok sdot">On-prem</span></div>
+  <div class="p-field"><small>Title</small><div>Missing fire stopping, cable tray</div></div>
+  <div class="s-grid2"><div class="p-field"><small>Location</small><div>L3 · C4</div></div><div class="p-field"><small>Category</small><div>Fire stopping</div></div></div>
+  <div class="p-field low"><small>Responsible <span>check</span></small><div>Northside Drylining</div></div></div></div></div></div>
+            <div class="case-card__body">
+              <p class="case-card__meta"><img src="img/logos/laminar.webp" alt="" width="22" height="22">Laminar</p>
+              <h3>On-prem Voice to Forms</h3>
+              <p>Speech to structured issues and forms on site, with every model running inside the customer’s network.</p>
+              
+              <div class="tags"><span>Speech recognition</span><span>On-prem</span><span>Regulated</span></div>
+              <span class="go">Read the case study</span>
+            </div>
+            <a class="cover" href="work/voice-to-forms/" aria-label="Read the case study: On-prem Voice to Forms"></a>
+          </article>
+          <article class="case-card case-card--half reveal">
+            <div class="case-card__art" aria-hidden="true"><div class="phone" style="position:absolute;left:50%;top:22px;transform:translateX(-50%);width:230px"><div class="screen" style="height:420px"><div class="p-status"><span>9:41</span><span class="isl"></span><span>●●●</span></div><div class="p-body">
+  <div class="s-row"><span class="p-title">For you</span><span class="s-pill ok sdot">Live</span></div>
+  <div class="p-post"><div class="who"><span class="s-avatar" style="background:#2f5bea">AK</span> Ankit K. <span class="s-pill brand" style="font-size:9px">4.6★</span></div>
+  <p>Bank Nifty holding the 20-DMA. Watching 44,200 for a breakout 👇</p><span class="why">Because you watch BANKNIFTY</span></div>
+  <div class="p-post"><div class="who"><span class="s-avatar" style="background:#12805c">RS</span> Riya S.</div><p>Q3 recap for IT majors: margins beat.</p></div></div></div></div></div>
+            <div class="case-card__body">
+              <p class="case-card__meta"><img src="img/logos/trinkerr.svg" alt="" width="22" height="22">Trinkerr</p>
+              <h3>Personalized Feed</h3>
+              <p>Moved a social network for 1M+ traders from a chronological to a ranked feed built for value, not hype.</p>
+              <div class="res"><div><b>+15%</b><span>session time</span></div><div><b>+12%</b><span>retention</span></div><div><b>+31%</b><span>creators</span></div></div>
+              <div class="tags"><span>Ranking</span><span>Experiments</span><span>Creators</span></div>
+              <span class="go">Read the case study</span>
+            </div>
+            <a class="cover" href="work/trinkerr-feed/" aria-label="Read the case study: Personalized Feed"></a>
+          </article>
+        </div>
+      </div>
+    </section>
+
     <!-- WORK -->
     <section class="section" id="work">
       <div class="wrap">
         <div class="section__head reveal">
-          <p class="kicker">01 — Selected work</p>
-          <h2>Things I've shipped in public</h2>
+          <p class="kicker">02 — Open source</p>
+          <h2>Things I've built in public</h2>
           <p class="section__sub">Working tools with public source code. Filter by area.</p>
         </div>
 
@@ -233,7 +342,7 @@
     <section class="section section--alt" id="experience">
       <div class="wrap">
         <div class="section__head reveal">
-          <p class="kicker">02 — Experience</p>
+          <p class="kicker">03 — Experience</p>
           <h2>Where I've done the work</h2>
         </div>
 
@@ -255,6 +364,7 @@
                 <li>Raised AI answer acceptance from <strong>61% to 84%</strong> by turning customer feedback and failure patterns into eval sets: golden datasets, human-calibrated LLM-as-judge, regression gates and human-in-the-loop review.</li>
                 <li>Treated quality, latency and inference cost as core product trade-offs — model selection, complexity-based routing, caching — and set quality SLOs and cost-per-task economics for deployment across 100+ enterprise tenants.</li>
               </ul>
+              <p class="role__cases">Case studies: <a href="work/agent-platform/">Agent Platform</a> · <a href="work/claims-agent/">Claims Agent</a> · <a href="work/predictive-maintenance/">Predictive Maintenance</a> · <a href="work/voice-to-forms/">On-prem Voice</a></p>
             </div>
           </li>
           <li class="role reveal">
@@ -271,6 +381,7 @@
                 <li>Designed the creator growth roadmap with incentive and reputation mechanics — <strong>+31% creator participation</strong>.</li>
                 <li>Championed continuous A/B testing and iterative UX (media previews, thread nesting) — <strong>+22% engagement</strong> in likes, reposts and replies.</li>
               </ul>
+              <p class="role__cases">Case study: <a href="work/trinkerr-feed/">Personalized Feed</a></p>
             </div>
           </li>
           <li class="role reveal">
@@ -296,7 +407,7 @@
     <section class="section" id="about">
       <div class="wrap about">
         <div class="section__head reveal">
-          <p class="kicker">03 — About</p>
+          <p class="kicker">04 — About</p>
           <h2>Product judgment, hands on the keyboard</h2>
           <p class="section__sub">I combine customer discovery, strategy and experimentation with hands-on technical execution — so specs come with prototypes, and evals come before launch.</p>
         </div>
@@ -340,7 +451,7 @@
     <section class="section contact" id="contact">
       <div class="wrap">
         <div class="contact__card reveal">
-          <p class="kicker">04 — Contact</p>
+          <p class="kicker">05 — Contact</p>
           <h2>Building something with AI?<br><em>Let's talk.</em></h2>
           <p>Email me or reach out on LinkedIn.</p>
           <div class="hero__cta">
@@ -361,6 +472,6 @@
     </div>
   </footer>
 
-  <script src="script.js?v=4" defer></script>
+  <script src="script.js?v=7" defer></script>
 </body>
 </html>

@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Claims Agent · Case study · Chandra Prakash</title>
+  <meta name="description" content="How I led an AI agent that turns a construction project’s daily records into a cited claim chronology, and shows reviewers where the evidence is thin.">
+  <meta name="theme-color" content="#0b0c10" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f6f4ef" media="(prefers-color-scheme: light)">
+  <meta property="og:title" content="Claims Agent — a case study by Chandra Prakash">
+  <meta property="og:description" content="How I led an AI agent that turns a construction project’s daily records into a cited claim chronology, and shows reviewers where the evidence is thin.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://chndr-prksh.github.io/work/claims-agent/">
+  <meta property="og:image" content="https://chndr-prksh.github.io/img/chandra.jpg">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../styles.css?v=10">
+  <link rel="stylesheet" href="../../case.css?v=10">
+  <script>(function () { var t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; })();</script>
+</head>
+<body style="--hue:#ff9e6b">
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="progress" aria-hidden="true"><span></span></div>
+  <header class="nav" id="nav">
+    <div class="nav__inner">
+      <a class="brand" href="../../" aria-label="Chandra Prakash, home">
+        <span class="brand__mark"><img src="../../img/avatar.webp" width="80" height="80" alt=""></span>
+        <span class="brand__name">Chandra Prakash</span>
+      </a>
+      <nav class="nav__links" id="navLinks" aria-label="Primary">
+        <a href="../../#cases" class="is-current">Case studies</a>
+        <a href="../../#work">Projects</a>
+        <a href="../../#experience">Experience</a>
+        <a href="../../#contact">Contact</a>
+      </nav>
+      <div class="nav__actions">
+        <button class="icon-btn" id="themeToggle" aria-label="Toggle color theme"><svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+        <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks"><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="cs">
+    <header class="cs-hero">
+      <div class="wrap">
+        <p class="crumbs"><a href="../../#cases">Case studies</a><span>/</span><img src="../../img/logos/laminar.webp" alt="" width="22" height="22"><span>Laminar · Shape</span></p>
+        <h1>From scattered site records to <em>a defensible claim</em></h1>
+        <p class="cs-dek">On construction projects, money is won or lost in claims, and claims are won on evidence. I led a multi-agent system that builds a dated, cited chronology from a project’s own daily records. It drafts the narrative and shows the commercial team where the proof is thin while there’s still time to fix it.</p>
+        <dl class="cs-meta"><div><dt>Role</dt><dd>Senior AI PM · 0→1 owner</dd></div><div><dt>Users</dt><dd>Commercial managers, quantity surveyors, project directors</dd></div><div><dt>Inputs</dt><dd>Diaries, issues, chat, photos, schedules, letters</dd></div><div><dt>Approach</dt><dd>Multimodal RAG · multi-agent · cite-or-drop · LLM-as-judge</dd></div></dl>
+        <div class="outcomes" style="--n:4"><div class="outcome outcome--qual"><b>Every fact cited</b><span>Facts without a source record are removed, not softened</span></div><div class="outcome outcome--qual"><b>Gaps up front</b><span>Weak evidence flagged while it can still be collected</span></div><div class="outcome outcome--qual"><b>People decide</b><span>The agent assembles evidence; the commercial team owns the position</span></div><div class="outcome outcome--qual"><b>Evidence pack</b><span>Chronological PDF with every source attached</span></div></div>
+        
+      </div>
+    </header>
+
+    <div class="wrap cs-body">
+      <aside class="toc" aria-label="On this page"><p>On this page</p><ol><li><a href="#tldr">In short</a></li><li><a href="#context">Context</a></li><li><a href="#discovery">Discovery</a></li><li><a href="#bet">Options &amp; the bet</a></li><li><a href="#system">The system</a></li><li><a href="#design">Design</a></li><li><a href="#quality">Quality</a></li><li><a href="#launch">Rollout</a></li><li><a href="#impact">Impact</a></li><li><a href="#reflect">Reflections</a></li></ol></aside>
+      <article class="content">
+        <section class="chapter" id="tldr">
+          <p class="ch-num">01 — In short</p>
+          <h2>The short version</h2>
+          <div class="tldr"><div><h4>Problem</h4><p>Preparing a delay or variation claim meant someone digging through diaries, photos, chat and letters to work out what happened and when. It came late, it was expensive, and the one record that mattered was often missing.</p></div><div><h4>The bet</h4><p>An agent that drafts the chronology and narrative from records made at the time. It never states a fact it can’t cite, and it surfaces gaps instead of hiding them.</p></div><div><h4>Result</h4><p>Commercial teams start from a cited draft instead of a blank page, and see weak spots while there’s still time to close them. A person makes every entitlement call.</p></div></div>
+        </section>
+        <section class="chapter" id="context">
+          <p class="ch-num">02 — Context</p>
+          <h2>Why claims, and why us</h2>
+          <div class="prose"><p class="lead">Shape’s core promise is that site work leaves a record. Daily diaries, issues, chat and photos become a searchable history of the project.</p><p>That history is exactly what a claim needs, but it was stored for the people who run the site, not for the people who argue a claim. Commercial teams still rebuilt the story by hand. We already held the evidence. The product gap was <strong>turning records into an argument</strong>, and doing it in a way a dispute would hold up against.</p></div><div class="reframe"><div><small>The ask, as it arrived</small><p>“Can AI write our claims?”</p></div><div class="arrow">→</div><div class="to"><small>The problem, reframed</small><p>Show me the strongest true story my records support, and exactly where it’s weak.</p></div></div>
+        </section>
+        <section class="chapter" id="discovery">
+          <p class="ch-num">03 — Discovery</p>
+          <h2>What commercial teams taught me</h2>
+          <div class="prose"><p>I sat with commercial managers and quantity surveyors while they prepared claims, and went back through how past claims had been put together. Four insights set the design:</p></div><div class="insights"><div class="insight"><i>01</i><h4>Claims are a timeline problem before a writing problem</h4><p>The hard work is linking each event to the schedule activity it affected and to who caused it. Once that’s done, the prose is easy.</p><p class="so">Build the chronology first; generate the narrative from it.</p></div><div class="insight"><i>02</i><h4>An uncited sentence is a liability</h4><p>In a dispute, a made-up fact does more damage than a missing one. One bad citation undermines the whole document.</p><p class="so">Hard rule: cite every fact or drop it. Uncited statements are removed, not softened.</p></div><div class="insight"><i>03</i><h4>The most valuable output is what’s missing</h4><p>Reviewers wanted to know where evidence was thin while the site could still produce it.</p><p class="so">A gaps panel became a headline feature, not an afterthought.</p></div><div class="insight"><i>04</i><h4>Commercial teams own the argument</h4><p>They didn’t want AI deciding entitlement or tone. That’s judgment and strategy.</p><p class="so">The agent assembles and drafts. People decide and sign.</p></div></div>
+        </section>
+        <section class="chapter" id="bet">
+          <p class="ch-num">04 — Options &amp; the bet</p>
+          <h2>Why a pipeline of agents, not one big prompt</h2>
+          <div class="tbl-wrap"><table class="tbl"><thead><tr><th>Option</th><th>Upside</th><th>Downside</th><th>Call</th></tr></thead><tbody><tr><td>Chat with project records</td><td>Already existed; flexible</td><td>No timeline or cause and effect; nothing to audit</td><td><span class="v v--no">Not enough</span></td></tr><tr><td>Fill in a claim template</td><td>Predictable</td><td>Can’t reason across photos, chat and schedules</td><td><span class="v v--no">Rejected</span></td></tr><tr><td>One long-context model pass</td><td>Simple to build</td><td>Weak citations, high cost, doesn’t scale to a full project history</td><td><span class="v v--no">Rejected</span></td></tr><tr class="pick"><td>Specialised agents: extract → link → timeline → draft → find gaps</td><td>Each step can be tested; citations are enforced</td><td>More parts to run</td><td><span class="v v--go">The bet</span></td></tr></tbody></table></div><div class="decisions"><div class="decision"><b>Precision</b><div><h4>Precision over recall for facts</h4><p>The drafter can only state what a linked record supports, and a separate check confirms each citation backs up its sentence.</p><p class="tradeoff"><em>Trade-off</em>Shorter first drafts. Reviewers add rather than delete, which they preferred.</p></div></div><div class="decision"><b>Multimodal</b><div><h4>Photos count as evidence</h4><p>Photos are captioned by a vision model and dated from their metadata, so “the laydown area was empty on 6 March” can be proven.</p><p class="tradeoff"><em>Trade-off</em>Higher processing cost, so we only process photos inside the delay window.</p></div></div><div class="decision"><b>Autonomy</b><div><h4>The agent never submits</h4><p>It produces an editable draft and an evidence pack. The position, tone and submission belong to people.</p><p class="tradeoff"><em>Trade-off</em>Less “magic” in a demo, but far more trust from the people accountable.</p></div></div></div>
+        </section>
+        <section class="chapter" id="system">
+          <p class="ch-num">05 — The system</p>
+          <h2>How it works</h2>
+          <figure class="fig"><div class="flow"><div class="flow__row" style="--cols:5"><div class="node"><small>Contemporaneous records</small><b>Site diaries</b><span>labour, plant, stand-downs</span></div><div class="node"><b>Issues</b><span>blockers with timestamps</span></div><div class="node"><b>Channels</b><span>site chat, supplier messages</span></div><div class="node"><b>Photos</b><span>time and location from metadata</span></div><div class="node"><b>Schedule</b><span>baseline vs. actual</span></div></div><div class="flow__row chain" style="--cols:5"><div class="node"><small>Agents</small><b>Event extractor</b><span>turns each record into dated events</span></div><div class="node node--hot"><b>Linker</b><span>events → activities, parties, locations</span></div><div class="node"><b>Chronology builder</b><span>one ordered, de-duplicated timeline</span></div><div class="node node--hot"><b>Narrative drafter</b><span>cite every fact or drop it</span></div><div class="node node--hot"><b>Gap finder</b><span>weak or missing evidence</span></div></div><div class="flow__row" style="--cols:3"><div class="node node--human"><small>People decide</small><b>Commercial reviewer</b><span>edits, decides position, signs off</span></div><div class="node"><b>Evidence pack</b><span>chronological PDF with every source attached</span></div><div class="node"><b>Feedback</b><span>reviewer edits become eval cases</span></div></div></div><figcaption><b>Fig. 1</b><span>Five specialised steps. The linker, drafter and gap finder (highlighted) carry most of the quality risk, so each has its own evals.</span></figcaption></figure>
+        </section>
+        <section class="chapter" id="design">
+          <p class="ch-num">06 — Design</p>
+          <h2>The claim workspace</h2>
+          <div class="prose"><p>Reviewers need three views at once: <strong>what happened</strong> (the timeline), <strong>the argument</strong> (the cited narrative) and <strong>how strong it is</strong> (evidence and gaps). Each citation opens its source. Sentences the agent removed stay visible on request, so nothing is hidden.</p></div><figure class="fig"><div class="screen"><div class="s-bar"><span class="lights"><i></i><i></i><i></i></span><span class="url">Claims › Riverside Data Hall, Phase 2 › EOT-07 Late steel delivery, Level 3</span></div>
+  <div class="s-app wide-side">
+    <div class="s-main" style="grid-column:1 / 3;padding-right:14px">
+      <div class="s-head"><div><h6>EOT-07 · Late structural steel delivery, Level 3</h6><p>Delay window: 03 Mar to 21 Mar · Activities: L3 steel erection, L3 deck pour</p></div>
+        <div style="display:flex;gap:6px"><span class="s-pill warn sdot">Draft · needs review</span><span class="s-btn">Export evidence pack</span></div></div>
+      <div style="display:grid;grid-template-columns:230px minmax(0,1fr);gap:12px">
+        <div class="s-card" style="padding:10px"><span class="s-lbl">Chronology · 14 events</span>
+          <div style="display:grid;gap:9px;font-size:11px">
+            <div><b>03 Mar</b><br><span class="s-pill brand" style="font-weight:600">Diary</span> <span class="s-muted">Steel not delivered; crane stood down 6h</span></div>
+            <div><b>04 Mar</b><br><span class="s-pill brand" style="font-weight:600">Channel</span> <span class="s-muted">Supplier confirms new date 11 Mar</span></div>
+            <div><b>05 Mar</b><br><span class="s-pill warn" style="font-weight:600">Issue</span> <span class="s-muted">ISS-214 L3 erection blocked</span></div>
+            <div><b>06 Mar</b><br><span class="s-pill brand" style="font-weight:600">Photo</span> <span class="s-muted">Empty laydown area, gridline C</span></div>
+            <div><b>11 Mar</b><br><span class="s-pill brand" style="font-weight:600">Diary</span> <span class="s-muted">Partial delivery, 40% of members</span></div>
+            <div style="opacity:.55"><b>14–16 Mar</b><br><span class="s-pill bad">No record</span></div>
+            <div><b>21 Mar</b><br><span class="s-pill brand" style="font-weight:600">Diary</span> <span class="s-muted">Erection complete; deck pour rescheduled</span></div>
+          </div></div>
+        <div class="s-card"><span class="s-lbl">Narrative draft · every fact cited</span>
+          <p style="font-size:12px;line-height:1.65">On 3 March, the planned delivery of Level 3 structural steel did not arrive, and the tower crane was stood down for six hours <span class="s-cite">D-0303</span>. The supplier confirmed a revised date of 11 March the next day <span class="s-cite">CH-118</span>. Steel erection on Level 3, a critical-path activity, was recorded as blocked <span class="s-cite">ISS-214</span>, and site photos show the laydown area empty <span class="s-cite">PH-0306</span>.</p>
+          <p style="font-size:12px;line-height:1.65;margin-top:8px">A partial delivery of about 40% of members arrived on 11 March <span class="s-cite">D-0311</span>. <span class="s-hl">Work between 14 and 16 March is not covered by any record.</span> Erection was completed on 21 March, and the deck pour was rescheduled <span class="s-cite">D-0321</span> <span class="s-cite">P6-L3-140</span>.</p>
+          <div class="s-row" style="margin-top:10px;padding-top:8px;border-top:1px solid var(--a-line)"><span class="s-faint">2 sentences removed: no supporting record</span><span class="s-btn ghost">Show removed</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="s-panel">
+      <span class="s-lbl">Evidence strength</span>
+      <div><div class="s-row"><span>Cause</span><b style="color:var(--a-ok)">Strong</b></div><div class="s-bar-h" style="margin-top:4px"><i class="ok" style="width:88%"></i></div></div>
+      <div><div class="s-row"><span>Critical-path effect</span><b style="color:var(--a-ok)">Strong</b></div><div class="s-bar-h" style="margin-top:4px"><i class="ok" style="width:80%"></i></div></div>
+      <div><div class="s-row"><span>Duration</span><b style="color:var(--a-warn)">Gap</b></div><div class="s-bar-h" style="margin-top:4px"><i class="warn" style="width:52%"></i></div></div>
+      <span class="s-lbl" style="margin-top:6px">Gaps to close</span>
+      <div class="s-card"><b>14–16 Mar: no diary entries</b><p class="s-faint" style="margin-top:3px">Ask the site manager for daily reports or gate logs.</p><span class="s-btn" style="margin-top:7px">Request from site</span></div>
+      <div class="s-card"><b>Supplier notice not on file</b><p class="s-faint" style="margin-top:3px">Referenced in CH-118 but not uploaded.</p></div>
+      <p class="s-faint" style="margin-top:auto;font-size:10.5px">The agent assembles evidence. The commercial team decides entitlement and signs off.</p>
+    </div>
+  </div></div><figcaption><b>Fig. 2</b><span>Claim workspace (recreated, fictional project). The 14–16 March gap is flagged and can be requested from site in one click.</span></figcaption></figure>
+        </section>
+        <section class="chapter" id="quality">
+          <p class="ch-num">07 — Quality</p>
+          <h2>How we knew it was right</h2>
+          <div class="evalstack"><div><i>L1</i><b>Golden chronologies</b><p>Built with commercial experts: the right events, in the right order, linked to the right activities.</p><span class="when">before release</span></div><div><i>L2</i><b>Citation support</b><p>Does the cited record actually support the sentence? Checked by rules plus a calibrated judge.</p><span class="when">every draft</span></div><div><i>L3</i><b>Gap recall</b><p>Did the agent flag the gaps an expert would flag?</p><span class="when">eval suite</span></div><div><i>L4</i><b>Reviewer edits</b><p>What reviewers change is labelled and added back to the golden set.</p><span class="when">production</span></div></div><div class="mtree">
+            <div class="ns"><h5>North star</h5><p>Evidence packs accepted by reviewers with only light edits</p><small>It counts value the commercial team actually used, not drafts generated.</small></div>
+            <div><h5>Input metrics — what we move</h5><ul><li>Time to first cited draft<span>from a blank page to a draft</span></li><li>Citation support rate<span>cited sentence ↔ source</span></li><li>Gap recall vs. experts<span>missed gaps are costly</span></li><li>Reviewer edit distance<span>how much was rewritten</span></li></ul></div>
+            <div class="guard"><h5>Guardrails — what must not break</h5><ul><li>Unsupported statements in exported packs<span>target 0</span></li><li>Wrong event-to-activity links<span>blocks release</span></li><li>Reviewer override rate<span>trust signal</span></li></ul></div>
+          </div>
+        </section>
+        <section class="chapter" id="launch">
+          <p class="ch-num">08 — Rollout</p>
+          <h2>Proved on past claims before live ones</h2>
+          <div class="phases" style="--n:3"><div class="phase done"><small>Step 1</small><h4>Shadow on closed claims</h4><p>Ran the agent on claims already settled and compared it with what experts had built.</p><p class="gate">timeline matches expert version</p></div><div class="phase done"><small>Step 2</small><h4>Assist on live projects</h4><p>Commercial teams used drafts alongside their usual process.</p><p class="gate">zero unsupported facts exported</p></div><div class="phase done"><small>Step 3</small><h4>Gap alerts while work is live</h4><p>Flagged weak evidence while the project was still running, not after.</p><p class="gate">reviewers act on flagged gaps</p></div></div>
+        </section>
+        <section class="chapter" id="impact">
+          <p class="ch-num">09 — Impact</p>
+          <h2>What changed for commercial teams</h2>
+          <div class="ba"><div><h5>Before</h5><ol><li>A claim is triggered</li><li>Someone searches diaries, chat, photos and email by hand</li><li>Someone writes the narrative from memory and notes</li><li>Gaps surface during the dispute, when it’s too late</li></ol></div><div class="after"><h5>After</h5><ol><li>A claim is triggered and the agent builds a dated, linked timeline</li><li>Every sentence in the draft is cited, with sources one click away</li><li>Gaps are flagged and requested from site straight away</li><li>A person sets the position and exports an evidence pack</li></ol></div></div><div class="prose"><p>This approach (strict citations, visible gaps, a person signing off) became the template for other high-stakes agents on the platform.</p></div>
+        </section>
+        <section class="chapter" id="reflect">
+          <p class="ch-num">10 — Reflections</p>
+          <h2>What I’d do differently</h2>
+          <div class="learn"><div><i>1</i><div><h4>Start gap alerts earlier in the project, not at claim time</h4><p>The biggest value was prevention: prompting the site to record things while they were happening. I’d make that the first release.</p></div></div><div><i>2</i><div><h4>Give citation checking its own owner</h4><p>It’s the step everything depends on. I’d staff it like its own product, with its own targets.</p></div></div></div>
+        </section>
+
+        <nav class="next" aria-label="More case studies">
+          <a href="../agent-platform/"><small>← Previous</small><b>Enterprise AI Agent Platform</b><span>Data pipeline, agent builder, Policy Studio, evals</span></a>
+          <a class="nx" href="../predictive-maintenance/"><small>Next →</small><b>Predictive Maintenance Agent</b><span>Failure risk from daily reports</span></a>
+        </nav>
+      </article>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer__inner">
+      <span>© <span id="year">2026</span> Chandra Prakash</span>
+      <span class="credits">Product screens are recreated for this portfolio with fictional data. Logos are trademarks of their respective owners.</span>
+      <a href="../../">Home ↑</a>
+    </div>
+  </footer>
+  <script src="../../case.js?v=10" defer></script>
+</body>
+</html>

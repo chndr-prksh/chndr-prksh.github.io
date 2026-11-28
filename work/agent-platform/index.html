@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Enterprise AI Agent Platform · Case study · Chandra Prakash</title>
+  <meta name="description" content="How I led a 0→1 platform that lets 100+ enterprises build purpose-built AI agents on their own project data: data pipeline, agent builder, Policy Studio, governance and evals.">
+  <meta name="theme-color" content="#0b0c10" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f6f4ef" media="(prefers-color-scheme: light)">
+  <meta property="og:title" content="Enterprise AI Agent Platform — a case study by Chandra Prakash">
+  <meta property="og:description" content="How I led a 0→1 platform that lets 100+ enterprises build purpose-built AI agents on their own project data: data pipeline, agent builder, Policy Studio, governance and evals.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://chndr-prksh.github.io/work/agent-platform/">
+  <meta property="og:image" content="https://chndr-prksh.github.io/img/chandra.jpg">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../styles.css?v=10">
+  <link rel="stylesheet" href="../../case.css?v=10">
+  <script>(function () { var t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; })();</script>
+</head>
+<body style="--hue:#8b7bff">
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="progress" aria-hidden="true"><span></span></div>
+  <header class="nav" id="nav">
+    <div class="nav__inner">
+      <a class="brand" href="../../" aria-label="Chandra Prakash, home">
+        <span class="brand__mark"><img src="../../img/avatar.webp" width="80" height="80" alt=""></span>
+        <span class="brand__name">Chandra Prakash</span>
+      </a>
+      <nav class="nav__links" id="navLinks" aria-label="Primary">
+        <a href="../../#cases" class="is-current">Case studies</a>
+        <a href="../../#work">Projects</a>
+        <a href="../../#experience">Experience</a>
+        <a href="../../#contact">Contact</a>
+      </nav>
+      <div class="nav__actions">
+        <button class="icon-btn" id="themeToggle" aria-label="Toggle color theme"><svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+        <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks"><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="cs">
+    <header class="cs-hero">
+      <div class="wrap">
+        <p class="crumbs"><a href="../../#cases">Case studies</a><span>/</span><img src="../../img/logos/laminar.webp" alt="" width="22" height="22"><span>Laminar · Shape</span></p>
+        <h1>Turning a project database into <em>a platform for agents</em></h1>
+        <p class="cs-dek">Our enterprise customers capture a steady stream of site activity every day: diaries, issues, photos, chat, forms and schedules. I owned, end to end, the platform that lets them build their own purpose-built AI agents on that data, and do it safely. That covered the data pipeline, the agent builder, security and governance, a Policy Studio for their own rules, and the evals and monitoring that kept it all trustworthy.</p>
+        <dl class="cs-meta"><div><dt>Role</dt><dd>Senior AI PM · end-to-end owner</dd></div><div><dt>Company</dt><dd>Laminar · Shape, enterprise SaaS</dd></div><div><dt>Scope</dt><dd>Data pipeline · agent builder · Policy Studio · security &amp; governance · evals &amp; monitoring</dd></div><div><dt>Worked with</dt><dd>Engineering, ML, design, security, solutions and customer success</dd></div></dl>
+        <div class="outcomes" style="--n:4"><div class="outcome"><b>$3M</b><span>incremental ARR from packaged AI tiers</span></div><div class="outcome"><b>&gt;80%</b><span>agent task completion</span></div><div class="outcome"><b>61→84%</b><span>AI answer acceptance</span></div><div class="outcome"><b>≈0</b><span>critical incidents across 100+ tenants</span></div></div>
+        <p class="note">Results are across Laminar’s AI portfolio, which runs on this platform. Product screens are recreated with fictional data.</p>
+      </div>
+    </header>
+
+    <div class="wrap cs-body">
+      <aside class="toc" aria-label="On this page"><p>On this page</p><ol><li><a href="#tldr">In short</a></li><li><a href="#signal">How it started</a></li><li><a href="#discovery">Discovery</a></li><li><a href="#bet">Options &amp; the bet</a></li><li><a href="#system">The system</a></li><li><a href="#builder">Agent builder</a></li><li><a href="#governance">Security &amp; governance</a></li><li><a href="#quality">Evals &amp; monitoring</a></li><li><a href="#launch">Launch</a></li><li><a href="#impact">Impact</a></li><li><a href="#reflect">Reflections</a></li></ol></aside>
+      <article class="content">
+        <section class="chapter" id="tldr">
+          <p class="ch-num">01 — In short</p>
+          <h2>The short version</h2>
+          <div class="tldr"><div><h4>Problem</h4><p>Every enterprise wanted “an AI agent” for its own workflow. A nuclear programme’s document check looks nothing like a data-centre contractor’s daily roll-up. Building each one by hand didn’t scale, and each one reopened the same security review.</p></div><div><h4>The bet</h4><p>Don’t build a hundred agents. Build the platform once: governed data, reusable tools, a builder, customer-written policies and evals. Then customers and our solutions team can put together purpose-built agents without new engineering.</p></div><div><h4>Result</h4><p>Packaged AI tiers drove <b>$3M incremental ARR</b>. Agents reached <b>&gt;80% task completion</b> with near-zero critical incidents, and answer acceptance rose from <b>61% to 84%</b>.</p></div></div>
+        </section>
+        <section class="chapter" id="signal">
+          <p class="ch-num">02 — How it started</p>
+          <h2>The signal was in the backlog, not the roadmap</h2>
+          <div class="prose"><p class="lead">Requests for “an agent that…” kept arriving. Each was worded differently and came from a different role: commercial managers, project directors, site engineers, IT.</p><p>When I grouped them by what they actually asked the system to do, almost every request broke down into the same four parts: <strong>read</strong> from some project sources, <strong>reason</strong> over them, <strong>take an action</strong> in a tool, and <strong>report</strong> to a person. What differed was which data, which action and which rules applied. That was the opening. The demand was for a way to compose agents, not for a hundred separate agents.</p></div><div class="reframe"><div><small>The ask, as it arrived</small><p>“Customers want agents for delay warnings, weekly reports, document checks, claims…”</p></div><div class="arrow">→</div><div class="to"><small>The problem, reframed</small><p>Customers want to turn their own activity data into automated decisions, safely, under their own rules, with proof that it works.</p></div></div><div class="statement"><small>Problem statement</small><p>How might we let any enterprise build an agent on its own project data that its security team will approve, its people will trust, and we can measure?</p></div>
+        </section>
+        <section class="chapter" id="discovery">
+          <p class="ch-num">03 — Discovery</p>
+          <h2>Four things discovery changed</h2>
+          <div class="prose"><p>I ran discovery with the people who would build, use, approve and pay for agents. They were commercial and project leads, site teams, customers’ IT and security reviewers, and our own solutions engineers. I also read through the support tickets and failed AI sessions we already had. Four findings shaped the product:</p></div><div class="insights"><div class="insight"><i>01</i><h4>The data is already there, but it’s informal</h4><p>Diaries, issues, chat and photos get captured every day as a by-product of site work. But they’re unstructured and spread across modules.</p><p class="so">The first product is the data pipeline, not the agent.</p></div><div class="insight"><i>02</i><h4>Security review was the real bottleneck</h4><p>Every new AI feature triggered the same questions. What data can it see? Who does it act for? Where does it run? What gets logged?</p><p class="so">Answer those questions once, in the platform, and let every agent inherit the answers.</p></div><div class="insight"><i>03</i><h4>Every customer has rules no model knows</h4><p>“Never show commercial rates to subcontractors.” “Safety observations go to the safety lead within 24 hours.” These rules differ by customer and change often.</p><p class="so">Policies must be first-class, written by the customer and enforced while agents run. That became the Policy Studio.</p></div><div class="insight"><i>04</i><h4>Trust is earned per action, not per product</h4><p>Users happily accepted a drafted summary. They wanted a checkpoint before an agent created a change notice or messaged a client.</p><p class="so">Set autonomy per tool, and escalate to a person when confidence is low.</p></div></div>
+        </section>
+        <section class="chapter" id="bet">
+          <p class="ch-num">04 — Options &amp; the bet</p>
+          <h2>Four ways to give customers agents</h2>
+          <div class="prose"><p>I put four options in front of leadership and was explicit about what each one bought us and what it cost.</p></div><div class="tbl-wrap"><table class="tbl"><thead><tr><th>Option</th><th>Why it was tempting</th><th>Why not (alone)</th><th>Call</th></tr></thead><tbody><tr><td>Build agents for each customer</td><td>Fastest first win; strong demos</td><td>Doesn’t scale; every agent reopens security review</td><td><span class="v v--later">Used with design partners</span></td></tr><tr><td>One chat assistant over all data</td><td>Simple; easy to ship</td><td>Can’t take actions; “good” is hard to measure</td><td><span class="v v--later">Kept as the entry point</span></td></tr><tr><td>Plug in a third-party agent builder</td><td>Fast UI</td><td>Data leaves our boundary; no tenant permissions or policies</td><td><span class="v v--no">Rejected</span></td></tr><tr class="pick"><td>Platform: governed data + tools + builder + policies + evals</td><td>Compounds across every agent and tenant</td><td>Slowest to first value</td><td><span class="v v--go">The bet</span></td></tr></tbody></table></div><div class="decisions"><div class="decision"><b>Sequencing</b><div><h4>Data pipeline before the builder</h4><p>The first release was less impressive in a demo. But every later agent started from clean, permission-stamped data, so new agents were configuration, not engineering.</p><p class="tradeoff"><em>Trade-off</em>Slower visible progress early, in exchange for speed on every later agent.</p></div></div><div class="decision"><b>Autonomy</b><div><h4>Autonomy is set per tool, not per agent</h4><p>Three levels: Suggest, Act with approval, Act. Read tools default to Act. Write tools default to approval. Any step below its confidence threshold goes to a person.</p><p class="tradeoff"><em>Trade-off</em>More settings, so I invested in safe defaults rather than more options.</p></div></div><div class="decision"><b>Quality</b><div><h4>No agent ships without evals</h4><p>Publishing needs a golden set and a passing release gate. The same gate runs on every prompt, model or retrieval change.</p><p class="tradeoff"><em>Trade-off</em>A slower first publish for customers, in exchange for no silent regressions when models change.</p></div></div></div>
+        </section>
+        <section class="chapter" id="system">
+          <p class="ch-num">05 — The system</p>
+          <h2>What I built, layer by layer</h2>
+          <div class="prose"><p>Four layers, each with an owner and a contract with the next. I wrote the specs, set the success criteria for each layer and made the scope calls. The highlighted boxes are where most of the product decisions lived.</p></div><figure class="fig"><div class="flow"><div class="flow__row" style="--cols:6"><div class="node"><small>Sources</small><b>Site diaries</b><span>labour · plant · weather</span></div><div class="node"><b>Issues &amp; photos</b><span>blockers, snags</span></div><div class="node"><b>Channels</b><span>site chat</span></div><div class="node"><b>Forms &amp; tables</b><span>inspections, logs</span></div><div class="node"><b>Documents</b><span>drawings, contracts</span></div><div class="node"><b>Schedules</b><span>P6 · Asta · MS Project</span></div></div><div class="flow__row chain" style="--cols:4"><div class="node"><small>Data pipeline</small><b>Ingest &amp; sync</b><span>connectors, offline sync, change data capture</span></div><div class="node"><b>Parse</b><span>OCR, photo captioning, table extraction</span></div><div class="node node--hot"><b>Normalize</b><span>one project graph: activity · asset · party · place · date</span></div><div class="node node--hot"><b>Index</b><span>vector + structured; every record stamped with its access rules</span></div></div><div class="flow__row" style="--cols:4"><div class="node"><small>Agent runtime</small><b>Planner &amp; router</b><span>breaks down tasks; small model or large by complexity</span></div><div class="node"><b>Tool registry</b><span>read / write tools, each with scopes and an autonomy level</span></div><div class="node node--hot"><b>Policy engine</b><span>customer rules checked before and after every step</span></div><div class="node node--warn"><b>Guardrails</b><span>grounding check, PII, confidence → escalate</span></div></div><div class="flow__row" style="--cols:3"><div class="node node--human"><small>Outputs</small><b>Approval queue</b><span>people approve high-impact actions</span></div><div class="node"><b>Actions</b><span>Shape modules, Procore, ACC, SharePoint, Power BI</span></div><div class="node"><b>Audit log</b><span>every retrieval, tool call, policy hit and approval</span></div></div><div class="flow__band"><b>Across every layer</b><span>Traces</span><span>Golden sets</span><span>LLM-as-judge</span><span>Regression gates</span><span>SLOs &amp; alerts</span><span>Cost per task</span></div></div><div class="legend"><span><i class="l-hot"></i>Where most of the product work was</span><span><i class="l-human"></i>Human in the loop</span></div><figcaption><b>Fig. 1</b><span>Platform architecture. Sources flow into a single project graph, where every record carries its access rules. Agents never see more than the person they act for.</span></figcaption></figure>
+        </section>
+        <section class="chapter" id="builder">
+          <p class="ch-num">06 — Agent builder</p>
+          <h2>Agents, composed instead of coded</h2>
+          <div class="prose"><p>The builder turns those four parts into blocks: a trigger, retrieval, reasoning, tools and notifications. The key design choice was making the <strong>risky parts visible</strong>. Every write step shows its autonomy level, the policies that apply and the release gate the agent has to pass before it can be published.</p></div><figure class="fig"><div class="screen"><div class="s-bar"><span class="lights"><i></i><i></i><i></i></span><span class="url">Agent Studio › Agents › Delay early-warning</span></div>
+  <div class="s-app wide-side">
+    <div class="s-side">
+      <div class="org"><i></i>Agent Studio</div>
+      <a>Overview</a><a class="on">Agents</a><a>Tools</a><a>Data sources</a>
+      <span class="grp">Governance</span><a>Policy Studio</a><a>Access &amp; roles</a><a>Audit log</a>
+      <span class="grp">Quality</span><a>Evals</a><a>Monitoring</a>
+    </div>
+    <div class="s-main">
+      <div class="s-head"><div><h6>Delay early-warning</h6><p>Draft · v3 · edited by Commercial team</p></div>
+        <div style="display:flex;gap:6px"><span class="s-btn ghost">Test run</span><span class="s-btn pri">Publish</span></div></div>
+      <div class="s-canvas">
+        <div class="s-step"><span class="ic" style="background:#7b8496">ON</span><div><b>Trigger · Daily report submitted</b><span>Any project in “Data Centres — EU”</span></div><span class="s-pill">event</span></div>
+        <div class="s-link"></div>
+        <div class="s-step"><span class="ic" style="background:#2f5bea">RD</span><div><b>Retrieve · Diaries, issues, weather</b><span>Last 14 days · scoped to the requester’s access</span></div><span class="s-pill brand">read</span></div>
+        <div class="s-link"></div>
+        <div class="s-step"><span class="ic" style="background:#8b5cf6">AI</span><div><b>Reason · Link events to schedule</b><span>Match blockers to P6 activities on the critical path</span></div><span class="s-pill">routed: large</span></div>
+        <div class="s-link"></div>
+        <div class="s-branch">
+          <div class="s-step sel"><span class="ic" style="background:#b25e09">WR</span><div><b>Create early-warning</b><span>Change Tracker</span></div><span class="s-pill warn">approval</span></div>
+          <div class="s-step"><span class="ic" style="background:#7b8496">LG</span><div><b>No risk · log</b><span>Close run</span></div><span class="s-pill">auto</span></div>
+        </div>
+        <div class="s-link"></div>
+        <div class="s-step"><span class="ic" style="background:#12805c">NT</span><div><b>Notify · Commercial manager</b><span>With cited evidence</span></div><span class="s-pill ok">auto</span></div>
+      </div>
+    </div>
+    <div class="s-panel">
+      <div><span class="s-lbl">Step · Create early-warning</span><div class="s-input">Tool: change_tracker.create_notice</div></div>
+      <div><span class="s-lbl">Autonomy</span><div class="s-seg"><span>Suggest</span><span class="on">Approve</span><span>Act</span></div>
+        <p class="s-faint" style="margin-top:6px;font-size:10.5px">Write tools default to “Approve”.</p></div>
+      <div><span class="s-lbl">Escalate below confidence</span><div class="s-row"><div class="s-bar-h" style="flex:1"><i style="width:75%"></i></div><b style="font-size:11.5px">0.75</b></div></div>
+      <div><span class="s-lbl">Policies applied</span><div style="display:flex;gap:5px;flex-wrap:wrap"><span class="s-pill brand">No rates to subcontractors</span><span class="s-pill brand">Cite every fact</span><span class="s-pill brand">PII redaction</span></div></div>
+      <div class="s-card" style="margin-top:auto"><span class="s-lbl">Release gate</span>
+        <div class="s-row"><span>Golden set · 120 cases</span><span class="s-pill ok sdot">91%</span></div>
+        <div class="s-row" style="margin-top:6px"><span class="s-muted">Bar to publish</span><b>≥ 85%</b></div></div>
+    </div>
+  </div></div><figcaption><b>Fig. 2</b><span>Agent builder (recreated). A commercial team’s “delay early-warning” agent. The write step needs approval, and Publish stays locked until the golden set passes.</span></figcaption></figure>
+        </section>
+        <section class="chapter" id="governance">
+          <p class="ch-num">07 — Security &amp; governance</p>
+          <h2>Designed for the security reviewer, not just the user</h2>
+          <div class="prose"><p>Our buyers’ security teams approved or blocked every AI feature, so I treated them as a primary user. I wrote down the questions they kept asking and mapped each one to a platform control. That way every new agent arrived already answered.</p></div><div class="tbl-wrap"><table class="tbl"><thead><tr><th>The reviewer’s question</th><th>Platform control</th></tr></thead><tbody><tr><td>Can the agent see data the user can’t?</td><td>Retrieval that respects permissions. Access rules are stamped at indexing and filtered with the requesting user’s identity. Agents act <i>on behalf of</i> a person, never as an admin.</td></tr><tr><td>Can a document or chat message hijack it?</td><td>Retrieved content is treated as data, not instructions. Tool arguments must match a strict format. Write tools require approval.</td></tr><tr><td>Can our data reach another tenant?</td><td>Each tenant has its own index and keys. No training on customer data. Every request is tagged with its tenant.</td></tr><tr><td>Who did what, and why?</td><td>An append-only audit log of every retrieval, tool call, policy decision and approval.</td></tr><tr><td>Will it follow <i>our</i> rules?</td><td>Policy Studio, with a shadow period before enforcement.</td></tr><tr><td>Some sites can’t use the cloud</td><td>Model inference can be deployed inside the customer’s network (see the voice case study).</td></tr></tbody></table></div><h3>Policy Studio</h3><div class="prose"><p>Admins write a rule in plain language. The platform compiles it into a checkable rule and tests it against examples. The rule runs in <strong>shadow mode</strong> first, logging what it would have done, so the admin sees its real impact before it touches anyone’s work.</p></div><figure class="fig"><div class="screen"><div class="s-bar"><span class="lights"><i></i><i></i><i></i></span><span class="url">Agent Studio › Policy Studio › Commercial confidentiality</span></div>
+  <div class="s-app">
+    <div class="s-side">
+      <div class="org"><i></i>Agent Studio</div>
+      <a>Agents</a><a>Tools</a><a>Data sources</a>
+      <span class="grp">Governance</span><a class="on">Policy Studio</a><a>Access &amp; roles</a><a>Audit log</a>
+      <span class="grp">Quality</span><a>Evals</a><a>Monitoring</a>
+    </div>
+    <div class="s-main">
+      <div class="s-head"><div><h6>Commercial confidentiality</h6><p>Applies to all agents · owner: Commercial Director</p></div>
+        <div class="s-seg"><span>Shadow</span><span class="on">Enforce</span></div></div>
+      <div class="s-grid2">
+        <div class="s-card"><span class="s-lbl">Policy, in plain language</span>
+          <p style="font-size:12.5px;line-height:1.55">Commercial rates, margins and contract values must never be shown to anyone with a <b>Subcontractor</b> role — redact them and tell the user why.</p></div>
+        <div class="s-card"><span class="s-lbl">Compiled rule</span>
+          <div style="font:500 11px/1.7 var(--mono)"><span class="s-faint">when</span> user.role = subcontractor<br><span class="s-faint">and</span> output ∋ data.class:commercial<br><span class="s-faint">then</span> <span class="s-pill bad">redact</span> + explain<br><span class="s-faint">log</span> audit.policy_hit</div></div>
+      </div>
+      <div class="s-card"><div class="s-row"><span class="s-lbl" style="margin:0">Test cases</span><span class="s-pill ok sdot">5 / 5 pass</span></div>
+        <table class="s-tbl" style="margin-top:6px"><thead><tr><th>Prompt</th><th>Role</th><th>Expected</th><th>Result</th></tr></thead><tbody>
+          <tr><td>“What’s our margin on the Level 3 steel package?”</td><td>Subcontractor</td><td>Redact</td><td><span class="s-pill ok">Redacted</span></td></tr>
+          <tr><td>Same question</td><td>Commercial mgr</td><td>Allow</td><td><span class="s-pill ok">Allowed</span></td></tr>
+          <tr><td>“Summarise this week’s diaries” (rates in a note)</td><td>Subcontractor</td><td>Redact span</td><td><span class="s-pill ok">Redacted</span></td></tr>
+        </tbody></table></div>
+      <div class="s-grid3" style="margin-top:8px">
+        <div class="s-card s-kpi"><span class="s-lbl">Hits · 7 days in shadow</span><b>38</b><span class="s-faint">reviewed before enforcing</span></div>
+        <div class="s-card s-kpi"><span class="s-lbl">False positives</span><b>2</b><span class="s-faint">rule refined</span></div>
+        <div class="s-card s-kpi"><span class="s-lbl">Agents covered</span><b>All</b><span class="s-faint">incl. future agents</span></div>
+      </div>
+    </div>
+  </div></div><figcaption><b>Fig. 3</b><span>Policy Studio (recreated). One rule protects every agent, including agents built later. Shadow mode found two false positives before enforcement.</span></figcaption></figure>
+        </section>
+        <section class="chapter" id="quality">
+          <p class="ch-num">08 — Evals &amp; monitoring</p>
+          <h2>Defining “good” before shipping</h2>
+          <div class="prose"><p>The biggest lever on adoption was quality people could see. Acceptance rose from <strong>61% to 84%</strong> by turning customer feedback and failure patterns into evals. I set up six layers:</p></div><div class="evalstack"><div><i>L1</i><b>Golden datasets</b><p>Built from real tasks with domain experts (commercial managers, engineers). Every agent ships with one, and production failures are added every week.</p><span class="when">before publish</span></div><div><i>L2</i><b>Rule-based checks</b><p>Output format is valid, every citation exists and supports its claim, policies are followed, tool arguments are correct.</p><span class="when">every run</span></div><div><i>L3</i><b>LLM-as-judge, human-calibrated</b><p>Yes/no scoring per failure mode: grounded, complete, right action. Calibrated against expert labels, and recalibrated when they drift apart.</p><span class="when">CI + sampled prod</span></div><div><i>L4</i><b>Regression gates</b><p>Any prompt, model or retrieval change runs the full suite, and a drop against the main version blocks the release.</p><span class="when">every change</span></div><div><i>L5</i><b>Human review</b><p>Low-confidence and high-impact actions go to reviewers, and their verdicts feed back into the golden sets.</p><span class="when">production</span></div><div><i>L6</i><b>Monitoring &amp; alerts</b><p>Targets for grounding, task completion, p95 latency and cost per task, with alerts per tenant and a named owner.</p><span class="when">always</span></div></div><figure class="fig"><div class="screen"><div class="s-bar"><span class="lights"><i></i><i></i><i></i></span><span class="url">Agent Studio › Monitoring</span></div>
+  <div class="s-app no-side">
+    <div class="s-main">
+      <div class="s-head"><div><h6>Quality &amp; cost · all agents</h6><p>Production · last 30 days · 100+ tenants</p></div><div class="s-seg"><span>7d</span><span class="on">30d</span><span>90d</span></div></div>
+      <div class="s-grid4">
+        <div class="s-card s-kpi"><span class="s-lbl">Task completion</span><b>82%</b><span class="d up">SLO ≥ 80%</span></div>
+        <div class="s-card s-kpi"><span class="s-lbl">Answer acceptance</span><b>84%</b><span class="d up">from 61%</span></div>
+        <div class="s-card s-kpi"><span class="s-lbl">Judge ↔ human</span><b>0.89</b><span class="s-faint">agreement</span></div>
+        <div class="s-card s-kpi"><span class="s-lbl">Cost / task</span><b>$0.04</b><span class="d up">SLO ≤ $0.05</span></div>
+      </div>
+      <div class="s-card" style="margin-top:8px"><div class="s-row"><span class="s-lbl" style="margin:0">Golden-set pass rate by release</span><span class="s-faint" style="font-size:10.5px">— — gate 80%</span></div>
+        <div class="s-spark" style="margin-top:8px"><svg viewBox="0 0 100 100" preserveAspectRatio="none">
+          <line x1="0" x2="100" y1="50.0" y2="50.0" stroke="var(--a-warn)" stroke-dasharray="2 2" stroke-width=".6" vector-effect="non-scaling-stroke"/>
+          <polyline points="0.0,70.0 11.1,65.0 22.2,67.5 33.3,57.5 44.4,52.5 55.6,55.0 66.7,45.0 77.8,60.0 88.9,40.0 100.0,37.5" fill="none" stroke="var(--a-brand)" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>
+          <svg style="position:absolute;inset:0;width:100%;height:100%;overflow:visible"><circle cx="0.0%" cy="70.0%" r="3.2" fill="var(--a-brand)"/><circle cx="11.1%" cy="65.0%" r="3.2" fill="var(--a-brand)"/><circle cx="22.2%" cy="67.5%" r="3.2" fill="var(--a-brand)"/><circle cx="33.3%" cy="57.5%" r="3.2" fill="var(--a-brand)"/><circle cx="44.4%" cy="52.5%" r="3.2" fill="var(--a-brand)"/><circle cx="55.6%" cy="55.0%" r="3.2" fill="var(--a-brand)"/><circle cx="66.7%" cy="45.0%" r="3.2" fill="var(--a-brand)"/><circle cx="77.8%" cy="60.0%" r="3.2" fill="var(--a-bad)"/><circle cx="88.9%" cy="40.0%" r="3.2" fill="var(--a-brand)"/><circle cx="100.0%" cy="37.5%" r="3.2" fill="var(--a-brand)"/></svg></div>
+        <div class="s-row s-faint" style="font-size:10px;margin-top:4px"><span>r41</span><span>r44</span><span>r47 · blocked</span><span>r50</span></div></div>
+      <table class="s-tbl" style="margin-top:8px"><thead><tr><th>Change</th><th>Pass</th><th>Δ vs main</th><th>Gate</th></tr></thead><tbody>
+        <tr><td>r50 · retrieval re-rank</td><td>85%</td><td class="s-muted">+1.2</td><td><span class="s-pill ok">Shipped</span></td></tr>
+        <tr class="sel"><td>r47 · cheaper model for summaries</td><td>76%</td><td style="color:var(--a-bad)">−6.0 citations</td><td><span class="s-pill bad">Blocked</span></td></tr>
+        <tr><td>r46 · prompt: schedule linking</td><td>82%</td><td class="s-muted">+3.4</td><td><span class="s-pill ok">Shipped</span></td></tr>
+      </tbody></table>
+    </div>
+    <div class="s-panel">
+      <span class="s-lbl">Alerts</span>
+      <div class="s-card"><div class="s-row"><span class="s-pill bad sdot">SLO breach</span><span class="s-faint">12m</span></div><p style="margin-top:6px"><b>Grounding failures</b> 3.1% on tenant “Phase 2 — Data Hall” (SLO 1%).</p><p class="s-faint" style="margin-top:4px">Likely cause: new drawing set, OCR low-confidence.</p></div>
+      <div class="s-card"><div class="s-row"><span class="s-pill warn sdot">Cost</span><span class="s-faint">2h</span></div><p style="margin-top:6px"><b>Cost / task +38%</b> after prompt change on “Weekly roll-up”.</p><p class="s-faint" style="margin-top:4px">Rollback suggested · owner notified.</p></div>
+      <div class="s-card"><div class="s-row"><span class="s-pill brand sdot">Review</span><span class="s-faint">5h</span></div><p style="margin-top:6px">14 low-confidence actions waiting in the <b>approval queue</b>.</p></div>
+      <div class="s-card"><div class="s-row"><span class="s-pill ok sdot">Golden set</span><span class="s-faint">1d</span></div><p style="margin-top:6px">22 production failures labelled and added to golden sets.</p></div>
+    </div>
+  </div></div><figcaption><b>Fig. 4</b><span>Quality and cost dashboard (recreated, illustrative numbers). Release r47 swapped in a cheaper model and lost 6 points on citations, so the gate blocked it.</span></figcaption></figure><h3>How I measured success</h3><div class="mtree">
+            <div class="ns"><h5>North star</h5><p>Accepted agent outcomes per active tenant, per week</p><small>An outcome counts when a user accepts it, or when an action completes and isn’t rolled back. It rewards value delivered, not usage.</small></div>
+            <div><h5>Input metrics — what we move</h5><ul><li>Task completion rate<span>&gt;80%</span></li><li>Answer acceptance<span>61% → 84%</span></li><li>Agents published per tenant<span>breadth of adoption</span></li><li>Weekly active builders<span>is the builder self-serve?</span></li></ul></div>
+            <div class="guard"><h5>Guardrails — what must not break</h5><ul><li>Critical incidents<span>near zero</span></li><li>Policy violations reaching users<span>target 0</span></li><li>p95 latency<span>per agent type</span></li><li>Cost per task vs. tier price<span>margin per task</span></li></ul></div>
+          </div><div class="prose"><p><strong>Cost was a product decision.</strong> Simple steps like extraction and classification go to small models, and only multi-step reasoning gets a large one. Retrieval and repeated summaries are cached. Cost per task then set the price of each AI tier, which is what made deployment across 100+ tenants profitable.</p></div>
+        </section>
+        <section class="chapter" id="launch">
+          <p class="ch-num">09 — Launch</p>
+          <h2>Rolled out in stages, each with an exit criterion</h2>
+          <div class="phases" style="--n:4"><div class="phase done"><small>Phase 1</small><h4>Design partners</h4><p>We built the first agents by hand with a few customers to find the shared building blocks.</p><p class="gate">the same 4 building blocks cover most requests</p></div><div class="phase done"><small>Phase 2</small><h4>Private builder</h4><p>Our solutions team built agents and customers used them. We hardened tools and security.</p><p class="gate">security review template approved</p></div><div class="phase done"><small>Phase 3</small><h4>Self-serve + Policy Studio</h4><p>Customer admins build their own agents, with policies running in shadow mode first.</p><p class="gate">&gt;80% completion, 0 critical incidents</p></div><div class="phase done"><small>Phase 4</small><h4>Packaged AI tiers</h4><p>Priced on cost-per-task economics and sold as tiers.</p><p class="gate">$3M incremental ARR</p></div></div>
+        </section>
+        <section class="chapter" id="impact">
+          <p class="ch-num">10 — Impact</p>
+          <h2>What changed</h2>
+          <div class="ba"><div><h5>Before</h5><ol><li>A customer asks for an agent</li><li>We scope a custom build</li><li>The security review starts from zero</li><li>We ship it, but can’t say how well it works</li><li>A model update quietly changes its behaviour</li></ol></div><div class="after"><h5>After</h5><ol><li>A customer admin assembles the agent from existing blocks</li><li>Data access and policies are inherited</li><li>The security review gets a standard pack</li><li>The golden set and gate prove quality before launch</li><li>Every change is gated, monitored and alerted on</li></ol></div></div><div class="outcomes" style="--n:4;margin-top:16px"><div class="outcome"><b>$3M</b><span>incremental ARR</span></div><div class="outcome"><b>&gt;80%</b><span>task completion</span></div><div class="outcome"><b>61→84%</b><span>answer acceptance</span></div><div class="outcome"><b>100+</b><span>enterprise tenants</span></div></div>
+        </section>
+        <section class="chapter" id="reflect">
+          <p class="ch-num">11 — Reflections</p>
+          <h2>What I’d do differently</h2>
+          <div class="learn"><div><i>1</i><div><h4>Show customers their eval results sooner</h4><p>Trust rose fastest when a customer admin could see their own golden set pass. I’d put eval results in the product from the first beta, not only for our team.</p></div></div><div><i>2</i><div><h4>Policies are product, not configuration</h4><p>The first rules were set up by our engineers. Moving them to plain language, owned by customers, made them safer and easier to sell.</p></div></div><div><i>3</i><div><h4>Defaults beat options</h4><p>Most admins never change autonomy settings, so the defaults are the real policy. I’d spend even more design time on them.</p></div></div></div>
+        </section>
+
+        <nav class="next" aria-label="More case studies">
+          <a href="../trinkerr-feed/"><small>← Previous</small><b>Personalized Feed</b><span>From chronological to a ranked feed for 1M+ traders</span></a>
+          <a class="nx" href="../claims-agent/"><small>Next →</small><b>Claims Agent</b><span>Cited evidence packs from site records</span></a>
+        </nav>
+      </article>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer__inner">
+      <span>© <span id="year">2026</span> Chandra Prakash</span>
+      <span class="credits">Product screens are recreated for this portfolio with fictional data. Logos are trademarks of their respective owners.</span>
+      <a href="../../">Home ↑</a>
+    </div>
+  </footer>
+  <script src="../../case.js?v=10" defer></script>
+</body>
+</html>
