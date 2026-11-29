@@ -6,7 +6,7 @@ from c1_platform import builder
 from c4_voice import phone2
 from c5_trinkerr import feed as feed_phone
 
-V = '36'
+V = '40'
 
 def strip_live(html):  # tile art is decorative: no templates, no nested links
     html = re.sub(r'<template[\s\S]*?</template>', '', html)
@@ -174,7 +174,6 @@ html = f'''<!doctype html>
       <div class="hero-text">
       <div class="eyebrow"><span class="status"></span> Senior AI Product Manager · San Francisco, CA</div>
       <h1>I build AI products <span class="accent">— and the tools behind them.</span></h1>
-      <p class="lede">9+ years shipping <strong>0→1 AI/ML products</strong> (agents, multimodal RAG and evals) for complex, real-world problems, most recently at <span class="at-chip"><img src="{L}" alt="">Laminar</span>. I also build what I spec.</p>
       <div class="actions">
         <a class="btn-pill" href="#work">Read case studies ↓</a>
         <button class="text-btn" id="aboutToggle" type="button" aria-expanded="false" aria-controls="about">A little about me</button>
@@ -184,28 +183,21 @@ html = f'''<!doctype html>
         <p>I like untangling messy, high-stakes workflows (construction claims, plant breakdowns, trading feeds) and finding the one place where AI genuinely helps.</p>
         <p>I also build what I spec. Evals tooling, on-device voice AI and developer tools all live on my GitHub, because prototypes settle debates faster than documents.</p>
       </div>
-      <div class="proof">
-        <div class="pgrp"><span class="plbl">Studied at</span><ul class="logos">
-          <li data-name="UW Foster School of Business"><img src="img/edu/uw-dark.svg" alt="University of Washington"></li>
-          <li class="w" data-name="Indian School of Business"><img src="img/edu/isb-dark.png" alt="Indian School of Business"></li>
-          <li data-name="University of Delhi"><img src="img/edu/du-dark.png" alt="University of Delhi"></li>
-        </ul></div>
-      </div>
       </div>
       {DECK}
       </div>
-      <section class="signals-board" aria-label="At a glance">
-        <div class="sb">
-          <div class="sb-c"><span class="sb-k">Experience</span><b>9+ yrs</b><p>0→1 AI/ML and data products · Senior AI PM, ex-founder</p></div>
-          <div class="sb-c"><span class="sb-k">Business impact</span><b>$3M ARR</b><p>from packaged AI tiers I launched</p></div>
-          <div class="sb-c"><span class="sb-k">AI quality</span><b>61→84%</b><p>answer acceptance · &gt;80% agent task completion · ≈0 critical incidents</p></div>
-          <div class="sb-c"><span class="sb-k">Scale</span><b>100+</b><p>enterprise tenants ($10B+ project value) · 1M+ users at Trinkerr</p></div>
+      <div class="rail reveal">
+        <div class="rail-top">
+          <div><span class="sb-k">Experience</span><b>9+ yrs</b><small>0→1 AI/ML products</small></div>
+          <div><span class="sb-k">Impact</span><b>$3M ARR</b><small>61→84% answer acceptance</small></div>
+          <div><span class="sb-k">Domain</span><b>Enterprise SaaS</b><small>100+ tenants · $10B+ projects</small></div>
+          <div class="rail-edu"><span class="sb-k">Studied at</span><ul class="logos">
+            <li data-name="UW Foster School of Business"><img src="img/edu/uw-dark.svg" alt="University of Washington"></li>
+            <li class="w" data-name="Indian School of Business"><img src="img/edu/isb-dark.png" alt="Indian School of Business"></li>
+            <li data-name="University of Delhi"><img src="img/edu/du-dark.png" alt="University of Delhi"></li></ul></div>
         </div>
-        <div class="sb-row">
-          <div class="sb-dom"><span class="sb-k">Domains</span><span class="chips"><i>Enterprise SaaS</i><i>Construction &amp; infrastructure</i><i>Data centers &amp; nuclear</i><i>Fintech &amp; trading</i></span></div>
-          <div class="sb-cl"><span class="sb-k">AI used on projects for</span><span class="cl-logos">{CLIENTS}</span></div>
-        </div>
-      </section>
+        <div class="rail-bottom"><p class="cm-label">My AI is used on projects for</p><div class="cm-viewport"><div class="cm-track">{cm}</div></div></div>
+      </div>
     </section>
 
     <section class="section" id="work">
