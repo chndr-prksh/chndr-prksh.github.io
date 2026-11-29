@@ -447,3 +447,4 @@
   .case-card__art > .screen { min-width: 540px; right: auto !important; }
 }
 @media (max-width: 760px) { .phone .screen { height: 540px; } .case-card__art .phone .screen { height: 420px; } }
+.case-card__meta .fmt { margin-left: auto; padding: 4px 8px; border-radius: 999px; border: 1px solid var(--line-2); color: var(--muted); font-size: 10.5px; letter-spacing: .04em; }

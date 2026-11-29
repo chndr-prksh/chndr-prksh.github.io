@@ -16,11 +16,115 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../../styles.css?v=10">
-  <link rel="stylesheet" href="../../case.css?v=10">
+  <link rel="stylesheet" href="../../styles.css?v=12">
+  <link rel="stylesheet" href="../../case.css?v=12">
+  <link rel="stylesheet" href="../../cs2.css?v=12">
+  <style>
+.v-hero { padding-top: clamp(40px, 6vw, 80px); }
+.h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(40px, 6vw, 80px); line-height: 1; letter-spacing: -0.035em; max-width: 16ch; }
+.h1 em { font-style: italic; color: var(--hue); }
+.wav { display: flex; align-items: center; gap: 3px; height: 70px; }
+.wav i { flex: 1; height: calc(var(--h) * 100%); border-radius: 3px; background: var(--hue); opacity: .85; transform-origin: center; animation: wv 2.4s ease-in-out infinite; animation-delay: calc(var(--h) * -3s); }
+@keyframes wv { 50% { transform: scaleY(.55); } }
+.said { margin-top: 40px; padding: 24px 26px; border-radius: 20px; border: 1px solid var(--line); background: var(--surface); }
+.said p { margin-top: 18px; font: italic 400 clamp(19px, 2.1vw, 26px)/1.4 var(--serif); max-width: 60ch; }
+
+.conds { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.cond { padding: 22px; border-radius: 18px; border: 1px solid var(--line); background: var(--bg); }
+.cond b { display: block; font: 400 34px/1 var(--serif); color: var(--hue); margin-bottom: 14px; }
+.cond h4 { margin: 0 0 4px; font-size: 16.5px; font-weight: 600; }
+.cond p { font-size: 14px; color: var(--muted); line-height: 1.55; }
+.cond .resp { margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--line-2); color: var(--text); }
+.cond .resp::before { content: "→ "; color: var(--hue); }
+
+.stepper { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 26px; align-items: start; }
+.stepper > *, .st { min-width: 0; }
+.st-list { display: grid; gap: 6px; position: sticky; top: 96px; }
+.st { all: unset; cursor: pointer; display: grid; grid-template-columns: 30px 1fr; column-gap: 12px; padding: 12px 14px; border-radius: 14px; border: 1px solid var(--line); transition: background .2s, border-color .2s; }
+.st span { grid-row: span 2; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; font: 600 12px/1 var(--mono); border: 1px solid var(--line-2); color: var(--muted); }
+.st b { font-size: 15px; }
+.st small { font-size: 12.5px; color: var(--faint); }
+.st:hover { border-color: var(--line-2); }
+.st.on { background: color-mix(in srgb, var(--hue) 10%, transparent); border-color: color-mix(in srgb, var(--hue) 50%, var(--line)); }
+.st.on span { background: var(--hue); color: #0b0c10; border-color: transparent; }
+.st:focus-visible { outline: 2px solid var(--hue); }
+.sv { display: none; animation: fadeup .45s cubic-bezier(.2,.7,.2,1); }
+.sv.on { display: block; }
+@keyframes fadeup { from { opacity: 0; transform: translateY(10px); } }
+.sv__vis { padding: 26px; border-radius: 20px; border: 1px solid var(--line); background: var(--bg-2); min-height: 300px; display: flex; flex-direction: column; justify-content: center; }
+.wav.big { height: 150px; }
+.wav.big i:nth-child(n+19):nth-child(-n+26), .wav.big i:nth-child(n+93) { background: var(--faint); opacity: .35; animation: none; }
+.wav-legend { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 18px; font-size: 13px; color: var(--muted); }
+.wav-legend i { display: inline-block; width: 14px; height: 8px; border-radius: 3px; margin-right: 6px; vertical-align: 1px; }
+.wav-legend .sp { background: var(--hue); } .wav-legend .sil { background: var(--faint); opacity: .5; }
+.asr { display: grid; gap: 14px; }
+.asr > div { padding: 18px; border-radius: 14px; background: var(--bg); border: 1px solid var(--line); }
+.lbl2 { display: block; font: 500 10.5px/1 var(--mono); text-transform: uppercase; letter-spacing: .08em; color: var(--faint); margin-bottom: 10px; }
+.lbl2.ok { color: var(--hue); }
+.asr p { font-size: 17px; line-height: 1.6; }
+.asr s { text-decoration: none; background: color-mix(in srgb, #ff6b63 22%, transparent); color: #ff8a83; border-radius: 4px; padding: 0 3px; }
+.asr u { text-decoration: none; background: color-mix(in srgb, var(--hue) 22%, transparent); border-radius: 4px; padding: 0 3px; }
+.ents { font: 400 clamp(20px, 2vw, 25px)/2.3 var(--serif); }
+.ents mark { position: relative; background: color-mix(in srgb, var(--c) 20%, transparent); color: inherit; border-bottom: 2px solid var(--c); padding: 0 3px; border-radius: 4px; }
+.ents mark small { position: absolute; left: 0; top: -1.5em; font: 600 10px/1 var(--mono); text-transform: uppercase; letter-spacing: .06em; color: var(--c); white-space: nowrap; }
+.e-iss { --c: #ff9e6b; } .e-loc { --c: #6cb6ff; } .e-who { --c: #f0c75a; } .e-due { --c: #4fd1a1; }
+.fill { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 18px; align-items: start; }
+.schema { margin: 0; padding: 16px; border-radius: 14px; background: #0e1013; color: #c9ccd3; font: 500 12px/1.6 var(--mono); overflow-x: auto; border: 1px solid var(--line); }
+.filled { display: grid; gap: 8px; }
+.f { display: grid; grid-template-columns: 96px 1fr 60px; gap: 10px; align-items: center; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--line); background: var(--bg); font-size: 14px; }
+.f span { font: 500 10.5px/1 var(--mono); text-transform: uppercase; letter-spacing: .06em; color: var(--faint); }
+.f i { height: 6px; border-radius: 6px; background: linear-gradient(90deg, var(--hue) calc(var(--c) * 100%), var(--line) 0); }
+.f.low { border-color: color-mix(in srgb, #f0a85a 60%, var(--line)); background: color-mix(in srgb, #f0a85a 8%, var(--bg)); }
+.f.low i { background: linear-gradient(90deg, #f0a85a calc(var(--c) * 100%), var(--line) 0); }
+.f.miss { border-style: dashed; border-color: #ff6b63; }
+.f.miss b { color: #ff8a83; font-weight: 500; }
+.confirm { display: grid; grid-template-columns: auto 1fr; gap: 30px; align-items: center; }
+.confirm__notes p { font-size: 15px; line-height: 1.55; color: var(--muted); }
+.confirm__notes p + p { margin-top: 12px; }
+.confirm__notes b { color: var(--text); }
+
+.bmap { display: grid; grid-template-columns: minmax(0, 1fr) 220px; gap: 18px; align-items: stretch; }
+.bmap__net { position: relative; padding: 38px 20px 22px; border-radius: 22px; border: 2px solid var(--hue); background: color-mix(in srgb, var(--hue) 5%, transparent); }
+.bmap__tag { position: absolute; top: -12px; left: 20px; padding: 3px 10px; border-radius: 999px; background: var(--hue); color: #0b0c10; font: 600 11px/1.4 var(--mono); text-transform: uppercase; letter-spacing: .05em; }
+.bm-row { display: grid; grid-template-columns: 1fr auto 1fr auto 1.7fr auto 1fr; gap: 8px; align-items: center; }
+.bm { padding: 14px; border-radius: 14px; border: 1px solid var(--line-2); background: var(--bg); }
+.bm small { display: block; font: 500 10px/1.3 var(--mono); text-transform: uppercase; letter-spacing: .07em; color: var(--faint); margin-bottom: 6px; }
+.bm b { display: block; font-size: 14px; }
+.bm span { font-size: 12.5px; color: var(--muted); }
+.bm--node { border-color: var(--hue); }
+.bm-inner { display: grid; gap: 5px; }
+.bm-inner span { padding: 5px 8px; border-radius: 7px; background: var(--surface-2); font-size: 12px; color: var(--text); }
+.bm-arr { color: var(--faint); }
+.bmap__out { padding: 20px; border-radius: 22px; border: 2px dashed var(--line-2); display: flex; flex-direction: column; justify-content: center; gap: 8px; position: relative; }
+.bmap__out b { font-size: 15px; text-decoration: line-through; text-decoration-color: #ff6b63; text-decoration-thickness: 2px; }
+.bmap__out span { font-size: 13.5px; color: var(--muted); }
+
+@media (max-width: 1000px) {
+  .conds { grid-template-columns: 1fr 1fr; }
+  .stepper { grid-template-columns: 1fr; }
+  .st-list { position: static; grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .st { grid-template-columns: 1fr; text-align: center; justify-items: center; padding: 10px 2px; }
+  .st-list { gap: 4px; }
+  .st span { grid-row: auto; margin-bottom: 6px; }
+  .st small { display: none; }
+  .fill, .confirm { grid-template-columns: 1fr; }
+  .confirm .phone { justify-self: center; }
+  .bmap { grid-template-columns: 1fr; }
+  .bm-row { grid-template-columns: 1fr; }
+  .bm-arr { transform: rotate(90deg); justify-self: center; }
+}
+@media (max-width: 640px) {
+  .conds { grid-template-columns: 1fr; }
+  .st b { font-size: 12px; }
+  .sv__vis { padding: 16px; }
+  .f { grid-template-columns: 80px 1fr; }
+  .f i { grid-column: 1 / -1; }
+}
+@media (prefers-reduced-motion: reduce) { .wav i { animation: none; } }
+</style>
   <script>(function () { var t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; })();</script>
 </head>
-<body style="--hue:#6cb6ff">
+<body class="" style="--hue:#6cb6ff">
   <a class="skip" href="#main">Skip to content</a>
   <div class="progress" aria-hidden="true"><span></span></div>
   <header class="nav" id="nav">
@@ -43,60 +147,40 @@
   </header>
 
   <main id="main" class="cs">
-    <header class="cs-hero">
+
+    <header class="sec v-hero">
       <div class="wrap">
         <p class="crumbs"><a href="../../#cases">Case studies</a><span>/</span><img src="../../img/logos/laminar.webp" alt="" width="22" height="22"><span>Laminar · Shape</span></p>
-        <h1>Say it on site. <em>File it</em> without typing, or the cloud.</h1>
-        <p class="cs-dek">Site teams log issues wearing gloves, in noise, often with no signal. Some of our customers’ sites, such as nuclear and data-centre programmes, can’t send audio to any cloud. I led an on-premise voice pipeline that turns a spoken note into a structured issue, daily report or form, with the speech and language models running inside the customer’s own network.</p>
-        <dl class="cs-meta"><div><dt>Role</dt><dd>Senior AI PM · 0→1 owner</dd></div><div><dt>Users</dt><dd>Site engineers, supervisors, safety and quality inspectors</dd></div><div><dt>Constraint</dt><dd>No audio or text may leave the customer network</dd></div><div><dt>Approach</dt><dd>On-prem speech recognition + small LLM · schema-constrained extraction</dd></div></dl>
-        <div class="outcomes" style="--n:4"><div class="outcome"><b>0 bytes</b><span>of audio or transcripts leave the customer network</span></div><div class="outcome outcome--qual"><b>Any form</b><span>the form definition is the extraction schema</span></div><div class="outcome outcome--qual"><b>Field-level trust</b><span>Low-confidence fields are flagged; missing ones are requested</span></div><div class="outcome outcome--qual"><b>Offline first</b><span>Capture without signal; sync when back on the network</span></div></div>
-        
+        <h1 class="h1">Say it on site. <em>File it</em> without typing, or the cloud.</h1>
+        <p class="sec-lede">Site teams record issues wearing gloves, in noise, often with no signal. Some of our customers’ sites can’t send audio to any cloud. I led an on-prem voice pipeline that turns one spoken sentence into a correct, structured record.</p>
+        <dl class="meta-line"><div><dt>Role</dt><dd>Senior AI PM · 0→1 owner</dd></div><div><dt>Users</dt><dd>Site engineers, supervisors, safety and quality inspectors</dd></div><div><dt>Constraint</dt><dd>No audio or text leaves the customer network</dd></div></dl>
+        <div class="said reveal"><div class="wav"><i style="--h:0.43"></i><i style="--h:0.28"></i><i style="--h:0.7"></i><i style="--h:0.21"></i><i style="--h:0.61"></i><i style="--h:0.46"></i><i style="--h:0.2"></i><i style="--h:0.58"></i><i style="--h:0.18"></i><i style="--h:0.52"></i><i style="--h:0.21"></i><i style="--h:0.23"></i><i style="--h:0.51"></i><i style="--h:0.85"></i><i style="--h:0.26"></i><i style="--h:0.34"></i><i style="--h:0.68"></i><i style="--h:0.96"></i><i style="--h:0.64"></i><i style="--h:0.27"></i><i style="--h:0.44"></i><i style="--h:0.16"></i><i style="--h:0.41"></i><i style="--h:0.24"></i><i style="--h:0.19"></i><i style="--h:0.19"></i><i style="--h:0.41"></i><i style="--h:0.84"></i><i style="--h:0.3"></i><i style="--h:0.64"></i><i style="--h:0.69"></i><i style="--h:0.47"></i><i style="--h:0.62"></i><i style="--h:0.2"></i><i style="--h:0.2"></i><i style="--h:0.33"></i><i style="--h:0.73"></i><i style="--h:0.51"></i><i style="--h:0.42"></i><i style="--h:0.65"></i><i style="--h:0.54"></i><i style="--h:0.4"></i><i style="--h:0.83"></i><i style="--h:0.74"></i><i style="--h:0.36"></i><i style="--h:0.64"></i><i style="--h:0.6"></i><i style="--h:0.89"></i><i style="--h:0.77"></i><i style="--h:0.39"></i><i style="--h:0.98"></i><i style="--h:0.25"></i><i style="--h:0.51"></i><i style="--h:0.79"></i><i style="--h:0.28"></i><i style="--h:0.57"></i><i style="--h:0.18"></i><i style="--h:0.72"></i><i style="--h:0.8"></i><i style="--h:0.64"></i><i style="--h:0.89"></i><i style="--h:0.42"></i><i style="--h:0.74"></i><i style="--h:0.66"></i><i style="--h:0.64"></i><i style="--h:0.54"></i><i style="--h:0.86"></i><i style="--h:0.95"></i><i style="--h:0.55"></i><i style="--h:0.71"></i><i style="--h:0.2"></i><i style="--h:0.75"></i><i style="--h:0.7"></i><i style="--h:0.99"></i><i style="--h:0.85"></i><i style="--h:0.39"></i><i style="--h:0.48"></i><i style="--h:0.72"></i><i style="--h:0.17"></i><i style="--h:0.54"></i><i style="--h:0.29"></i><i style="--h:0.25"></i><i style="--h:0.2"></i><i style="--h:0.8"></i><i style="--h:0.26"></i><i style="--h:0.36"></i><i style="--h:0.48"></i><i style="--h:0.89"></i><i style="--h:0.22"></i><i style="--h:0.53"></i><i style="--h:0.62"></i><i style="--h:0.9"></i><i style="--h:0.85"></i><i style="--h:0.41"></i><i style="--h:0.23"></i><i style="--h:0.27"></i><i style="--h:0.26"></i><i style="--h:0.41"></i><i style="--h:0.43"></i><i style="--h:0.19"></i><i style="--h:0.2"></i><i style="--h:0.22"></i><i style="--h:0.22"></i><i style="--h:0.29"></i><i style="--h:0.33"></i><i style="--h:0.23"></i><i style="--h:0.15"></i><i style="--h:0.27"></i><i style="--h:0.26"></i><i style="--h:0.32"></i></div><p>“Fire stopping missing around the cable tray penetration, level three, gridline C4, riser two side. Looks like the drylining crew skipped it. Needs fixing before the inspection Friday.”</p></div>
       </div>
     </header>
 
-    <div class="wrap cs-body">
-      <aside class="toc" aria-label="On this page"><p>On this page</p><ol><li><a href="#tldr">In short</a></li><li><a href="#context">Context</a></li><li><a href="#discovery">Discovery</a></li><li><a href="#bet">Options &amp; the bet</a></li><li><a href="#system">The system</a></li><li><a href="#design">Design</a></li><li><a href="#quality">Quality</a></li><li><a href="#launch">Rollout</a></li><li><a href="#impact">Impact</a></li><li><a href="#reflect">Reflections</a></li></ol></aside>
-      <article class="content">
-        <section class="chapter" id="tldr">
-          <p class="ch-num">01 — In short</p>
-          <h2>The short version</h2>
-          <div class="tldr"><div><h4>Problem</h4><p>Typing a full issue on site is slow, so reports were short, late or skipped. For regulated customers, cloud speech APIs were ruled out completely.</p></div><div><h4>The bet</h4><p>One voice pipeline that runs inside the customer’s network. Speech recognition tuned to site language, and a small LLM that fills any form’s schema, with a person confirming before anything is filed.</p></div><div><h4>Result</h4><p>Site teams speak an issue and check a pre-filled form in seconds, including on sites where cloud AI isn’t allowed.</p></div></div>
-        </section>
-        <section class="chapter" id="context">
-          <p class="ch-num">02 — Context</p>
-          <h2>Two problems in one</h2>
-          <div class="prose"><p class="lead">There were two blockers. Forms were too slow to fill on site, and the customers who most needed better records couldn’t use cloud AI at all.</p><p>Shape already used AI to turn rough site notes and photos into structured issues. But nuclear and data-centre programmes have strict data-residency and security rules, and audio of their sites can’t go to a third-party API. Those same programmes have the strictest record-keeping requirements. They had the most to gain and couldn’t use the feature.</p></div><div class="reframe"><div><small>The ask, as it arrived</small><p>“Add voice input to the app.”</p></div><div class="arrow">→</div><div class="to"><small>The problem, reframed</small><p>Let anyone on any site turn speech into a correct, structured record, without the data ever leaving the customer’s network.</p></div></div>
-        </section>
-        <section class="chapter" id="discovery">
-          <p class="ch-num">03 — Discovery</p>
-          <h2>What we heard on site</h2>
-          <div class="insights"><div class="insight"><i>01</i><h4>The form is the friction</h4><p>People happily describe a problem out loud, but typed reports were short and filed at the end of the shift.</p><p class="so">Capture at the moment, by voice. Structure it afterwards.</p></div><div class="insight"><i>02</i><h4>Regulated sites can’t send audio out</h4><p>Security teams required everything, including model inference, to run inside their network.</p><p class="so">On-prem is a requirement, so one deployable package has to fit on a single server.</p></div><div class="insight"><i>03</i><h4>Generic speech recognition fails on site language</h4><p>Gridlines (“C4”), equipment tags, trade names, accents and plant noise all broke off-the-shelf models.</p><p class="so">Add site vocabulary and tune on real site audio, not benchmarks.</p></div><div class="insight"><i>04</i><h4>A wrong field is worse than an empty one</h4><p>A wrongly assigned issue goes to the wrong firm, and work stalls quietly.</p><p class="so">Show confidence per field, ask for missing required fields, and never submit automatically.</p></div></div>
-        </section>
-        <section class="chapter" id="bet">
-          <p class="ch-num">04 — Options &amp; the bet</p>
-          <h2>Where should the model run?</h2>
-          <div class="tbl-wrap"><table class="tbl"><thead><tr><th>Option</th><th>Upside</th><th>Downside</th><th>Call</th></tr></thead><tbody><tr><td>Cloud speech API</td><td>Best out-of-the-box accuracy</td><td>Banned for regulated customers; sends audio to a third party</td><td><span class="v v--no">Rejected</span></td></tr><tr><td>Fully on the phone</td><td>Most private; works offline</td><td>Older phones can’t run a model good enough for site jargon</td><td><span class="v v--later">Capture only</span></td></tr><tr class="pick"><td>On-prem server in the customer’s network</td><td>Private, fast and accurate enough; one package for every regulated customer</td><td>We operate hardware we don’t own</td><td><span class="v v--go">The bet</span></td></tr><tr><td>Better typed forms, no AI</td><td>No model risk</td><td>Doesn’t fix the core friction</td><td><span class="v v--no">Baseline only</span></td></tr></tbody></table></div><div class="decisions"><div class="decision"><b>Model size</b><div><h4>Small models, chosen to fit one server</h4><p>An open-weight speech model plus a small LLM, sized to run on one GPU server with predictable latency. I set latency and accuracy bars on the customer’s target hardware, not on our dev machines.</p><p class="tradeoff"><em>Trade-off</em>Less raw quality than the largest models, made up for with site vocabulary and schema constraints.</p></div></div><div class="decision"><b>Generality</b><div><h4>The form definition is the schema</h4><p>Extraction is constrained to each form’s field schema and its lists of allowed values, so issues, daily reports and inspections all work without a custom model.</p><p class="tradeoff"><em>Trade-off</em>Free-form nuance gets lost. The original transcript is attached to every record.</p></div></div><div class="decision"><b>Trust</b><div><h4>A person always confirms</h4><p>A confirm screen with field-level confidence. Low-confidence fields are highlighted and missing required fields are requested.</p><p class="tradeoff"><em>Trade-off</em>One extra tap, in exchange for no wrong records filed automatically.</p></div></div></div>
-        </section>
-        <section class="chapter" id="system">
-          <p class="ch-num">05 — The system</p>
-          <h2>How it works</h2>
-          <figure class="fig"><div class="flow"><div class="flow__row chain" style="--cols:3"><div class="node"><small>On site</small><b>Phone app</b><span>hold to talk; works offline and queues</span></div><div class="node"><b>Site network</b><span>Wi-Fi or private LTE</span></div><div class="node node--hot"><b>On-prem inference node</b><span>one GPU server or VM in the customer’s data centre</span></div></div><div class="flow__row chain" style="--cols:4"><div class="node"><small>Inside the node</small><b>Voice detection + denoise</b><span>trims silence, handles plant noise</span></div><div class="node node--hot"><b>Speech recognition</b><span>open-weight model + site vocabulary</span></div><div class="node node--hot"><b>Field extractor</b><span>small LLM; output must match the form schema</span></div><div class="node"><b>Validator</b><span>required fields, project lists, confidence</span></div></div><div class="flow__row" style="--cols:3"><div class="node node--human"><small>Output</small><b>Confirm screen</b><span>a person checks and submits; never auto-filed</span></div><div class="node"><b>Issue Tracker / daily report / any form</b><span>the form definition is the schema</span></div><div class="node"><b>Telemetry, on-prem</b><span>error rates and edits, no audio</span></div></div><div class="flow__band"><b>Data boundary</b><span>Audio, transcripts and models stay inside the customer network. Nothing goes to a third-party API.</span></div></div><figcaption><b>Fig. 1</b><span>The full pipeline runs inside the customer’s data boundary. The highlighted parts carry the product risk: where it runs, how it handles site language, and keeping output inside the schema.</span></figcaption></figure>
-        </section>
-        <section class="chapter" id="design">
-          <p class="ch-num">06 — Design</p>
-          <h2>Speak, then check</h2>
-          <div class="prose"><p>Two screens, two jobs. <strong>Capture</strong> needs to work one-handed, in noise and offline. <strong>Confirm</strong> shows the person what to check, not what to read: confident fields look settled, uncertain ones stand out, and missing ones ask for input.</p></div><figure class="fig"><div class="phone-pair"><div class="phone"><div class="screen"><div class="p-status"><span>9:41</span><span class="isl"></span><span>●●●</span></div>
-  <div class="p-body">
-    <div class="s-row"><span class="p-title">New issue</span><span class="s-pill ok sdot">On-prem</span></div>
-    <div class="p-tabs"><span class="on">Voice</span><span>Form</span><span>Photos</span></div>
-    <div class="s-card" style="font-size:12.5px;line-height:1.55">
-      <span class="s-lbl">Live transcript</span>
-      “Fire stopping missing around the cable tray penetration, <b>level three, gridline C4</b>, riser two side. Looks like the drylining crew skipped it. Needs fixing before the inspection Friday<span class="s-faint">…</span>”
-    </div>
-    <div class="s-card" style="font-size:11px"><span class="s-lbl">Site vocabulary matched</span>
-      <div style="display:flex;gap:5px;flex-wrap:wrap"><span class="s-pill brand">gridline C4</span><span class="s-pill brand">riser 2</span><span class="s-pill brand">fire stopping</span><span class="s-pill brand">drylining</span></div></div>
-    <div class="p-mic"><div class="p-wave"><i style="animation-delay:0ms"></i><i style="animation-delay:83ms"></i><i style="animation-delay:166ms"></i><i style="animation-delay:249ms"></i><i style="animation-delay:332ms"></i><i style="animation-delay:415ms"></i><i style="animation-delay:498ms"></i><i style="animation-delay:581ms"></i><i style="animation-delay:664ms"></i><i style="animation-delay:747ms"></i><i style="animation-delay:830ms"></i><i style="animation-delay:13ms"></i><i style="animation-delay:96ms"></i><i style="animation-delay:179ms"></i><i style="animation-delay:262ms"></i><i style="animation-delay:345ms"></i><i style="animation-delay:428ms"></i><i style="animation-delay:511ms"></i><i style="animation-delay:594ms"></i><i style="animation-delay:677ms"></i><i style="animation-delay:760ms"></i><i style="animation-delay:843ms"></i><i style="animation-delay:26ms"></i><i style="animation-delay:109ms"></i><i style="animation-delay:192ms"></i><i style="animation-delay:275ms"></i></div><button aria-hidden="true"></button><span class="s-faint" style="font-size:10.5px">Release to finish · audio stays on site</span></div>
-  </div></div></div><div class="phone"><div class="screen"><div class="p-status"><span>9:41</span><span class="isl"></span><span>●●●</span></div>
+    <section class="sec sec--tint">
+      <div class="wrap">
+        <div class="sec-head reveal"><p class="ch-num">01 — Design constraints</p><h2>Built for the <em>worst ten seconds</em> of a site worker’s day</h2><p class="sec-lede">I didn’t design for the demo room. I designed for the moment someone spots a problem on a ladder, in a riser, with gloves on. Each constraint became a requirement.</p></div>
+        <div class="conds"><div class="cond reveal"><b>85 dB</b><h4>Plant noise</h4><p>Generators, breakers and wind.</p><p class="resp">Voice detection and denoising on the server; evaluated on noisy site audio, not studio speech.</p></div><div class="cond reveal"><b>🧤</b><h4>Gloves and ladders</h4><p>One hand, no typing, no fine taps.</p><p class="resp">Hold-to-talk with a thumb-sized target; one screen to confirm.</p></div><div class="cond reveal"><b>0 bars</b><h4>No signal</h4><p>Basements, risers, steel frames.</p><p class="resp">Capture offline and queue; process when the phone reaches the site network.</p></div><div class="cond reveal"><b>C4</b><h4>Site language</h4><p>Gridlines, tags, trade names, accents.</p><p class="resp">Site vocabulary loaded from each project’s own data.</p></div><div class="cond reveal"><b>↯</b><h4>Out-of-order speech</h4><p>The location comes last, the deadline in the middle.</p><p class="resp">Extraction against the form’s schema, not line by line.</p></div><div class="cond reveal"><b>🔒</b><h4>Regulated networks</h4><p>Nuclear and data centres: no audio leaves the site.</p><p class="resp">Everything runs on one on-prem server inside the customer network.</p></div></div>
+      </div>
+    </section>
+
+    <section class="sec" id="follow">
+      <div class="wrap">
+        <div class="sec-head reveal"><p class="ch-num">02 — Follow one sentence</p><h2>From 11 seconds of speech to <em>a filed issue</em></h2><p class="sec-lede">Step through what happens to the sentence above. Each stage carries one product decision.</p></div>
+        <div class="stepper">
+          <div class="st-list" role="tablist"><button class="st on" data-i="0"><span>1</span><b>Capture</b><small>Hold, speak, release</small></button><button class="st" data-i="1"><span>2</span><b>Transcribe</b><small>Speech recognition that knows the site</small></button><button class="st" data-i="2"><span>3</span><b>Understand</b><small>Pull out what the form needs</small></button><button class="st" data-i="3"><span>4</span><b>Fill</b><small>The form definition is the schema</small></button><button class="st" data-i="4"><span>5</span><b>Confirm</b><small>A person always submits</small></button></div>
+          <div class="st-views"><div class="sv on" data-i="0"><div class="sv__vis"><div class="wav big"><i style="--h:0.43"></i><i style="--h:0.28"></i><i style="--h:0.7"></i><i style="--h:0.21"></i><i style="--h:0.61"></i><i style="--h:0.46"></i><i style="--h:0.2"></i><i style="--h:0.58"></i><i style="--h:0.18"></i><i style="--h:0.52"></i><i style="--h:0.21"></i><i style="--h:0.23"></i><i style="--h:0.51"></i><i style="--h:0.85"></i><i style="--h:0.26"></i><i style="--h:0.34"></i><i style="--h:0.68"></i><i style="--h:0.96"></i><i style="--h:0.64"></i><i style="--h:0.27"></i><i style="--h:0.44"></i><i style="--h:0.16"></i><i style="--h:0.41"></i><i style="--h:0.24"></i><i style="--h:0.19"></i><i style="--h:0.19"></i><i style="--h:0.41"></i><i style="--h:0.84"></i><i style="--h:0.3"></i><i style="--h:0.64"></i><i style="--h:0.69"></i><i style="--h:0.47"></i><i style="--h:0.62"></i><i style="--h:0.2"></i><i style="--h:0.2"></i><i style="--h:0.33"></i><i style="--h:0.73"></i><i style="--h:0.51"></i><i style="--h:0.42"></i><i style="--h:0.65"></i><i style="--h:0.54"></i><i style="--h:0.4"></i><i style="--h:0.83"></i><i style="--h:0.74"></i><i style="--h:0.36"></i><i style="--h:0.64"></i><i style="--h:0.6"></i><i style="--h:0.89"></i><i style="--h:0.77"></i><i style="--h:0.39"></i><i style="--h:0.98"></i><i style="--h:0.25"></i><i style="--h:0.51"></i><i style="--h:0.79"></i><i style="--h:0.28"></i><i style="--h:0.57"></i><i style="--h:0.18"></i><i style="--h:0.72"></i><i style="--h:0.8"></i><i style="--h:0.64"></i><i style="--h:0.89"></i><i style="--h:0.42"></i><i style="--h:0.74"></i><i style="--h:0.66"></i><i style="--h:0.64"></i><i style="--h:0.54"></i><i style="--h:0.86"></i><i style="--h:0.95"></i><i style="--h:0.55"></i><i style="--h:0.71"></i><i style="--h:0.2"></i><i style="--h:0.75"></i><i style="--h:0.7"></i><i style="--h:0.99"></i><i style="--h:0.85"></i><i style="--h:0.39"></i><i style="--h:0.48"></i><i style="--h:0.72"></i><i style="--h:0.17"></i><i style="--h:0.54"></i><i style="--h:0.29"></i><i style="--h:0.25"></i><i style="--h:0.2"></i><i style="--h:0.8"></i><i style="--h:0.26"></i><i style="--h:0.36"></i><i style="--h:0.48"></i><i style="--h:0.89"></i><i style="--h:0.22"></i><i style="--h:0.53"></i><i style="--h:0.62"></i><i style="--h:0.9"></i><i style="--h:0.85"></i><i style="--h:0.41"></i><i style="--h:0.23"></i><i style="--h:0.27"></i><i style="--h:0.26"></i><i style="--h:0.41"></i><i style="--h:0.43"></i><i style="--h:0.19"></i><i style="--h:0.2"></i><i style="--h:0.22"></i><i style="--h:0.22"></i><i style="--h:0.29"></i><i style="--h:0.33"></i><i style="--h:0.23"></i><i style="--h:0.15"></i><i style="--h:0.27"></i><i style="--h:0.26"></i><i style="--h:0.32"></i></div><div class="wav-legend"><span><i class="sp"></i>speech kept</span><span><i class="sil"></i>silence and noise trimmed by voice detection</span><span class="s-faint">11.8 s · captured offline · queued</span></div></div><div class="why"><b>Product decision</b>Capture never waits on the network. Audio is queued on the phone and processed when it reaches the site network, so a basement or riser never loses a report.</div></div><div class="sv" data-i="1"><div class="sv__vis"><div class="asr"><div><span class="lbl2">Generic model</span><p>Fire <s>stop in</s> missing around the cable tray penetration, level three, <s>grid line see for</s>, <s>riser to</s> side. Looks like the <s>dry lining</s> crew skipped it…</p></div><div><span class="lbl2 ok">With site vocabulary</span><p>Fire <u>stopping</u> missing around the cable tray penetration, level three, <u>gridline C4</u>, <u>riser 2</u> side. Looks like the <u>drylining</u> crew skipped it…</p></div></div></div><div class="why"><b>Product decision</b>I chose an open-weight model small enough for one server, then closed the gap with each project’s own vocabulary: gridlines, rooms, firms and equipment tags taken from its data. I measured it on site audio, never benchmarks.</div></div><div class="sv" data-i="2"><div class="sv__vis"><p class="ents"><mark class="e-iss">Fire stopping missing<small>issue</small></mark> around the <mark class="e-iss">cable tray penetration<small>element</small></mark>, <mark class="e-loc">level three, gridline C4, riser two<small>location</small></mark> side. Looks like the <mark class="e-who">drylining crew<small>responsible?</small></mark> skipped it. Needs fixing <mark class="e-due">before the inspection Friday<small>due</small></mark>.</p></div><div class="why"><b>Product decision</b>People don’t speak in form order. A small LLM extracts against the form’s fields and allowed values, and resolves “level three, gridline C4, riser two” into one location from the project’s list.</div></div><div class="sv" data-i="3"><div class="sv__vis"><div class="fill"><pre class="schema">{
+  "form": "Issue",
+  "fields": {
+    "title":       "text",
+    "location":    "enum: project.locations",
+    "category":    "enum: issue.categories",
+    "responsible": "enum: project.firms",
+    "due":         "date",
+    "photo":       "required"
+  }
+}</pre><div class="filled"><div class="f"><span>Title</span><b>Missing fire stopping at cable tray penetration</b><i style="--c:.94"></i></div><div class="f"><span>Location</span><b>L3 · C4 · Riser 2</b><i style="--c:.91"></i></div><div class="f"><span>Category</span><b>Fire stopping</b><i style="--c:.96"></i></div><div class="f low"><span>Responsible</span><b>Northside Drylining Ltd?</b><i style="--c:.62"></i></div><div class="f"><span>Due</span><b>Thu, before Friday’s inspection</b><i style="--c:.83"></i></div><div class="f miss"><span>Photo</span><b>Required: ask the user</b><i style="--c:0"></i></div></div></div></div><div class="why"><b>Product decision</b>Because any form’s definition can act as the schema, the same pipeline fills issues, daily reports and inspections with no custom model per form. Output can only use values the project allows.</div></div><div class="sv" data-i="4"><div class="sv__vis"><div class="confirm"><div class="phone"><div class="screen"><div class="p-status"><span>9:41</span><span class="isl"></span><span>●●●</span></div>
   <div class="p-body">
     <div class="s-row"><span class="p-title">Check &amp; submit</span><span class="s-faint" style="font-size:11px">Issue form</span></div>
     <div class="p-field"><small>Title</small><div>Missing fire stopping at cable tray penetration</div></div>
@@ -106,38 +190,66 @@
     <div class="p-field miss"><small>Photo <span>required</span></small><div>+ Add a photo</div></div>
     <div class="s-card" style="font-size:10.5px;background:var(--a-bg2)"><b>Why “check”?</b> Two drylining firms are on this project. Confidence 0.62.</div>
     <div class="p-cta"><span>Edit</span><span class="pri">Submit issue</span></div>
-  </div></div></div></div><figcaption><b>Fig. 2</b><span>Capture and confirm (recreated, fictional data). “Responsible” is flagged because two drylining firms are on the project. The required photo is requested before submitting.</span></figcaption></figure>
-        </section>
-        <section class="chapter" id="quality">
-          <p class="ch-num">07 — Quality</p>
-          <h2>Evaluated on site audio, not benchmarks</h2>
-          <div class="evalstack"><div><i>L1</i><b>Site audio golden set</b><p>Real recordings grouped by noise level, accent and trade, with expert transcripts and expected form fields.</p><span class="when">before release</span></div><div><i>L2</i><b>Word error rate on site terms</b><p>Measured separately for gridlines, equipment tags and trade names, where generic models fail.</p><span class="when">every model change</span></div><div><i>L3</i><b>Field-level accuracy</b><p>Exact match for each field, plus whether the model correctly flagged low confidence.</p><span class="when">every model change</span></div><div><i>L4</i><b>Hardware performance</b><p>p95 latency and throughput on the customer’s reference server.</p><span class="when">per release</span></div><div><i>L5</i><b>Edits on confirm</b><p>Which fields people correct, recorded on-prem without audio.</p><span class="when">production</span></div></div><div class="mtree">
-            <div class="ns"><h5>North star</h5><p>Voice-captured records submitted without re-typing</p><small>It measures captures that turned into a correct record, not microphone taps.</small></div>
-            <div><h5>Input metrics — what we move</h5><ul><li>Field accuracy<span>per field, per form</span></li><li>Word error rate on site terms<span>by noise level</span></li><li>Time from speaking to submitting<span>seconds, not minutes</span></li><li>Share of issues captured by voice<span>per site</span></li></ul></div>
-            <div class="guard"><h5>Guardrails — what must not break</h5><ul><li>Wrong fields after confirm<span>should trend to 0</span></li><li>p95 latency on target hardware<span>per release</span></li><li>Data leaving the network<span>must be 0, and audited</span></li></ul></div>
-          </div>
-        </section>
-        <section class="chapter" id="launch">
-          <p class="ch-num">08 — Rollout</p>
-          <h2>From lab audio to a regulated site</h2>
-          <div class="phases" style="--n:4"><div class="phase done"><small>Step 1</small><h4>Lab audio</h4><p>Scripted site phrases recorded with plant noise added.</p><p class="gate">field accuracy at the agreed bar</p></div><div class="phase done"><small>Step 2</small><h4>Recorded site audio</h4><p>Pilot crews recorded real notes, with consent.</p><p class="gate">site-term error rate within budget</p></div><div class="phase done"><small>Step 3</small><h4>One regulated site</h4><p>Deployed on the customer’s server and signed off by their security team.</p><p class="gate">security sign-off, latency target met</p></div><div class="phase done"><small>Step 4</small><h4>Repeatable package</h4><p>Turned into a standard deployment for other on-prem customers.</p><p class="gate">install runbook, monitoring included</p></div></div>
-        </section>
-        <section class="chapter" id="impact">
-          <p class="ch-num">09 — Impact</p>
-          <h2>What changed on site</h2>
-          <div class="ba"><div><h5>Before</h5><ol><li>Notes scribbled on paper or WhatsApp</li><li>Typed into a form at the end of the shift, or never</li><li>Regulated sites excluded from AI features</li><li>Issues vague or assigned to the wrong firm</li></ol></div><div class="after"><h5>After</h5><ol><li>Spoken at the moment, even offline</li><li>A structured form arrives pre-filled for a quick check</li><li>The same AI runs inside regulated customers’ networks</li><li>Confidence flags catch the wrong firm before submission</li></ol></div></div><div class="prose"><p>This work is also why I later built <a href="https://chndr-prksh.github.io/evoo/" style="border-bottom:1px solid var(--line-2)">EVOO</a> in public: on-device voice dictation for Mac running my own fine-tuned model, using the same idea that private voice AI shouldn’t need the cloud.</p></div>
-        </section>
-        <section class="chapter" id="reflect">
-          <p class="ch-num">10 — Reflections</p>
-          <h2>What I’d do differently</h2>
-          <div class="learn"><div><i>1</i><div><h4>Collect site audio before choosing a model</h4><p>Benchmarks misled us early on. A small set of real site recordings told us more than any leaderboard.</p></div></div><div><i>2</i><div><h4>Treat the hardware as part of the product</h4><p>Install time, monitoring and updates on customer servers were as much a part of adoption as accuracy. I’d plan for them from the first spec.</p></div></div></div>
-        </section>
+  </div></div></div><div class="confirm__notes"><p><b>Confident fields look settled.</b> Nothing to re-read.</p><p><b>Uncertain fields stand out.</b> “Responsible” is flagged because two drylining firms are on this project.</p><p><b>Missing fields ask.</b> The required photo is requested before submit.</p><p class="s-faint">Never auto-filed. A wrong firm on an issue quietly stalls the work.</p></div></div></div><div class="why"><b>Product decision</b>One extra tap to confirm, in exchange for no wrong record ever filed automatically. What people correct here, recorded without audio, became our main quality signal.</div></div></div>
+        </div>
+      </div>
+    </section>
 
-        <nav class="next" aria-label="More case studies">
-          <a href="../predictive-maintenance/"><small>← Previous</small><b>Predictive Maintenance Agent</b><span>Failure risk from daily reports</span></a>
-          <a class="nx" href="../trinkerr-feed/"><small>Next →</small><b>Personalized Feed</b><span>From chronological to a ranked feed for 1M+ traders</span></a>
-        </nav>
-      </article>
+    <section class="sec sec--tint">
+      <div class="wrap">
+        <div class="sec-head reveal"><p class="ch-num">03 — Where it runs</p><h2>The data boundary <em>is the product</em></h2><p class="sec-lede">For nuclear and data-centre programmes, the question wasn’t “how accurate is it?” but “where does the audio go?”. So I specified the whole pipeline to fit on one server inside their network, and made that the standard package.</p></div>
+        <div class="bmap">
+  <div class="bmap__net">
+    <span class="bmap__tag">Customer network · nothing crosses this line</span>
+    <div class="bm-row">
+      <div class="bm"><small>Site</small><b>Phone app</b><span>hold to talk · offline queue</span></div>
+      <div class="bm-arr">→</div>
+      <div class="bm"><small>Site network</small><b>Wi-Fi / private LTE</b><span>encrypted in transit</span></div>
+      <div class="bm-arr">→</div>
+      <div class="bm bm--node"><small>On-prem inference node · 1 GPU server</small>
+        <div class="bm-inner"><span>Voice detection</span><span>Speech recognition + site vocabulary</span><span>Extractor LLM (schema)</span><span>Validator</span></div></div>
+      <div class="bm-arr">→</div>
+      <div class="bm"><small>Shape</small><b>Issue Tracker · reports · forms</b><span>transcript attached to record</span></div>
+    </div>
+  </div>
+  <div class="bmap__out"><b>Cloud speech APIs</b><span>Best accuracy out of the box, but blocked for regulated customers.</span></div>
+</div>
+        <div class="cols-3" style="margin-top:16px">
+          <div class="why"><b>Rejected</b>Cloud speech API: best accuracy out of the box, but banned for regulated customers.</div>
+          <div class="why"><b>Capture only</b>Fully on the phone: the most private option, but older phones can’t run a model good enough for site jargon.</div>
+          <div class="why"><b>The bet</b>One on-prem server: private and accurate enough, with one package for every regulated customer.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec">
+      <div class="wrap">
+        <div class="sec-head reveal"><p class="ch-num">04 — Quality</p><h2>Measured on <em>site audio</em>, not benchmarks</h2></div>
+        <div class="evalstack"><div><i>L1</i><b>Site audio golden set</b><p>Real recordings grouped by noise level, accent and trade, with expert transcripts and expected fields.</p><span class="when">before release</span></div><div><i>L2</i><b>Error rate on site terms</b><p>Gridlines, tags and trade names scored separately, because that’s where generic models fail.</p><span class="when">every model change</span></div><div><i>L3</i><b>Field-level accuracy</b><p>Exact match per field, plus whether low confidence was correctly flagged.</p><span class="when">every model change</span></div><div><i>L4</i><b>Target-hardware performance</b><p>p95 latency and throughput on the customer’s reference server.</p><span class="when">per release</span></div><div><i>L5</i><b>Edits on confirm</b><p>Which fields people correct, recorded on-prem without audio.</p><span class="when">production</span></div></div>
+        <div class="mtree">
+            <div class="ns"><h5>North star</h5><p>Voice captures submitted without re-typing</p><small>It measures captures that became a correct record, not microphone taps.</small></div>
+            <div><h5>Input metrics — what we move</h5><ul><li>Field accuracy<span>per field, per form</span></li><li>Site-term error rate<span>by noise level</span></li><li>Time from speaking to submitting<span>seconds, not minutes</span></li><li>Share of issues by voice<span>per site</span></li></ul></div>
+            <div class="guard"><h5>Guardrails — what must not break</h5><ul><li>Wrong fields after confirm<span>trend to 0</span></li><li>p95 latency on target box<span>per release</span></li><li>Data leaving the network<span>must be 0, and audited</span></li></ul></div>
+          </div>
+      </div>
+    </section>
+
+    <section class="sec sec--tint">
+      <div class="wrap">
+        <div class="sec-head reveal"><p class="ch-num">05 — Looking back</p><h2>What I’d do <em>differently</em></h2></div>
+        <div class="reflect">
+          <div><i>1</i><h4>Record site audio before picking a model</h4><p>Benchmarks misled us early. A small set of real site recordings told us more than any leaderboard.</p></div>
+          <div><i>2</i><h4>The server is part of the product</h4><p>Install time, monitoring and updates on customer hardware mattered as much as accuracy. I’d spec them from day one.</p></div>
+          <div><i>3</i><h4>Then I built it again, in public</h4><p>The same idea, that private voice AI shouldn’t need the cloud, became <a href="https://chndr-prksh.github.io/evoo/" style="color:var(--hue)">EVOO</a>: on-device dictation for Mac with my own fine-tuned model.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="wrap">
+      <nav class="next" aria-label="More case studies">
+        <a href="../predictive-maintenance/"><small>← Previous</small><b>Predictive Maintenance Agent</b><span>Failure risk from daily reports</span></a>
+        <a class="nx" href="../trinkerr-feed/"><small>Next →</small><b>Personalized Feed</b><span>From chronological to a ranked feed for 1M+ traders</span></a>
+      </nav>
     </div>
   </main>
 
@@ -148,6 +260,23 @@
       <a href="../../">Home ↑</a>
     </div>
   </footer>
-  <script src="../../case.js?v=10" defer></script>
+  <script src="../../case.js?v=12" defer></script>
+  <script>
+(function () {
+  var btns = document.querySelectorAll('.st'), views = document.querySelectorAll('.sv');
+  function show(i) {
+    btns.forEach(function (b, j) { b.classList.toggle('on', i === j); b.setAttribute('aria-selected', String(i === j)); });
+    views.forEach(function (v, j) { v.classList.toggle('on', i === j); });
+  }
+  btns.forEach(function (b) { b.setAttribute('role', 'tab'); b.addEventListener('click', function () { show(+b.dataset.i); }); });
+  document.addEventListener('keydown', function (e) {
+    var cur = Array.prototype.findIndex.call(btns, function (b) { return b.classList.contains('on'); });
+    if (document.activeElement && document.activeElement.classList.contains('st')) {
+      if (e.key === 'ArrowDown' || e.key === 'ArrowRight') { show(Math.min(cur + 1, btns.length - 1)); btns[Math.min(cur + 1, btns.length - 1)].focus(); e.preventDefault(); }
+      if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') { show(Math.max(cur - 1, 0)); btns[Math.max(cur - 1, 0)].focus(); e.preventDefault(); }
+    }
+  });
+})();
+</script>
 </body>
 </html>

@@ -16,11 +16,116 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../../styles.css?v=10">
-  <link rel="stylesheet" href="../../case.css?v=10">
+  <link rel="stylesheet" href="../../styles.css?v=12">
+  <link rel="stylesheet" href="../../case.css?v=12">
+  <link rel="stylesheet" href="../../cs2.css?v=12">
+  <style>
+.pm-hero { padding-top: clamp(40px, 6vw, 80px); }
+.pm-kicker { font: 500 12px/1 var(--mono); color: var(--hue); text-transform: uppercase; letter-spacing: .08em; margin-bottom: 16px; display: flex; align-items: center; gap: 10px; }
+.pm-kicker::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--hue); box-shadow: 0 0 0 5px color-mix(in srgb, var(--hue) 22%, transparent); animation: blink 2s infinite; }
+@keyframes blink { 50% { opacity: .35; } }
+.h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(42px, 6.6vw, 88px); line-height: .98; letter-spacing: -0.035em; max-width: 14ch; }
+.h1 em { font-style: italic; color: var(--hue); }
+.h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(30px, 3.8vw, 46px); line-height: 1.05; letter-spacing: -0.03em; }
+.replay { padding-top: 30px; }
+.replay__top { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; flex-wrap: wrap; margin-bottom: 22px; }
+.replay__ctl { display: flex; align-items: center; gap: 12px; font-size: 13px; }
+.console2 { border-radius: 22px; border: 1px solid var(--line-2); background: #0e1013; color: #e9eaee; overflow: hidden; box-shadow: var(--shadow); --hue2: #4fd1c5; }
+.chart { height: 260px; position: relative; padding: 22px 22px 0; }
+.chart svg { width: 100%; height: 100%; overflow: visible; display: block; }
+.days { display: grid; grid-template-columns: repeat(14, 1fr); gap: 4px; padding: 10px 22px 16px; border-bottom: 1px solid #23262e; }
+.days button { all: unset; cursor: pointer; text-align: center; padding: 7px 0; border-radius: 8px; font: 500 11px/1.2 var(--mono); color: #8d929c; transition: background .2s, color .2s; position: relative; }
+.days button b { display: block; font-size: 13px; color: #e9eaee; font-weight: 600; }
+.days button:hover { background: #1b1e24; }
+.days button.on { background: var(--hue2); color: #0b0c10; }
+.days button.on b { color: #0b0c10; }
+.days button[data-k]::after { content: ""; position: absolute; top: 3px; right: 6px; width: 6px; height: 6px; border-radius: 50%; }
+.days button[data-k="sig"]::after { background: #f0a85a; }
+.days button[data-k="alert"]::after { background: #ff6b63; }
+.days button[data-k="act"]::after, .days button[data-k="win"]::after { background: #4fd1c5; }
+.days button.on::after { background: #0b0c10 !important; }
+.panel2 { display: grid; grid-template-columns: 170px 1.3fr 1fr 1.2fr; gap: 0; }
+.panel2 > div { padding: 18px 20px; border-right: 1px solid #23262e; min-height: 140px; }
+.panel2 > div:last-child { border-right: 0; }
+.p2__day span { font: 500 12px/1 var(--mono); color: #8d929c; text-transform: uppercase; letter-spacing: .06em; }
+.p2__day b { display: block; margin-top: 10px; font: 400 46px/1 var(--serif); letter-spacing: -0.03em; transition: color .3s; }
+.p2__day small { color: #8d929c; font-size: 12px; }
+.lbl { display: block; font: 500 10px/1 var(--mono); text-transform: uppercase; letter-spacing: .08em; color: #6d727d; margin-bottom: 10px; }
+.quote { font: italic 400 17px/1.45 var(--serif); color: #e9eaee; }
+.quote:empty::before { content: "No entry for this asset."; color: #6d727d; font-style: normal; font-family: var(--sans); font-size: 14px; }
+.chips { display: flex; gap: 6px; flex-wrap: wrap; }
+.chips span { padding: 4px 9px; border-radius: 999px; font: 500 11.5px/1.3 var(--mono); background: #2a2213; color: #f0a85a; border: 1px solid #4a3a1d; }
+.chips:empty::before { content: "—"; color: #6d727d; }
+#pEv { font-size: 14px; line-height: 1.55; color: #c9ccd3; }
+.versus { display: grid; grid-template-columns: auto auto auto 1fr; gap: 18px; align-items: center; padding: 16px 22px; border-top: 1px solid #23262e; background: #121419; }
+.versus b { font-size: 16px; }
+.versus .lbl { margin-bottom: 4px; }
+.vs { font: 500 11px/1 var(--mono); text-transform: uppercase; color: #ff6b63; padding: 5px 8px; border: 1px solid #5a2422; border-radius: 6px; }
+.verdict2 { justify-self: end; font-size: 13.5px; color: var(--hue2); font-weight: 600; text-align: right; }
+
+.labour { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.lab { padding: 22px; border-radius: 18px; border: 1px solid var(--line); background: var(--bg); position: relative; }
+.lab--hot { border-color: color-mix(in srgb, var(--hue) 55%, var(--line)); box-shadow: 0 0 0 4px color-mix(in srgb, var(--hue) 10%, transparent); }
+.lab small { font: 500 10.5px/1 var(--mono); text-transform: uppercase; letter-spacing: .08em; color: var(--hue); }
+.lab h4 { margin: 8px 0 14px; font: 400 30px/1 var(--serif); }
+.io { display: grid; gap: 6px; padding: 12px; border-radius: 12px; background: var(--surface); border: 1px solid var(--line); font: 500 12px/1.5 var(--mono); }
+.io .in { color: var(--muted); }
+.io .arr { color: var(--faint); text-align: center; }
+.io .out { color: var(--text); }
+.lab p { margin-top: 12px; font-size: 14px; color: var(--muted); line-height: 1.55; }
+
+.alertgrid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 34px; align-items: start; }
+.alertcard { box-shadow: var(--shadow); }
+.callout-row { display: grid; grid-template-columns: 26px 1fr; gap: 10px; padding: 12px 0; border-top: 1px solid var(--a-line); font-size: 12.5px; line-height: 1.55; }
+.callout-row:first-of-type { margin-top: 12px; }
+.cnum { width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; font: 700 11px/1 var(--mono); background: var(--hue); color: #0b0c10; flex: none; }
+.annos { display: grid; gap: 12px; }
+.anno { display: grid; grid-template-columns: 30px 1fr; gap: 12px; padding: 16px 18px; border-radius: 16px; border: 1px solid var(--line); background: var(--surface); }
+.anno h4 { margin: 2px 0 4px; font-size: 16px; font-weight: 600; }
+.anno p { font-size: 14px; line-height: 1.55; color: var(--muted); }
+
+.matrix { display: grid; grid-template-columns: 150px 1fr 1fr; gap: 10px; }
+.mx-h { font: 500 11px/1 var(--mono); text-transform: uppercase; letter-spacing: .08em; color: var(--faint); align-self: end; padding: 0 4px 4px; }
+.mx-r { font-weight: 600; align-self: center; font-size: 15px; }
+.mx { padding: 20px; border-radius: 16px; border: 1px solid var(--line); background: var(--bg); }
+.mx b { display: block; font: 400 24px/1.1 var(--serif); margin-bottom: 8px; }
+.mx span { font-size: 14px; color: var(--muted); line-height: 1.55; }
+.mx.good b { color: var(--hue); }
+.mx.bad { border-color: color-mix(in srgb, #ff6b63 50%, var(--line)); }
+.mx.bad b { color: #ff6b63; }
+.mx.meh b { color: var(--accent-3); }
+
+.road { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-bottom: 26px; }
+.road li { position: relative; padding: 22px 18px 0 0; border-top: 3px solid var(--hue); }
+.road li::before { content: ""; position: absolute; top: -9px; left: 0; width: 14px; height: 14px; border-radius: 50%; background: var(--bg); border: 3px solid var(--hue); }
+.road small { font: 500 10.5px/1 var(--mono); text-transform: uppercase; letter-spacing: .08em; color: var(--hue); }
+.road b { display: block; margin: 8px 0 6px; font-size: 17px; }
+.road span { display: block; font-size: 14px; line-height: 1.55; color: var(--muted); }
+.road em { display: block; margin-top: 10px; font: 500 12px/1.5 var(--mono); font-style: normal; }
+
+@media (max-width: 1000px) {
+  .panel2 { grid-template-columns: 1fr 1fr; }
+  .panel2 > div:nth-child(2n) { border-right: 0; }
+  .panel2 > div { border-bottom: 1px solid #23262e; min-height: 0; }
+  .versus { grid-template-columns: 1fr auto 1fr; }
+  .verdict2 { grid-column: 1 / -1; justify-self: start; text-align: left; }
+  .labour, .alertgrid { grid-template-columns: 1fr; }
+  .road { grid-template-columns: 1fr 1fr; row-gap: 26px; }
+}
+@media (max-width: 640px) {
+  .chart { height: 190px; padding: 16px 10px 0; }
+  .days { grid-template-columns: repeat(7, 1fr); padding: 10px; }
+  .panel2 { grid-template-columns: 1fr; }
+  .panel2 > div { border-right: 0; }
+  .matrix { grid-template-columns: 1fr 1fr; }
+  .mx-h:first-child { display: none; }
+  .mx-r { grid-column: 1 / -1; margin-top: 8px; }
+  .road { grid-template-columns: 1fr; }
+}
+</style>
   <script>(function () { var t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; })();</script>
 </head>
-<body style="--hue:#4fd1c5">
+<body class="" style="--hue:#4fd1c5">
   <a class="skip" href="#main">Skip to content</a>
   <div class="progress" aria-hidden="true"><span></span></div>
   <header class="nav" id="nav">
@@ -43,120 +148,119 @@
   </header>
 
   <main id="main" class="cs">
-    <header class="cs-hero">
+
+    <header class="sec pm-hero">
       <div class="wrap">
         <p class="crumbs"><a href="../../#cases">Case studies</a><span>/</span><img src="../../img/logos/laminar.webp" alt="" width="22" height="22"><span>Laminar · Shape</span></p>
-        <h1>Catching plant failures <em>before</em> they stop the job</h1>
-        <p class="cs-dek">When a tower crane or generator breaks down, a whole crew stands still, and if it’s on the critical path, so does the programme. The warning signs were already in our daily reports. I led an agent that reads them, scores failure risk for each asset, ranks that risk by schedule impact and drafts the work order before the breakdown.</p>
-        <dl class="cs-meta"><div><dt>Role</dt><dd>Senior AI PM · 0→1 owner</dd></div><div><dt>Users</dt><dd>Plant managers, site managers, planners</dd></div><div><dt>Inputs</dt><dd>Diaries, shift hours, downtime, maintenance records, schedule</dd></div><div><dt>Approach</dt><dd>LLM signal extraction · calibrated risk model · LLM explanations</dd></div></dl>
-        <div class="outcomes" style="--n:4"><div class="outcome outcome--qual"><b>Risk × schedule</b><span>Ranked by what a failure would stop, not just its likelihood</span></div><div class="outcome outcome--qual"><b>Alert budget</b><span>A cap per site per week keeps alerts trustworthy</span></div><div class="outcome outcome--qual"><b>Explains itself</b><span>Every alert cites the diary notes behind it</span></div><div class="outcome outcome--qual"><b>Human approves</b><span>Work orders are drafted, never sent automatically</span></div></div>
-        
+        <p class="pm-kicker">Asset TC-02 · tower crane · Riverside Data Hall</p>
+        <h1 class="h1">The breakdown <em>that didn’t happen</em></h1>
+        <p class="sec-lede">When a crane fails, a whole crew stands still. The warning signs were already in the daily diaries. Nobody was reading them together. I led an agent that does, and this is one replay of it working, day by day.</p>
+        <dl class="meta-line"><div><dt>Role</dt><dd>Senior AI PM · 0→1 owner</dd></div><div><dt>Users</dt><dd>Plant managers, site managers, planners</dd></div><div><dt>Approach</dt><dd>LLM signal extraction · calibrated risk model · LLM explanations</dd></div></dl>
       </div>
     </header>
 
-    <div class="wrap cs-body">
-      <aside class="toc" aria-label="On this page"><p>On this page</p><ol><li><a href="#tldr">In short</a></li><li><a href="#context">Context</a></li><li><a href="#discovery">Discovery</a></li><li><a href="#bet">Options &amp; the bet</a></li><li><a href="#system">The system</a></li><li><a href="#design">Design</a></li><li><a href="#quality">Quality</a></li><li><a href="#launch">Rollout</a></li><li><a href="#impact">Impact</a></li><li><a href="#reflect">Reflections</a></li></ol></aside>
-      <article class="content">
-        <section class="chapter" id="tldr">
-          <p class="ch-num">01 — In short</p>
-          <h2>The short version</h2>
-          <div class="tldr"><div><h4>Problem</h4><p>Plant failures caused unplanned stand-downs. Only a few assets had sensors, so maintenance ran on fixed intervals and gut feel.</p></div><div><h4>The bet</h4><p>Use the daily reports as sensors. An LLM turns free-text notes into signals, a calibrated model scores risk, and alerts are ranked by what each failure would stop on the schedule.</p></div><div><h4>Result</h4><p>Planners get a short list of at-risk assets, each with its reasons, the work it would stop and a drafted work order to approve.</p></div></div>
-        </section>
-        <section class="chapter" id="context">
-          <p class="ch-num">02 — Context</p>
-          <h2>The sensor nobody had counted</h2>
-          <div class="prose"><p class="lead">Few machines on a construction site report telemetry, but nearly every day someone writes something like “crane stood down 40 min, hydraulic leak”.</p><p>Those notes lived in daily diaries as free text. Nobody looked at them together, and nobody connected them to the schedule. A pattern like three hydraulic complaints in nine days, on a crane needed for Thursday’s pour, was invisible until the crane stopped.</p></div><div class="reframe"><div><small>The ask, as it arrived</small><p>“Can we predict equipment failures?”</p></div><div class="arrow">→</div><div class="to"><small>The problem, reframed</small><p>Can we warn the right person early enough to act, about the failures that would actually stop critical work?</p></div></div>
-        </section>
-        <section class="chapter" id="discovery">
-          <p class="ch-num">03 — Discovery</p>
-          <h2>Four insights that shaped the design</h2>
-          <div class="insights"><div class="insight"><i>01</i><h4>The best sensor is the site diary</h4><p>Telemetry covered only a few assets. Text notes covered nearly all of them, every day.</p><p class="so">Extract signals from text and photos first. Ask for sensors later.</p></div><div class="insight"><i>02</i><h4>Failures don’t all matter equally</h4><p>A pump failing on non-critical work is noise. The same failure the day before a slab pour is a crisis.</p><p class="so">Rank by risk × schedule impact, using float from the programme.</p></div><div class="insight"><i>03</i><h4>Alert fatigue kills adoption</h4><p>Plant managers had already learned to ignore systems that cry wolf.</p><p class="so">Prioritise precision, cap alerts per site per week, and make every alert explain itself.</p></div><div class="insight"><i>04</i><h4>Maintenance lives in another system</h4><p>Teams already had maintenance tools and wouldn’t switch to a new one.</p><p class="so">Draft the work order into their existing tools. Don’t build a maintenance system.</p></div></div>
-        </section>
-        <section class="chapter" id="bet">
-          <p class="ch-num">04 — Options &amp; the bet</p>
-          <h2>LLMs explain, models predict</h2>
-          <div class="tbl-wrap"><table class="tbl"><thead><tr><th>Option</th><th>Upside</th><th>Downside</th><th>Call</th></tr></thead><tbody><tr><td>Rules on hours and service intervals</td><td>Simple, easy to explain</td><td>Misses the warnings in free text</td><td><span class="v v--later">Baseline + fallback</span></td></tr><tr><td>Sensor programme</td><td>Precise data</td><td>Slow, expensive, covers few assets</td><td><span class="v v--later">Later</span></td></tr><tr><td>Ask an LLM to “predict failure”</td><td>Fluent, fast to demo</td><td>Not calibrated; not a forecaster</td><td><span class="v v--no">Rejected</span></td></tr><tr class="pick"><td>Hybrid: LLM extraction → calibrated model → LLM explanation</td><td>Uses every note; risk is measurable</td><td>Needs labelled outcomes</td><td><span class="v v--go">The bet</span></td></tr></tbody></table></div><div class="decisions"><div class="decision"><b>Model choice</b><div><h4>Each part does what it’s good at</h4><p>LLMs read messy text and write explanations. A calibrated classifier produces the risk score. That keeps the score testable against real breakdowns.</p><p class="tradeoff"><em>Trade-off</em>Two systems to maintain instead of one prompt, but the numbers mean something.</p></div></div><div class="decision"><b>Threshold</b><div><h4>Set with operations, on cost</h4><p>A missed failure can stop a crew. A false alarm costs an inspection. I set the alert threshold with plant managers based on that difference in cost.</p><p class="tradeoff"><em>Trade-off</em>More false alarms than a pure-precision setting, capped by the weekly alert budget.</p></div></div><div class="decision"><b>Cold start</b><div><h4>New assets get rules first</h4><p>Until an asset has enough history, it uses rules on service intervals plus averages from similar assets, and says so in the alert.</p><p class="tradeoff"><em>Trade-off</em>Less precise at first, but useful from day one.</p></div></div></div>
-        </section>
-        <section class="chapter" id="system">
-          <p class="ch-num">05 — The system</p>
-          <h2>How it works</h2>
-          <figure class="fig"><div class="flow"><div class="flow__row" style="--cols:5"><div class="node"><small>Signals we already had</small><b>Daily diaries</b><span>“crane slow, hydraulic leak”</span></div><div class="node"><b>Shift hours</b><span>labour and plant hours</span></div><div class="node"><b>Downtime logs</b><span>stand-downs with reasons</span></div><div class="node"><b>Maintenance records</b><span>services, faults</span></div><div class="node"><b>Schedule</b><span>critical path and float</span></div></div><div class="flow__row chain" style="--cols:4"><div class="node node--hot"><small>Pipeline</small><b>Signal extractor</b><span>LLM turns free text into typed events: asset, component, symptom</span></div><div class="node"><b>Feature store</b><span>counts, trends and service intervals per asset</span></div><div class="node node--hot"><b>Risk model</b><span>calibrated classifier, with rule-based fallback for new assets</span></div><div class="node node--hot"><b>Priority</b><span>risk × schedule impact, within a weekly alert budget</span></div></div><div class="flow__row" style="--cols:3"><div class="node"><small>Output</small><b>Explainer</b><span>LLM writes the “why”, citing the source records</span></div><div class="node node--human"><b>Planner / plant manager</b><span>approves, snoozes with a reason</span></div><div class="node"><b>Work order</b><span>drafted into the maintenance system</span></div></div></div><figcaption><b>Fig. 1</b><span>Signals come from records the site already keeps. The highlighted steps hold the product decisions: what counts as a signal, how risk is calibrated, and how priority is set.</span></figcaption></figure>
-        </section>
-        <section class="chapter" id="design">
-          <p class="ch-num">06 — Design</p>
-          <h2>The asset health board</h2>
-          <div class="prose"><p>The board answers three questions in order: <strong>what’s at risk</strong>, <strong>why</strong> (with citations) and <strong>what it would stop</strong>. The main action drafts a work order. A snooze asks for a reason, and that reason becomes training data.</p></div><figure class="fig"><div class="screen"><div class="s-bar"><span class="lights"><i></i><i></i><i></i></span><span class="url">Plant &amp; equipment › Asset health › Riverside Data Hall</span></div>
-  <div class="s-app wide-side">
-    <div class="s-main" style="grid-column:1 / 3">
-      <div class="s-head"><div><h6>Asset health</h6><p>46 assets · updated from today’s diaries 07:40</p></div>
-        <div class="s-seg"><span class="on">Critical path</span><span>All assets</span></div></div>
-      <div class="s-grid4">
-        <div class="s-card s-kpi"><span class="s-lbl">At risk</span><b>3</b><span class="s-faint">on critical path</span></div>
-        <div class="s-card s-kpi"><span class="s-lbl">Alert budget</span><b>4 / 6</b><span class="s-faint">this week, this site</span></div>
-        <div class="s-card s-kpi"><span class="s-lbl">Signals read</span><b>212</b><span class="s-faint">diary notes, 7 days</span></div>
-        <div class="s-card s-kpi"><span class="s-lbl">Avg. warning time</span><b>5.1 d</b><span class="s-faint">before a stoppage</span></div>
+    <section class="sec replay" id="replay">
+      <div class="wrap">
+        <div class="replay__top">
+          <div><p class="ch-num">01 — Replay</p><h2 class="h2">14 days in the life of one crane</h2></div>
+          <div class="replay__ctl"><button class="pill-btn" id="play">▶ Play the 14 days</button><span class="s-faint">or click any day</span></div>
+        </div>
+        <div class="console2">
+          <div class="chart" id="chart" role="img" aria-label="Risk score for crane TC-02 rising over nine days, an alert on day 9, repair on day 11, and the pour completed on day 13"></div>
+          <div class="days" id="days"></div>
+          <div class="panel2">
+            <div class="p2__day"><span id="pDay">Day 9 · Tue</span><b id="pRisk">0.72</b><small>failure risk</small></div>
+            <div class="p2__col"><span class="lbl">Site diary</span><p id="pNote" class="quote"></p></div>
+            <div class="p2__col"><span class="lbl">Signals the LLM extracted</span><div id="pSig" class="chips"></div></div>
+            <div class="p2__col"><span class="lbl">What the system did</span><p id="pEv"></p></div>
+          </div>
+          <div class="versus">
+            <div><span class="lbl">Predicted failure window</span><b>Day 12 to Day 16</b></div>
+            <div class="vs">before</div>
+            <div><span class="lbl">Next planned service</span><b>Day 24</b></div>
+            <div class="verdict2">Fails before its service, so act now, inside planned downtime.</div>
+          </div>
+        </div>
+        <p class="footnote">Illustrative replay with fictional data, built the way the product worked.</p>
       </div>
-      <table class="s-tbl" style="margin-top:10px"><thead><tr><th>Asset</th><th>Risk</th><th>Why</th><th>Next critical use</th></tr></thead><tbody>
-        <tr class="sel"><td><b>TC-02</b><br><span class="s-faint">Tower crane</span></td>
-      <td style="min-width:90px"><div class="s-row"><span class="s-pill bad">High</span><b>0.72</b></div><div class="s-bar-h" style="margin-top:4px"><i class="bad" style="width:72%"></i></div></td>
-      <td class="s-muted">3 hydraulic stoppages in 9 days</td><td>L6 slab pour · Thu</td></tr>
-        <tr><td><b>GEN-04</b><br><span class="s-faint">Generator 500 kVA</span></td>
-      <td style="min-width:90px"><div class="s-row"><span class="s-pill warn">Watch</span><b>0.58</b></div><div class="s-bar-h" style="margin-top:4px"><i class="warn" style="width:57%"></i></div></td>
-      <td class="s-muted">Hours 22% over plan; overdue service</td><td>Commissioning · Mon</td></tr>
-        <tr><td><b>HP-11</b><br><span class="s-faint">Concrete pump</span></td>
-      <td style="min-width:90px"><div class="s-row"><span class="s-pill warn">Watch</span><b>0.41</b></div><div class="s-bar-h" style="margin-top:4px"><i class="warn" style="width:41%"></i></div></td>
-      <td class="s-muted">Line blockage noted twice</td><td>L6 slab pour · Thu</td></tr>
-        <tr><td><b>MEWP-07</b><br><span class="s-faint">Scissor lift</span></td>
-      <td style="min-width:90px"><div class="s-row"><span class="s-pill ok">Low</span><b>0.12</b></div><div class="s-bar-h" style="margin-top:4px"><i class="ok" style="width:12%"></i></div></td>
-      <td class="s-muted">No signals</td><td>Fit-out · daily</td></tr>
-      </tbody></table>
-    </div>
-    <div class="s-panel">
-      <div class="s-row"><b style="font-size:13px">TC-02 · Tower crane</b><span class="s-pill bad sdot">0.72</span></div>
-      <span class="s-lbl" style="margin-top:4px">Why it’s flagged</span>
-      <div style="display:grid;gap:7px;font-size:11.5px">
-        <div>Hydraulic slowness noted on 3 of the last 9 days <span class="s-cite">D-1102</span><span class="s-cite">D-1106</span><span class="s-cite">D-1109</span></div>
-        <div>Operating hours 18% above plan <span class="s-cite">SM-hrs</span></div>
-        <div>Last service 61 days ago (interval 45) <span class="s-cite">MNT-88</span></div>
+    </section>
+
+    <section class="sec sec--tint">
+      <div class="wrap">
+        <div class="sec-head reveal"><p class="ch-num">02 — The key decision</p><h2>LLMs read and explain. <em>A model predicts.</em></h2><p class="sec-lede">The tempting pitch was “ask the LLM if the crane will fail”. But an LLM isn’t a calibrated forecaster, and you can’t backtest a vibe. So I split the work three ways, each part doing what it’s good at.</p></div>
+        <div class="labour">
+          <div class="lab"><small>Step 1 · LLM</small><h4>Read</h4><div class="io"><span class="in">“stood down 25 min, same leak at slew ring”</span><span class="arr">↓</span><span class="out">{asset: TC-02, component: slew-ring hydraulics, symptom: leak, repeat: true, downtime_min: 25}</span></div><p>Turns messy diary text into typed events. Checked against labelled notes.</p></div>
+          <div class="lab lab--hot"><small>Step 2 · Calibrated model</small><h4>Predict</h4><div class="io"><span class="in">event counts · trend · hours vs. plan · days since service</span><span class="arr">↓</span><span class="out">risk 0.72: calibrated, so 0.72 means about a 72% chance of failure in the window</span></div><p>A classifier scored against real breakdowns. New assets fall back to rules until they have history.</p></div>
+          <div class="lab"><small>Step 3 · LLM</small><h4>Explain</h4><div class="io"><span class="in">score + top drivers + source records + schedule</span><span class="arr">↓</span><span class="out">“Hydraulic leaks on 4 of 7 days; needed for Thursday’s zero-float pour”</span></div><p>Writes the “why” and must cite the records behind it.</p></div>
+        </div>
+        <div class="cols-3" style="margin-top:14px">
+          <div class="why"><b>Rejected</b>LLM-only prediction: fluent, uncalibrated, impossible to backtest.</div>
+          <div class="why"><b>Deferred</b>Sensor programme: precise, but slow, expensive and covers few assets.</div>
+          <div class="why"><b>Kept</b>Rules on hours and service intervals, as a baseline and for cold start.</div>
+        </div>
       </div>
-      <div class="s-card" style="background:var(--a-warn-soft);border-color:transparent"><span class="s-lbl">Impact if it fails</span><b>Level 6 slab pour on Thursday</b><p class="s-muted" style="margin-top:2px">On the critical path, with 0 days of float.</p></div>
-      <span class="s-lbl">Recommended</span>
-      <div class="s-card">Inspect the hydraulics <b>before Wed 16:00</b>, during the planned crane downtime.</div>
-      <div style="display:flex;gap:6px;margin-top:auto"><span class="s-btn pri">Draft work order</span><span class="s-btn">Snooze…</span></div>
-      <p class="s-faint" style="font-size:10.5px">The work order goes to the maintenance system after approval. A snooze reason is used as training feedback.</p>
-    </div>
-  </div></div><figcaption><b>Fig. 2</b><span>Asset health board (recreated, fictional data). TC-02 is ranked first because of the work it would stop: a zero-float slab pour.</span></figcaption></figure>
-        </section>
-        <section class="chapter" id="quality">
-          <p class="ch-num">07 — Quality</p>
-          <h2>Proving it before trusting it</h2>
-          <div class="evalstack"><div><i>L1</i><b>Backtest</b><p>Replay past diaries and check: did we flag the assets that later failed, and how early?</p><span class="when">before pilot</span></div><div><i>L2</i><b>Extraction accuracy</b><p>A labelled set of diary notes: right asset, component and symptom.</p><span class="when">every model change</span></div><div><i>L3</i><b>Explanation faithfulness</b><p>Does every “why” trace back to a real record? Checked by a calibrated judge plus rules.</p><span class="when">every alert</span></div><div><i>L4</i><b>Alert feedback</b><p>Useful, not useful and snooze reasons from plant managers.</p><span class="when">production</span></div></div><div class="mtree">
+    </section>
+
+    <section class="sec">
+      <div class="wrap">
+        <div class="sec-head reveal"><p class="ch-num">03 — Alert design</p><h2>An alert people <em>don’t ignore</em></h2><p class="sec-lede">Plant managers had already learned to tune out systems that cry wolf. So the alert itself was the product. Each part of it answers an objection I heard in discovery.</p></div>
+        <div class="alertgrid"><div><div class="screen alertcard">
+  <div class="s-main" style="padding:16px 18px">
+    <div class="s-row"><span class="s-pill bad sdot">Plant risk · high</span><span class="s-faint">Tue 07:40 · 4 of 6 this week</span></div>
+    <h6 style="margin:10px 0 2px;font-size:16px">TC-02 Tower crane is likely to fail before Thursday’s L6 pour</h6>
+    <p class="s-muted">Risk 0.72 · likely window Fri to next Tue · next planned service in 15 days</p>
+    <div class="callout-row"><span class="cnum">1</span><div><span class="s-lbl">Why</span>Hydraulic slowness or leaks noted on 4 of the last 7 days <span class="s-cite">D-03</span><span class="s-cite">D-06</span><span class="s-cite">D-08</span><span class="s-cite">D-09</span>; hours 22% over plan <span class="s-cite">SM-hrs</span></div></div>
+    <div class="callout-row"><span class="cnum">2</span><div><span class="s-lbl">What it would stop</span><b>L6 slab pour, Thu</b>: critical path, 0 days of float, 14 operatives</div></div>
+    <div class="callout-row"><span class="cnum">3</span><div><span class="s-lbl">Recommended window</span>Inspect the slew-ring hydraulics during <b>Wed 13:00–15:00</b>, the planned crane downtime</div></div>
+    <div class="callout-row"><span class="cnum">4</span><div style="display:flex;gap:6px;flex-wrap:wrap"><span class="s-btn pri">Draft work order</span><span class="s-btn">Snooze, with a reason…</span></div></div>
+  </div></div></div><div class="annos"><div class="anno"><span class="cnum">1</span><div><h4>Every claim is cited</h4><p>The plant manager can open the diary lines behind the score. Without citations, nobody acted on a number.</p></div></div><div class="anno"><span class="cnum">2</span><div><h4>Impact before probability</h4><p>The headline is what a failure would stop. A likely failure on non-critical work waits; the same failure before a zero-float pour can’t.</p></div></div><div class="anno"><span class="cnum">3</span><div><h4>A time, not just a warning</h4><p>The recommendation fits into downtime that’s already planned, so acting costs nothing in production.</p></div></div><div class="anno"><span class="cnum">4</span><div><h4>Snooze is a label</h4><p>A snooze needs a reason, and those reasons became training data and the main signal of alert fatigue.</p></div></div></div></div>
+      </div>
+    </section>
+
+    <section class="sec sec--tint">
+      <div class="wrap">
+        <div class="sec-head reveal"><p class="ch-num">04 — The threshold</p><h2>Where to alert is <em>a business decision</em>, not a model setting</h2><p class="sec-lede">I set the threshold with operations by pricing each outcome, then capped alerts per site per week so precision couldn’t quietly erode.</p></div>
+        <div class="matrix">
+          <div class="mx-h"></div><div class="mx-h">Asset fails</div><div class="mx-h">Asset is fine</div>
+          <div class="mx-r">We alert</div><div class="mx good"><b>Caught</b><span>An inspection in planned downtime. Hours of work, no lost production.</span></div><div class="mx meh"><b>False alarm</b><span>One unneeded inspection. Cheap, but repeat it and trust is gone, hence the alert budget.</span></div>
+          <div class="mx-r">We stay quiet</div><div class="mx bad"><b>Missed</b><span>A crew stands down, and a critical-path pour slips. The most expensive cell, so every miss is reviewed.</span></div><div class="mx good"><b>Quiet, correctly</b><span>Nothing happens, which is the point.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec">
+      <div class="wrap">
+        <div class="sec-head reveal"><p class="ch-num">05 — Proving it</p><h2>Backtest, shadow, then a few sites, <em>in that order</em></h2></div>
+        <ol class="road">
+          <li><small>Step 1</small><b>Backtest</b><span>Replayed past diaries against known breakdowns: were they flagged, and how early?</span><em>exit: useful warning time on most failures</em></li>
+          <li><small>Step 2</small><b>Shadow</b><span>Scored live but showed nothing, then compared with what actually broke.</span><em>exit: precision at the agreed threshold</em></li>
+          <li><small>Step 3</small><b>Pilot sites</b><span>Alerts to plant managers, with the weekly budget on.</span><em>exit: action rate and “useful” feedback</em></li>
+          <li class="last"><small>Step 4</small><b>All sites</b><span>Work orders flow into existing maintenance tools.</span><em>watch: critical-path downtime falling</em></li>
+        </ol>
+        <div class="mtree">
             <div class="ns"><h5>North star</h5><p>Unplanned plant downtime hours on critical-path work</p><small>It measures the outcome the business pays for, not how accurate the model is.</small></div>
             <div><h5>Input metrics — what we move</h5><ul><li>Alert precision<span>true problems ÷ alerts</span></li><li>Warning time<span>days before a stoppage</span></li><li>Action rate<span>alerts that led to an inspection</span></li><li>Extraction quality<span>on labelled diary notes</span></li></ul></div>
             <div class="guard"><h5>Guardrails — what must not break</h5><ul><li>Alerts per site per week<span>budget</span></li><li>Missed critical failures<span>reviewed one by one</span></li><li>Snoozes marked “not useful”<span>trust signal</span></li></ul></div>
           </div>
-        </section>
-        <section class="chapter" id="launch">
-          <p class="ch-num">08 — Rollout</p>
-          <h2>Shadow first, then a few sites</h2>
-          <div class="phases" style="--n:4"><div class="phase done"><small>Step 1</small><h4>Backtest</h4><p>Replayed past diaries against known breakdowns.</p><p class="gate">useful warning time on most failures</p></div><div class="phase done"><small>Step 2</small><h4>Shadow mode</h4><p>Scored live but showed nothing, then compared against what actually broke.</p><p class="gate">precision at the agreed threshold</p></div><div class="phase done"><small>Step 3</small><h4>Pilot sites</h4><p>Showed alerts to plant managers with the weekly budget on.</p><p class="gate">action rate and “useful” feedback</p></div><div class="phase done"><small>Step 4</small><h4>All sites</h4><p>Turned on for every site, with work orders flowing into existing systems.</p><p class="gate">falling critical-path downtime</p></div></div>
-        </section>
-        <section class="chapter" id="impact">
-          <p class="ch-num">09 — Impact</p>
-          <h2>What changed on site</h2>
-          <div class="ba"><div><h5>Before</h5><ol><li>Service on fixed intervals</li><li>Warning signs buried in diary notes</li><li>A breakdown stops a crew and someone escalates</li><li>Downtime found when reviewing the programme</li></ol></div><div class="after"><h5>After</h5><ol><li>Daily notes become signals for every asset</li><li>Risk is ranked by what it would stop on the schedule</li><li>An alert with reasons arrives days ahead</li><li>The work order is drafted, approved and planned into downtime</li></ol></div></div>
-        </section>
-        <section class="chapter" id="reflect">
-          <p class="ch-num">10 — Reflections</p>
-          <h2>What I’d do differently</h2>
-          <div class="learn"><div><i>1</i><div><h4>Start collecting outcome labels on day one</h4><p>The model is only as good as its record of what actually failed. I’d add a one-tap “what broke” field to the diary before building any model.</p></div></div><div><i>2</i><div><h4>Let the alert budget be adjusted per site</h4><p>Sites differ a lot in noise. A single global cap was too blunt.</p></div></div></div>
-        </section>
+      </div>
+    </section>
 
-        <nav class="next" aria-label="More case studies">
-          <a href="../claims-agent/"><small>← Previous</small><b>Claims Agent</b><span>Cited evidence packs from site records</span></a>
-          <a class="nx" href="../voice-to-forms/"><small>Next →</small><b>On-prem Voice to Forms</b><span>Speech to structured forms, inside the customer network</span></a>
-        </nav>
-      </article>
+    <section class="sec sec--tint">
+      <div class="wrap">
+        <div class="sec-head reveal"><p class="ch-num">06 — Looking back</p><h2>What I’d do <em>differently</em></h2></div>
+        <div class="reflect">
+          <div><i>1</i><h4>Collect outcome labels from day one</h4><p>The model is only as good as its record of what actually broke. I’d add a one-tap “what failed” field to the diary before building any model.</p></div>
+          <div><i>2</i><h4>Let the alert budget vary by site</h4><p>Sites differ a lot in how noisy their diaries are. A single global cap was too blunt.</p></div>
+          <div><i>3</i><h4>Start with the schedule link</h4><p>Ranking by critical-path impact was what made alerts feel smart. I’d have shipped that before improving the model.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="wrap">
+      <nav class="next" aria-label="More case studies">
+        <a href="../claims-agent/"><small>← Previous</small><b>Claims Agent</b><span>Cited evidence packs from site records</span></a>
+        <a class="nx" href="../voice-to-forms/"><small>Next →</small><b>On-prem Voice to Forms</b><span>Speech to structured forms, inside the customer network</span></a>
+      </nav>
     </div>
   </main>
 
@@ -167,6 +271,54 @@
       <a href="../../">Home ↑</a>
     </div>
   </footer>
-  <script src="../../case.js?v=10" defer></script>
+  <script src="../../case.js?v=12" defer></script>
+  <script>
+(function () {
+  var D = [{"d": 1, "w": "Mon", "r": 0.18, "n": "TC-02 normal. Lifted L5 rebar cages.", "s": [], "e": "Scored nightly from the day\u2019s diaries.", "k": ""}, {"d": 2, "w": "Tue", "r": 0.19, "n": "", "s": [], "e": "No new signals.", "k": ""}, {"d": 3, "w": "Wed", "r": 0.31, "n": "Crane slow on slew this morning; operator says hydraulics whining.", "s": ["hydraulics", "slow slew", "operator report"], "e": "First signal extracted from free text.", "k": "sig"}, {"d": 4, "w": "Thu", "r": 0.3, "n": "Normal.", "s": [], "e": "No new signals.", "k": ""}, {"d": 5, "w": "Fri", "r": 0.34, "n": "Long day. Crane on 11.5 h for the L5 pour.", "s": ["hours 22% over plan"], "e": "Hours above plan add wear.", "k": "sig"}, {"d": 6, "w": "Sat", "r": 0.47, "n": "TC-02 stood down 40 min, hydraulic leak at slew ring, topped up and resumed.", "s": ["hydraulics", "leak", "downtime 40 min"], "e": "Second hydraulic signal in 4 days.", "k": "sig"}, {"d": 7, "w": "Sun", "r": 0.49, "n": "", "s": [], "e": "No site work; risk holds.", "k": ""}, {"d": 8, "w": "Mon", "r": 0.55, "n": "Sluggish hoist first thing, fine once warm.", "s": ["hydraulics", "sluggish"], "e": "Pattern: three hydraulic notes in six days.", "k": "sig"}, {"d": 9, "w": "Tue", "r": 0.72, "n": "Stood down 25 min, same leak at slew ring.", "s": ["hydraulics", "leak", "repeat fault"], "e": "Risk crosses 0.65 and TC-02 is needed for Thursday\u2019s L6 pour with 0 days of float, so an alert goes out (4 of 6 this week).", "k": "alert"}, {"d": 10, "w": "Wed", "r": 0.72, "n": "Plant manager approved the drafted work order.", "s": ["work order approved"], "e": "Inspection booked into tomorrow\u2019s planned 2-hour downtime.", "k": "act"}, {"d": 11, "w": "Thu", "r": 0.21, "n": "Fitter replaced a worn slew-ring seal. No leak after test.", "s": ["repair done"], "e": "Outcome logged and used as a training label.", "k": "act"}, {"d": 12, "w": "Fri", "r": 0.17, "n": "Normal.", "s": [], "e": "Risk back to baseline.", "k": ""}, {"d": 13, "w": "Sat", "r": 0.15, "n": "L6 slab pour complete. Crane on all day.", "s": [], "e": "Critical-path pour completed on schedule.", "k": "win"}, {"d": 14, "w": "Sun", "r": 0.14, "n": "", "s": [], "e": "", "k": ""}];
+  var chart = document.getElementById('chart'), daysEl = document.getElementById('days');
+  var W = 1000, H = 220, pad = 8, TH = 0.65;
+  function x(i) { return pad + i * (W - 2 * pad) / (D.length - 1); }
+  function y(r) { return H - r * H; }
+  var pts = D.map(function (d, i) { return x(i).toFixed(1) + ',' + y(d.r).toFixed(1); }).join(' ');
+  var area = 'M' + x(0) + ',' + H + ' L' + pts.split(' ').join(' L') + ' L' + x(D.length - 1) + ',' + H + ' Z';
+  var marks = D.map(function (d, i) {
+    if (!d.k) return '';
+    var c = d.k === 'sig' ? '#f0a85a' : d.k === 'alert' ? '#ff6b63' : '#4fd1c5';
+    var lab = d.k === 'alert' ? 'ALERT' : d.k === 'win' ? 'POUR DONE' : d.k === 'act' && d.d === 11 ? 'REPAIRED' : '';
+    return '<circle cx="' + x(i) + '" cy="' + y(d.r) + '" r="5" fill="' + c + '" stroke="#0e1013" stroke-width="2"/>' +
+      (lab ? '<text x="' + x(i) + '" y="' + (y(d.r) - 14) + '" fill="' + c + '" font-size="11" font-family="JetBrains Mono, monospace" text-anchor="middle" font-weight="600">' + lab + '</text>' : '');
+  }).join('');
+  chart.innerHTML = '<svg viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="none">' +
+    '<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4fd1c5" stop-opacity=".35"/><stop offset="1" stop-color="#4fd1c5" stop-opacity="0"/></linearGradient></defs>' +
+    [0.25, 0.5, 0.75].map(function (g) { return '<line x1="0" x2="' + W + '" y1="' + y(g) + '" y2="' + y(g) + '" stroke="#23262e"/>'; }).join('') +
+    '<line x1="0" x2="' + W + '" y1="' + y(TH) + '" y2="' + y(TH) + '" stroke="#ff6b63" stroke-dasharray="5 5" vector-effect="non-scaling-stroke"/>' +
+    '<text x="' + (W - 4) + '" y="' + (y(TH) - 6) + '" fill="#ff6b63" font-size="11" font-family="JetBrains Mono, monospace" text-anchor="end">alert threshold 0.65</text>' +
+    '<path d="' + area + '" fill="url(#g)"/>' +
+    '<polyline points="' + pts + '" fill="none" stroke="#4fd1c5" stroke-width="2.5" vector-effect="non-scaling-stroke"/>' +
+    '<line id="cursor" x1="0" x2="0" y1="0" y2="' + H + '" stroke="#e9eaee" stroke-opacity=".35"/>' + marks + '</svg>';
+  daysEl.innerHTML = D.map(function (d, i) { return '<button data-i="' + i + '"' + (d.k ? ' data-k="' + d.k + '"' : '') + '><b>' + d.d + '</b>' + d.w + '</button>'; }).join('');
+  var btns = daysEl.querySelectorAll('button'), cur = 8, timer = null;
+  function color(r) { return r >= TH ? '#ff6b63' : r >= 0.4 ? '#f0a85a' : '#4fd1c5'; }
+  function show(i) {
+    cur = i; var d = D[i];
+    btns.forEach(function (b, j) { b.classList.toggle('on', i === j); });
+    document.getElementById('pDay').textContent = 'Day ' + d.d + ' · ' + d.w;
+    var pr = document.getElementById('pRisk'); pr.textContent = d.r.toFixed(2); pr.style.color = color(d.r);
+    document.getElementById('pNote').textContent = d.n ? '“' + d.n + '”' : '';
+    document.getElementById('pSig').innerHTML = d.s.map(function (s) { return '<span>' + s + '</span>'; }).join('');
+    document.getElementById('pEv').textContent = d.e || '—';
+    var c = document.getElementById('cursor'); c.setAttribute('x1', x(i)); c.setAttribute('x2', x(i));
+  }
+  btns.forEach(function (b) { b.addEventListener('click', function () { stop(); show(+b.dataset.i); }); });
+  var play = document.getElementById('play');
+  function stop() { clearInterval(timer); timer = null; play.textContent = '▶ Play the 14 days'; }
+  play.addEventListener('click', function () {
+    if (timer) return stop();
+    var i = 0; show(0); play.textContent = '❚❚ Pause';
+    timer = setInterval(function () { i++; if (i >= D.length) return stop(); show(i); }, 1300);
+  });
+  show(8);
+})();
+</script>
 </body>
 </html>

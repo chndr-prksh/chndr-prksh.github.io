@@ -233,4 +233,5 @@ C = dict(
         ])),
     ])
 
-page(C)
+if __name__ == "__main__":
+    page(C)
