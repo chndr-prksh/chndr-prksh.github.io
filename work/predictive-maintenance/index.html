@@ -15,10 +15,11 @@
   <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../../styles.css?v=14">
-  <link rel="stylesheet" href="../../case.css?v=14">
-  <link rel="stylesheet" href="../../cs2.css?v=14">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../styles.css?v=31">
+  <link rel="stylesheet" href="../../case.css?v=31">
+  <link rel="stylesheet" href="../../cs2.css?v=31">
+  <link rel="stylesheet" href="../../cs3.css?v=31">
   <style>
 .vi .s-tbl td { padding: 11px 14px; }
 .vi .mic { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--a-brand-soft); font-size: 13px; }
@@ -185,30 +186,15 @@
 }
 </style>
 </head>
-<body class="" style="--hue:#4fd1c5">
+<body class="" style="--hue:#a78bfa">
   <a class="skip" href="#main">Skip to content</a>
   <div class="progress" aria-hidden="true"><span></span></div>
-  <header class="nav" id="nav">
-    <div class="nav__inner">
-      <a class="brand" href="../../" aria-label="Chandra Prakash, home">
-        <span class="brand__mark"><img src="../../img/avatar.webp" width="80" height="80" alt=""></span>
-        <span class="brand__name">Chandra Prakash</span>
-      </a>
-      <nav class="nav__links" id="navLinks" aria-label="Primary">
-        <a href="../../#cases" class="is-current">Case studies</a>
-        <a href="../../#work">Projects</a>
-        <a href="../../#experience">Experience</a>
-        <a href="../../#contact">Contact</a>
-      </nav>
-      <div class="nav__actions">
-        <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks"><span></span><span></span></button>
-      </div>
-    </div>
-  </header>
+  <nav class="topbar" aria-label="Breadcrumb"><a href="../../#work">← Work</a><span aria-hidden="true">/</span><b>Predictive Maintenance Agent</b><a class="topbar__hello" href="mailto:e2chndr@gmail.com">Say hello</a></nav>
+  <nav class="secnav" id="secnav" aria-label="On this page"></nav>
 
   <main id="main" class="cs">
 
-    <header class="sec pm-hero">
+    <header data-toc="Overview" class="sec pm-hero">
       <div class="wrap">
         <p class="crumbs"><a href="../../#cases">Case studies</a><span>/</span><img src="../../img/logos/laminar-dark.png" alt="" width="22" height="22"><span>Laminar</span></p>
         <p class="pm-kicker">Asset TC-02 · tower crane · Riverside Data Hall</p>
@@ -217,6 +203,50 @@
         <dl class="meta-line"><div><dt>Role</dt><dd>Senior AI PM · 0→1 owner</dd></div><div><dt>Users</dt><dd>Plant managers, site managers, planners</dd></div><div><dt>Approach</dt><dd>LLM signal extraction · calibrated risk model · LLM explanations</dd></div></dl>
       </div>
     </header>
+    <div class="wrap hero-shot reveal"><div class="cover-art" style="background:linear-gradient(135deg,#032b27 0%,#0f766e 52%,#5eead4 100%)"><div class="cover-in"><div class="screen"><div class="s-bar"><span class="lights"><i></i><i></i><i></i></span><span class="url">Plant Health — Riverside Data Hall</span></div>
+  <div class="s-app wide-side">
+    <div class="s-side"><div class="org"><i></i>Riverside Data Hall</div><a>Today</a><a class="on">Plant health</a><a>Work orders</a><a>Schedule</a><span class="grp">Sites</span><a>Data Hall · Ph 2</a><a>Riverside Logistics</a></div>
+    <div class="s-main">
+      <div class="s-head"><div><h6>Plant health</h6><p>46 assets · scored from today’s diaries at 07:40</p></div>
+        <div class="s-seg"><span class="on" data-vals='{"cnt": "3", "cap": "on the critical path"}'>Critical path</span><span data-vals='{"cnt": "7", "cap": "across all assets"}'>All assets</span></div></div>
+      <div class="s-grid4">
+        <div class="s-card s-kpi"><span class="s-lbl">At risk</span><b data-k="cnt">3</b><span class="s-faint" data-k="cap">on the critical path</span></div>
+        <div class="s-card s-kpi"><span class="s-lbl">Alert budget</span><b>4 of 6</b><span class="s-faint">this week</span></div>
+        <div class="s-card s-kpi"><span class="s-lbl">Diary notes read</span><b>212</b><span class="s-faint">last 7 days</span></div>
+        <div class="s-card s-kpi"><span class="s-lbl">Warning time</span><b>5.1 d</b><span class="s-faint">avg before a stoppage</span></div>
+      </div>
+      <table class="s-tbl" style="margin-top:12px"><thead><tr><th>Asset</th><th>Risk</th><th>Why</th><th>Next critical use</th></tr></thead><tbody><tr data-swap="0" class="sel"><td><b>TC-02</b><br><span class="s-faint">Tower crane</span></td>
+          <td style="min-width:110px"><div class="s-row"><span class="s-pill bad">High</span><b>0.72</b></div><div class="s-bar-h" style="margin-top:5px"><i class="bad" style="width:72%"></i></div></td>
+          <td class="s-muted">3 hydraulic stoppages in 9 days</td><td>L6 slab pour · Thu</td></tr><tr data-swap="1"><td><b>GEN-04</b><br><span class="s-faint">Generator 500 kVA</span></td>
+          <td style="min-width:110px"><div class="s-row"><span class="s-pill warn">Watch</span><b>0.58</b></div><div class="s-bar-h" style="margin-top:5px"><i class="warn" style="width:57%"></i></div></td>
+          <td class="s-muted">Hours 22% over plan; service overdue</td><td>Commissioning · Mon</td></tr><tr data-swap="2"><td><b>HP-11</b><br><span class="s-faint">Concrete pump</span></td>
+          <td style="min-width:110px"><div class="s-row"><span class="s-pill warn">Watch</span><b>0.41</b></div><div class="s-bar-h" style="margin-top:5px"><i class="warn" style="width:41%"></i></div></td>
+          <td class="s-muted">Line blockage noted twice</td><td>L6 slab pour · Thu</td></tr><tr data-swap="3"><td><b>MEWP-07</b><br><span class="s-faint">Scissor lift</span></td>
+          <td style="min-width:110px"><div class="s-row"><span class="s-pill ok">Low</span><b>0.12</b></div><div class="s-bar-h" style="margin-top:5px"><i class="ok" style="width:12%"></i></div></td>
+          <td class="s-muted">No signals</td><td>Fit-out · daily</td></tr></tbody></table>
+    </div>
+    <div class="s-panel" data-swap-target><div class="s-row"><b style="font-size:14px">TC-02 · Tower crane</b><span class="s-pill bad sdot">0.72</span></div>
+      <div><span class="s-lbl">Why it’s flagged</span><div style="display:grid;gap:7px;font-size:12px"><div>Hydraulic slowness or leaks on 4 of the last 7 days <span class="s-cite">D-1102</span><span class="s-cite">D-1106</span><span class="s-cite">D-1109</span></div><div>Hours 18% over plan <span class="s-cite">SM-hrs</span></div><div>Service overdue: 61 days, interval 45 <span class="s-cite">MNT-88</span></div></div></div>
+      <div class="s-card" style="background:var(--a-warn-soft);box-shadow:none"><span class="s-lbl">Impact if it fails</span><b style="font-size:12.5px">L6 slab pour, Thu · critical path, 0 days of float</b></div>
+      <div><span class="s-lbl">Recommended</span><div class="s-card">Inspect slew-ring hydraulics during Wed 13:00–15:00 planned downtime</div></div>
+      <div style="display:flex;gap:6px;margin-top:auto"><span class="s-btn pri">Draft work order</span><span class="s-btn">Snooze…</span></div></div>
+  </div><template data-for="0"><div class="s-row"><b style="font-size:14px">TC-02 · Tower crane</b><span class="s-pill bad sdot">0.72</span></div>
+      <div><span class="s-lbl">Why it’s flagged</span><div style="display:grid;gap:7px;font-size:12px"><div>Hydraulic slowness or leaks on 4 of the last 7 days <span class="s-cite">D-1102</span><span class="s-cite">D-1106</span><span class="s-cite">D-1109</span></div><div>Hours 18% over plan <span class="s-cite">SM-hrs</span></div><div>Service overdue: 61 days, interval 45 <span class="s-cite">MNT-88</span></div></div></div>
+      <div class="s-card" style="background:var(--a-warn-soft);box-shadow:none"><span class="s-lbl">Impact if it fails</span><b style="font-size:12.5px">L6 slab pour, Thu · critical path, 0 days of float</b></div>
+      <div><span class="s-lbl">Recommended</span><div class="s-card">Inspect slew-ring hydraulics during Wed 13:00–15:00 planned downtime</div></div>
+      <div style="display:flex;gap:6px;margin-top:auto"><span class="s-btn pri">Draft work order</span><span class="s-btn">Snooze…</span></div></template><template data-for="1"><div class="s-row"><b style="font-size:14px">GEN-04 · Generator 500 kVA</b><span class="s-pill warn sdot">0.58</span></div>
+      <div><span class="s-lbl">Why it’s flagged</span><div style="display:grid;gap:7px;font-size:12px"><div>Run hours 22% above plan for 2 weeks <span class="s-cite">SM-hrs</span></div><div>Oil change overdue by 9 days <span class="s-cite">MNT-88</span></div></div></div>
+      <div class="s-card" style="background:var(--a-warn-soft);box-shadow:none"><span class="s-lbl">Impact if it fails</span><b style="font-size:12.5px">Commissioning, Mon · 2 days of float</b></div>
+      <div><span class="s-lbl">Recommended</span><div class="s-card">Book an oil change during Saturday’s low-load window</div></div>
+      <div style="display:flex;gap:6px;margin-top:auto"><span class="s-btn pri">Draft work order</span><span class="s-btn">Snooze…</span></div></template><template data-for="2"><div class="s-row"><b style="font-size:14px">HP-11 · Concrete pump</b><span class="s-pill warn sdot">0.41</span></div>
+      <div><span class="s-lbl">Why it’s flagged</span><div style="display:grid;gap:7px;font-size:12px"><div>Line blockage noted on Day 4 and Day 8 <span class="s-cite">D-1106</span></div></div></div>
+      <div class="s-card" style="background:var(--a-warn-soft);box-shadow:none"><span class="s-lbl">Impact if it fails</span><b style="font-size:12.5px">L6 slab pour, Thu · critical path</b></div>
+      <div><span class="s-lbl">Recommended</span><div class="s-card">Flush and inspect the delivery line on Wednesday</div></div>
+      <div style="display:flex;gap:6px;margin-top:auto"><span class="s-btn pri">Draft work order</span><span class="s-btn">Snooze…</span></div></template><template data-for="3"><div class="s-row"><b style="font-size:14px">MEWP-07 · Scissor lift</b><span class="s-pill ok sdot">0.12</span></div>
+      <div><span class="s-lbl">Why it’s flagged</span><div style="display:grid;gap:7px;font-size:12px"><div class="s-faint">No signals in the last 14 days.</div></div></div>
+      <div class="s-card" style="background:var(--a-ok-soft);box-shadow:none"><span class="s-lbl">Impact if it fails</span><b style="font-size:12.5px">Fit-out · not critical</b></div>
+      <div><span class="s-lbl">Recommended</span><div class="s-card">No action needed</div></div>
+      <div style="display:flex;gap:6px;margin-top:auto"><span class="s-btn pri">Draft work order</span><span class="s-btn">Snooze…</span></div></template></div></div></div></div>
 
     <section class="sec sec--tint replay" id="replay">
       <div class="wrap">
@@ -246,7 +276,7 @@
 
     <section class="sec">
       <div class="wrap">
-        <div class="sec-head reveal"><p class="ch-num">02 — The product</p><h2>The board a planner opens <em>every morning</em></h2><p class="sec-lede">Assets are ranked by what a failure would stop on the schedule, not just by risk. Click any asset to see why it’s flagged, then draft the work order.</p></div>
+        <div class="sec-head reveal" data-toc="The product"><p class="ch-num">02 — The product</p><h2>The board a planner opens <em>every morning</em></h2><p class="sec-lede">Assets are ranked by what a failure would stop on the schedule, not just by risk. Click any asset to see why it’s flagged, then draft the work order.</p></div>
         <div class="scroll-x reveal"><div class="screen"><div class="s-bar"><span class="lights"><i></i><i></i><i></i></span><span class="url">Plant Health — Riverside Data Hall</span></div>
   <div class="s-app wide-side">
     <div class="s-side"><div class="org"><i></i>Riverside Data Hall</div><a>Today</a><a class="on">Plant health</a><a>Work orders</a><a>Schedule</a><span class="grp">Sites</span><a>Data Hall · Ph 2</a><a>Riverside Logistics</a></div>
@@ -296,7 +326,7 @@
 
     <section class="sec sec--tint">
       <div class="wrap">
-        <div class="sec-head reveal"><p class="ch-num">03 — The key decision</p><h2>LLMs read and explain. <em>A model predicts.</em></h2><p class="sec-lede">The tempting pitch was “ask the LLM if the crane will fail”. But an LLM isn’t a calibrated forecaster, and you can’t backtest a vibe. So I split the work three ways, each part doing what it’s good at.</p></div>
+        <div class="sec-head reveal" data-toc="The key decision"><p class="ch-num">03 — The key decision</p><h2>LLMs read and explain. <em>A model predicts.</em></h2><p class="sec-lede">The tempting pitch was “ask the LLM if the crane will fail”. But an LLM isn’t a calibrated forecaster, and you can’t backtest a vibe. So I split the work three ways, each part doing what it’s good at.</p></div>
         <div class="labour">
           <div class="lab"><small>Step 1 · LLM</small><h4>Read</h4><div class="io"><span class="in">“stood down 25 min, same leak at slew ring”</span><span class="arr">↓</span><span class="out">{asset: TC-02, component: slew-ring hydraulics, symptom: leak, repeat: true, downtime_min: 25}</span></div><p>Turns messy diary text into typed events. Checked against labelled notes.</p></div>
           <div class="lab lab--hot"><small>Step 2 · Calibrated model</small><h4>Predict</h4><div class="io"><span class="in">event counts · trend · hours vs. plan · days since service</span><span class="arr">↓</span><span class="out">risk 0.72: calibrated, so 0.72 means about a 72% chance of failure in the window</span></div><p>A classifier scored against real breakdowns. New assets fall back to rules until they have history.</p></div>
@@ -312,7 +342,7 @@
 
     <section class="sec">
       <div class="wrap">
-        <div class="sec-head reveal"><p class="ch-num">04 — Alert design</p><h2>An alert people <em>don’t ignore</em></h2><p class="sec-lede">Plant managers had already learned to tune out systems that cry wolf. So the alert itself was the product. Each part of it answers an objection I heard in discovery.</p></div>
+        <div class="sec-head reveal" data-toc="Alert design"><p class="ch-num">04 — Alert design</p><h2>An alert people <em>don’t ignore</em></h2><p class="sec-lede">Plant managers had already learned to tune out systems that cry wolf. So the alert itself was the product. Each part of it answers an objection I heard in discovery.</p></div>
         <div class="alertgrid"><div><div class="screen alertcard">
   <div class="s-main" style="padding:16px 18px">
     <div class="s-row"><span class="s-pill bad sdot">Plant risk · high</span><span class="s-faint">Tue 07:40 · 4 of 6 this week</span></div>
@@ -328,7 +358,7 @@
 
     <section class="sec sec--tint">
       <div class="wrap">
-        <div class="sec-head reveal"><p class="ch-num">05 — The threshold</p><h2>Where to alert is <em>a business decision</em>, not a model setting</h2><p class="sec-lede">I set the threshold with operations by pricing each outcome, then capped alerts per site per week so precision couldn’t quietly erode.</p></div>
+        <div class="sec-head reveal" data-toc="The threshold"><p class="ch-num">05 — The threshold</p><h2>Where to alert is <em>a business decision</em>, not a model setting</h2><p class="sec-lede">I set the threshold with operations by pricing each outcome, then capped alerts per site per week so precision couldn’t quietly erode.</p></div>
         <div class="matrix">
           <div class="mx-h"></div><div class="mx-h">Asset fails</div><div class="mx-h">Asset is fine</div>
           <div class="mx-r">We alert</div><div class="mx good"><b>Caught</b><span>An inspection in planned downtime. Hours of work, no lost production.</span></div><div class="mx meh"><b>False alarm</b><span>One unneeded inspection. Cheap, but repeat it and trust is gone, hence the alert budget.</span></div>
@@ -339,7 +369,7 @@
 
     <section class="sec">
       <div class="wrap">
-        <div class="sec-head reveal"><p class="ch-num">06 — Proving it</p><h2>Backtest, shadow, then a few sites, <em>in that order</em></h2></div>
+        <div class="sec-head reveal" data-toc="Proving it"><p class="ch-num">06 — Proving it</p><h2>Backtest, shadow, then a few sites, <em>in that order</em></h2></div>
         <ol class="road">
           <li><small>Step 1</small><b>Backtest</b><span>Replayed past diaries against known breakdowns: were they flagged, and how early?</span><em>exit: useful warning time on most failures</em></li>
           <li><small>Step 2</small><b>Shadow</b><span>Scored live but showed nothing, then compared with what actually broke.</span><em>exit: precision at the agreed threshold</em></li>
@@ -356,7 +386,7 @@
 
     <section class="sec sec--tint">
       <div class="wrap">
-        <div class="sec-head reveal"><p class="ch-num">07 — Looking back</p><h2>What I’d do <em>differently</em></h2></div>
+        <div class="sec-head reveal" data-toc="Looking back"><p class="ch-num">07 — Looking back</p><h2>What I’d do <em>differently</em></h2></div>
         <div class="reflect">
           <div><i>1</i><h4>Collect outcome labels from day one</h4><p>The model is only as good as its record of what actually broke. I’d add a one-tap “what failed” field to the diary before building any model.</p></div>
           <div><i>2</i><h4>Let the alert budget vary by site</h4><p>Sites differ a lot in how noisy their diaries are. A single global cap was too blunt.</p></div>
@@ -376,11 +406,11 @@
   <footer class="footer">
     <div class="wrap footer__inner">
       <span>© <span id="year">2026</span> Chandra Prakash</span>
-      <span class="credits">Product screens are recreated for this portfolio with fictional data. Logos are trademarks of their respective owners.</span>
-      <a href="../../">Home ↑</a>
+      <span class="credits">Designed with curiosity and care. Product screens use fictional data; logos belong to their owners.</span>
+      <a href="../../#work">← All work</a>
     </div>
   </footer>
-  <script src="../../case.js?v=14" defer></script>
+  <script src="../../case.js?v=31" defer></script>
   <script>
 document.addEventListener('click', function (e) {
   var p = e.target.closest('.audio .play'); if (p) { p.parentElement.classList.toggle('on'); }

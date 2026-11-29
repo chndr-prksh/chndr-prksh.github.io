@@ -15,10 +15,11 @@
   <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../../styles.css?v=14">
-  <link rel="stylesheet" href="../../case.css?v=14">
-  <link rel="stylesheet" href="../../cs2.css?v=14">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../styles.css?v=31">
+  <link rel="stylesheet" href="../../case.css?v=31">
+  <link rel="stylesheet" href="../../cs2.css?v=31">
+  <link rel="stylesheet" href="../../cs3.css?v=31">
   <style>
 .vi .s-tbl td { padding: 11px 14px; }
 .vi .mic { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--a-brand-soft); font-size: 13px; }
@@ -179,30 +180,15 @@
 }
 </style>
 </head>
-<body class="" style="--hue:#ff9e6b">
+<body class="" style="--hue:#a78bfa">
   <a class="skip" href="#main">Skip to content</a>
   <div class="progress" aria-hidden="true"><span></span></div>
-  <header class="nav" id="nav">
-    <div class="nav__inner">
-      <a class="brand" href="../../" aria-label="Chandra Prakash, home">
-        <span class="brand__mark"><img src="../../img/avatar.webp" width="80" height="80" alt=""></span>
-        <span class="brand__name">Chandra Prakash</span>
-      </a>
-      <nav class="nav__links" id="navLinks" aria-label="Primary">
-        <a href="../../#cases" class="is-current">Case studies</a>
-        <a href="../../#work">Projects</a>
-        <a href="../../#experience">Experience</a>
-        <a href="../../#contact">Contact</a>
-      </nav>
-      <div class="nav__actions">
-        <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks"><span></span><span></span></button>
-      </div>
-    </div>
-  </header>
+  <nav class="topbar" aria-label="Breadcrumb"><a href="../../#work">← Work</a><span aria-hidden="true">/</span><b>Claims Agent</b><a class="topbar__hello" href="mailto:e2chndr@gmail.com">Say hello</a></nav>
+  <nav class="secnav" id="secnav" aria-label="On this page"></nav>
 
   <main id="main" class="cs">
 
-    <header class="sec c-hero">
+    <header data-toc="Overview" class="sec c-hero">
       <div class="wrap">
         <p class="crumbs"><a href="../../#cases">Case studies</a><span>/</span><img src="../../img/logos/laminar-dark.png" alt="" width="22" height="22"><span>Laminar</span></p>
         <div class="cover reveal">
@@ -216,9 +202,43 @@
         <dl class="meta-line"><div><dt>Users</dt><dd>Commercial managers, quantity surveyors, project directors</dd></div><div><dt>Inputs</dt><dd>Diaries, issues, chat, photos, schedules, letters</dd></div><div><dt>Approach</dt><dd>Multimodal RAG · multi-agent · cite-or-drop · LLM-as-judge</dd></div></dl>
       </div>
     </header>
+    <div class="wrap hero-shot reveal"><div class="cover-art" style="background:linear-gradient(135deg,#5a1606 0%,#ea580c 55%,#fdba74 100%)"><div class="cover-in"><div class="screen"><div class="s-bar"><span class="lights"><i></i><i></i><i></i></span><span class="url">Claims › Riverside Data Hall, Phase 2 › EOT-07 Late steel delivery, Level 3</span></div>
+  <div class="s-app wide-side">
+    <div class="s-main" style="grid-column:1 / 3;padding-right:14px">
+      <div class="s-head"><div><h6>EOT-07 · Late structural steel delivery, Level 3</h6><p>Delay window: 03 Mar to 21 Mar · Activities: L3 steel erection, L3 deck pour</p></div>
+        <div style="display:flex;gap:6px"><span class="s-pill warn sdot">Draft · needs review</span><span class="s-btn">Export evidence pack</span></div></div>
+      <div style="display:grid;grid-template-columns:230px minmax(0,1fr);gap:12px">
+        <div class="s-card" style="padding:10px"><span class="s-lbl">Chronology · 14 events</span>
+          <div style="display:grid;gap:9px;font-size:11px">
+            <div><b>03 Mar</b><br><span class="s-pill brand" style="font-weight:600">Diary</span> <span class="s-muted">Steel not delivered; crane stood down 6h</span></div>
+            <div><b>04 Mar</b><br><span class="s-pill brand" style="font-weight:600">Channel</span> <span class="s-muted">Supplier confirms new date 11 Mar</span></div>
+            <div><b>05 Mar</b><br><span class="s-pill warn" style="font-weight:600">Issue</span> <span class="s-muted">ISS-214 L3 erection blocked</span></div>
+            <div><b>06 Mar</b><br><span class="s-pill brand" style="font-weight:600">Photo</span> <span class="s-muted">Empty laydown area, gridline C</span></div>
+            <div><b>11 Mar</b><br><span class="s-pill brand" style="font-weight:600">Diary</span> <span class="s-muted">Partial delivery, 40% of members</span></div>
+            <div style="opacity:.55"><b>14–16 Mar</b><br><span class="s-pill bad">No record</span></div>
+            <div><b>21 Mar</b><br><span class="s-pill brand" style="font-weight:600">Diary</span> <span class="s-muted">Erection complete; deck pour rescheduled</span></div>
+          </div></div>
+        <div class="s-card"><span class="s-lbl">Narrative draft · every fact cited</span>
+          <p style="font-size:12px;line-height:1.65">On 3 March, the planned delivery of Level 3 structural steel did not arrive, and the tower crane was stood down for six hours <span class="s-cite">D-0303</span>. The supplier confirmed a revised date of 11 March the next day <span class="s-cite">CH-118</span>. Steel erection on Level 3, a critical-path activity, was recorded as blocked <span class="s-cite">ISS-214</span>, and site photos show the laydown area empty <span class="s-cite">PH-0306</span>.</p>
+          <p style="font-size:12px;line-height:1.65;margin-top:8px">A partial delivery of about 40% of members arrived on 11 March <span class="s-cite">D-0311</span>. <span class="s-hl">Work between 14 and 16 March is not covered by any record.</span> Erection was completed on 21 March, and the deck pour was rescheduled <span class="s-cite">D-0321</span> <span class="s-cite">P6-L3-140</span>.</p>
+          <div class="s-row" style="margin-top:10px;padding-top:8px;border-top:1px solid var(--a-line)"><span class="s-faint">2 sentences removed: no supporting record</span><span class="s-btn ghost">Show removed</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="s-panel">
+      <span class="s-lbl">Evidence strength</span>
+      <div><div class="s-row"><span>Cause</span><b style="color:var(--a-ok)">Strong</b></div><div class="s-bar-h" style="margin-top:4px"><i class="ok" style="width:88%"></i></div></div>
+      <div><div class="s-row"><span>Critical-path effect</span><b style="color:var(--a-ok)">Strong</b></div><div class="s-bar-h" style="margin-top:4px"><i class="ok" style="width:80%"></i></div></div>
+      <div><div class="s-row"><span>Duration</span><b style="color:var(--a-warn)">Gap</b></div><div class="s-bar-h" style="margin-top:4px"><i class="warn" style="width:52%"></i></div></div>
+      <span class="s-lbl" style="margin-top:6px">Gaps to close</span>
+      <div class="s-card"><b>14–16 Mar: no diary entries</b><p class="s-faint" style="margin-top:3px">Ask the site manager for daily reports or gate logs.</p><span class="s-btn" style="margin-top:7px">Request from site</span></div>
+      <div class="s-card"><b>Supplier notice not on file</b><p class="s-faint" style="margin-top:3px">Referenced in CH-118 but not uploaded.</p></div>
+      <p class="s-faint" style="margin-top:auto;font-size:10.5px">The agent assembles evidence. The commercial team decides entitlement and signs off.</p>
+    </div>
+  </div></div></div></div></div>
 
     <div class="wrap brief">
-      <section class="ex reveal">
+      <section class="ex reveal" data-toc="A · The evidence, as it really lives">
         <div class="ex__main"><p class="ex__k">Exhibit A</p><h2>The evidence, as it really lives</h2><p class="lede2">Everything a claim needs already existed on the platform, scattered across six formats and stored for running the site, not for arguing a claim. Commercial teams rebuilt the story by hand, weeks later.</p><div class="collage">
   <div class="cl cl--diary" style="--r:-3deg"><small>Site diary · 03 Mar</small><p>Steel for L3 not delivered. TC-02 stood down 6 h. Erectors re-deployed to L2 snagging.</p></div>
   <div class="cl cl--chat" style="--r:2deg"><small>Site chat · 04 Mar 08:12</small><p class="bub">Supplier says new date is the 11th 🙄</p><p class="bub me">Can you get that in writing?</p></div>
@@ -229,7 +249,7 @@
 </div></div>
         <aside class="ex__note"><span>PM note</span><h4>A timeline problem before a writing problem</h4><p>Sitting with commercial managers showed me the hard part wasn’t the prose. It was linking each event to the activity it affected and to who caused it. So the agent builds the chronology first and writes the narrative from it.</p></aside>
       </section>
-      <section class="ex reveal">
+      <section class="ex reveal" data-toc="B · The chronology, with its gaps">
         <div class="ex__main"><p class="ex__k">Exhibit B</p><h2>The chronology, with its gaps</h2><p class="lede2">Each event is dated, linked to schedule activities, and backed by its sources. Missing evidence is shown, not hidden.</p><ol class="tl">
   <li><time>03 Mar</time><p>Planned L3 steel delivery doesn’t arrive; crane stood down for 6 hours.</p><div class="srcs"><span class="src">Diary D-0303</span></div></li>
   <li><time>04 Mar</time><p>Supplier confirms a revised date of 11 March.</p><div class="srcs"><span class="src">Chat CH-118</span></div></li>
@@ -241,7 +261,7 @@
 </ol></div>
         <aside class="ex__note"><span>PM note</span><h4>The gap is the most valuable output</h4><p>Reviewers told me the most useful thing was knowing where evidence was thin while site could still produce it. The gap finder went from an afterthought to a headline feature.</p></aside>
       </section>
-      <section class="ex reveal">
+      <section class="ex reveal" data-toc="C · The rule: cite it or drop it">
         <div class="ex__main"><p class="ex__k">Exhibit C</p><h2>The rule: cite it or drop it</h2><p class="lede2">The drafter may only state what a linked record supports, and a separate check confirms each citation actually backs its sentence.</p><div class="draft">
   <p class="ok">On 3 March, the planned delivery of Level 3 structural steel did not arrive, and the tower crane was stood down for six hours. <sup>D-0303</sup></p>
   <p class="ok">Steel erection on Level 3, a critical-path activity, was recorded as blocked from 5 March. <sup>ISS-214</sup> <sup>P6 L3-140</sup></p>
@@ -250,7 +270,7 @@
 </div></div>
         <aside class="ex__note"><span>PM note</span><h4>Precision over recall</h4><p>In a dispute, one invented fact undermines the whole document. I made “cite or drop” a hard constraint, not a style guide. Drafts got shorter, and reviewers preferred adding to deleting.</p></aside>
       </section>
-      <section class="ex reveal ex--wide">
+      <section class="ex reveal ex--wide" data-toc="D · The workspace">
         <div class="ex__main"><p class="ex__k">Exhibit D</p><h2>The workspace</h2><p class="lede2">Three views at once: what happened, the argument, and how strong it is. Every citation opens its source.</p><div class="scr"><div class="screen"><div class="s-bar"><span class="lights"><i></i><i></i><i></i></span><span class="url">Claims › Riverside Data Hall, Phase 2 › EOT-07 Late steel delivery, Level 3</span></div>
   <div class="s-app wide-side">
     <div class="s-main" style="grid-column:1 / 3;padding-right:14px">
@@ -287,7 +307,7 @@
   </div></div></div></div>
         <aside class="ex__note"><span>PM note</span><h4>The agent never submits</h4><p>It drafts and assembles an evidence pack. The commercial team decides entitlement, tone and submission. It’s less “magic” in a demo, and far more trust from the people who are accountable.</p></aside>
       </section>
-      <section class="ex reveal ex--wide">
+      <section class="ex reveal ex--wide" data-toc="E · The output">
         <div class="ex__main"><p class="ex__k">Exhibit E</p><h2>The output</h2><p class="lede2">What leaves the building: a chronological evidence pack where every statement links to its source. Click through the pages.</p><div class="scr"><div class="screen preview"><div class="s-bar"><span class="lights"><i></i><i></i><i></i></span><span class="url">EOT-07 Evidence Pack.pdf — 4 pages</span></div>
   <div class="s-app">
     <div class="s-side pv-side"><a data-swap="0" class=on><span class="thumb"><i></i><i></i><i></i></span>Cover</a><a data-swap="1"><span class="thumb"><i></i><i></i><i></i></span>Chronology</a><a data-swap="2"><span class="thumb"><i></i><i></i><i></i></span>Photos</a><a data-swap="3"><span class="thumb"><i></i><i></i><i></i></span>Sources</a></div>
@@ -307,15 +327,15 @@
       <tr><td>21 Mar</td><td>Erection complete</td><td><span class="s-cite">D-0321</span></td></tr></table></div></template><template data-for="2"><div class="pg"><p class="pg-k">Appendix A · Photographs</p><div class="pg-ph"><div><i></i><small>PH-0306 · 06 Mar 07:58 · gridline C laydown</small></div><div><i class="b"></i><small>PH-0311 · 11 Mar 10:12 · partial delivery</small></div><div><i class="c"></i><small>PH-0321 · 21 Mar 16:40 · erection complete</small></div></div></div></template><template data-for="3"><div class="pg"><p class="pg-k">Appendix B · Source index</p><ol class="pg-src"><li><b>D-0303</b> Site diary, 03 Mar, Shift Manager</li><li><b>CH-118</b> Site chat, 04 Mar 08:12</li><li><b>ISS-214</b> Issue, opened 05 Mar</li><li><b>P6-L3-140</b> Programme activity, rev. 14</li><li><b>PH-0306</b> Photo, 06 Mar 07:58</li><li><b>D-0311</b> Site diary, 11 Mar</li><li><b>E-0312</b> Email, 12 Mar</li><li><b>D-0321</b> Site diary, 21 Mar</li></ol></div></template></div></div></div>
         <aside class="ex__note"><span>PM note</span><h4>The pack is the product</h4><p>Commercial teams are judged on what they submit, so I designed backwards from the evidence pack. Every page carries its sources, and a gap is shown, never quietly papered over.</p></aside>
       </section>
-      <section class="ex reveal ex--wide">
+      <section class="ex reveal ex--wide" data-toc="F · How it works">
         <div class="ex__main"><p class="ex__k">Exhibit F</p><h2>How it works</h2><div class="flow"><div class="flow__row" style="--cols:5"><div class="node"><small>Contemporaneous records</small><b>Site diaries</b><span>labour, plant, stand-downs</span></div><div class="node"><b>Issues</b><span>blockers with timestamps</span></div><div class="node"><b>Channels</b><span>site chat, supplier messages</span></div><div class="node"><b>Photos</b><span>time and location from metadata</span></div><div class="node"><b>Schedule</b><span>baseline vs. actual</span></div></div><div class="flow__row chain" style="--cols:5"><div class="node"><small>Agents</small><b>Event extractor</b><span>turns each record into dated events</span></div><div class="node node--hot"><b>Linker</b><span>events → activities, parties, locations</span></div><div class="node"><b>Chronology builder</b><span>one ordered, de-duplicated timeline</span></div><div class="node node--hot"><b>Narrative drafter</b><span>cite every fact or drop it</span></div><div class="node node--hot"><b>Gap finder</b><span>weak or missing evidence</span></div></div><div class="flow__row" style="--cols:3"><div class="node node--human"><small>People decide</small><b>Commercial reviewer</b><span>edits, decides position, signs off</span></div><div class="node"><b>Evidence pack</b><span>chronological PDF with every source attached</span></div><div class="node"><b>Feedback</b><span>reviewer edits become eval cases</span></div></div></div></div>
         <aside class="ex__note"><span>PM note</span><h4>Why a pipeline, not one big prompt</h4><p>Each specialised step (extract, link, build the timeline, draft, find gaps) can be tested on its own, so a citation failure is traced to its cause rather than argued about.</p></aside>
       </section>
-      <section class="ex reveal">
+      <section class="ex reveal" data-toc="G · Alternatives considered">
         <div class="ex__main"><p class="ex__k">Exhibit G</p><h2>Alternatives considered</h2><div class="tbl-wrap"><table class="tbl"><thead><tr><th>Option</th><th>Upside</th><th>Downside</th><th>Call</th></tr></thead><tbody><tr><td>Chat with project records</td><td>Already existed; flexible</td><td>No timeline or causality; nothing to audit</td><td><span class="v v--no">Not enough</span></td></tr><tr><td>Fill in a claim template</td><td>Predictable</td><td>Can’t reason across photos, chat and schedules</td><td><span class="v v--no">Rejected</span></td></tr><tr><td>One long-context model pass</td><td>Simple to build</td><td>Weak citations, high cost, doesn’t scale to a full project history</td><td><span class="v v--no">Rejected</span></td></tr><tr class="pick"><td>Specialised agents with cite-or-drop</td><td>Each step testable; citations enforced</td><td>More parts to run</td><td><span class="v v--go">The bet</span></td></tr></tbody></table></div></div>
         <aside class="ex__note"><span>PM note</span><h4>Photos are evidence too</h4><p>Vision captions plus photo metadata (time and location) let “the laydown area was empty on 6 March” be proven. I limited processing to the delay window to control cost.</p></aside>
       </section>
-      <section class="ex reveal ex--wide">
+      <section class="ex reveal ex--wide" data-toc="H · How we knew it was right">
         <div class="ex__main"><p class="ex__k">Exhibit H</p><h2>How we knew it was right</h2><div class="mtree">
             <div class="ns"><h5>North star</h5><p>Evidence packs accepted by reviewers with only light edits</p><small>It counts value the commercial team actually used, not drafts generated.</small></div>
             <div><h5>Input metrics — what we move</h5><ul><li>Time to first cited draft<span>from a blank page</span></li><li>Citation support rate<span>sentence ↔ source</span></li><li>Gap recall vs. experts<span>missed gaps are costly</span></li><li>Reviewer edit distance<span>how much was rewritten</span></li></ul></div>
@@ -324,7 +344,7 @@
         <aside class="ex__note"><span>PM note</span><h4>Golden sets from experts</h4><p>Golden chronologies were built with commercial experts, and every reviewer edit went back in. The citation check had its own targets, because everything depends on it.</p></aside>
       </section>
 
-      <section class="findings reveal">
+      <section class="findings reveal" data-toc="Findings">
         <p class="ex__k">Findings</p>
         <h2>What changed for commercial teams</h2>
         <div class="vd">
@@ -351,11 +371,11 @@
   <footer class="footer">
     <div class="wrap footer__inner">
       <span>© <span id="year">2026</span> Chandra Prakash</span>
-      <span class="credits">Product screens are recreated for this portfolio with fictional data. Logos are trademarks of their respective owners.</span>
-      <a href="../../">Home ↑</a>
+      <span class="credits">Designed with curiosity and care. Product screens use fictional data; logos belong to their owners.</span>
+      <a href="../../#work">← All work</a>
     </div>
   </footer>
-  <script src="../../case.js?v=14" defer></script>
+  <script src="../../case.js?v=31" defer></script>
   <script>
 document.addEventListener('click', function (e) {
   var p = e.target.closest('.audio .play'); if (p) { p.parentElement.classList.toggle('on'); }

@@ -326,4 +326,4 @@ js = screens2.JS + '''
 
 shell('agent-platform', 'Enterprise AI Agent Platform',
       'How I led a 0→1 platform that lets 100+ enterprises build purpose-built AI agents on their own project data: data pipeline, agent builder, Policy Studio, governance and evals.',
-      '#8b7bff', 'Laminar', '', body, css, js)
+      '#8b7bff', 'Laminar', '', body, css, js, hero=(builder, 'linear-gradient(135deg,#2a1470 0%,#5b3fd6 48%,#a58bff 100%)'))

@@ -1,0 +1,49 @@
+/* ==========================================================================
+   Case studies v2 — shared primitives. Each page adds its own layout in <style>.
+   ========================================================================== */
+.sec { padding: clamp(64px, 9vw, 120px) 0; position: relative; }
+.sec + .sec { border-top: 1px solid var(--line); }
+.sec--tint { background: var(--bg-2); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.sec-head { max-width: 760px; margin-bottom: clamp(30px, 4vw, 48px); }
+.sec-head h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(32px, 4.4vw, 54px); line-height: 1.04; letter-spacing: -0.03em; }
+.sec-head h2 em { font-style: italic; color: var(--hue); }
+.sec-lede { margin-top: 18px; font-size: clamp(16.5px, 1.5vw, 19px); line-height: 1.6; color: var(--muted); max-width: 62ch; }
+.sec-lede strong { color: var(--text); font-weight: 600; }
+
+.meta-line { display: flex; flex-wrap: wrap; gap: 10px 30px; margin-top: 28px; }
+.meta-line dt { font: 500 10.5px/1 var(--mono); text-transform: uppercase; letter-spacing: .08em; color: var(--faint); margin-bottom: 6px; }
+.meta-line dd { margin: 0; font-size: 14.5px; }
+
+.big-nums { display: flex; flex-wrap: wrap; gap: 14px 40px; margin-top: 30px; }
+.big-nums div b { display: block; font: 400 clamp(32px, 4vw, 48px)/1 var(--serif); letter-spacing: -0.03em; }
+.big-nums div span { display: block; margin-top: 6px; font-size: 13px; color: var(--muted); max-width: 18ch; }
+.footnote { margin-top: 14px; font-size: 12.5px; color: var(--faint); }
+
+/* inline decision callout */
+.why { margin-top: 16px; padding: 14px 16px; border-radius: 14px; border: 1px solid var(--line); background: var(--surface); font-size: 14.5px; line-height: 1.55; color: color-mix(in srgb, var(--text) 85%, var(--bg)); }
+.why b { display: block; font: 500 10.5px/1 var(--mono); text-transform: uppercase; letter-spacing: .08em; color: var(--hue); margin-bottom: 8px; }
+.why + .why { margin-top: 8px; }
+.why.to b { color: var(--accent-3); }
+
+.pill-btn { all: unset; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px; border-radius: 999px; border: 1px solid var(--line-2); background: var(--surface); font-size: 14px; font-weight: 500; color: var(--text); transition: background .2s, border-color .2s, color .2s; }
+.pill-btn:hover { border-color: var(--text); }
+.pill-btn.on { background: var(--hue); color: #0b0c10; border-color: transparent; }
+.pill-btn:focus-visible { outline: 2px solid var(--hue); outline-offset: 2px; }
+
+.cols-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.cols-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.tile { padding: 22px; border-radius: 18px; border: 1px solid var(--line); background: var(--surface); }
+.tile h4 { margin: 0 0 8px; font-size: 16.5px; font-weight: 600; letter-spacing: -0.01em; }
+.tile p { font-size: 14.5px; line-height: 1.6; color: var(--muted); }
+.tile small { display: block; font: 500 10.5px/1 var(--mono); text-transform: uppercase; letter-spacing: .08em; color: var(--hue); margin-bottom: 12px; }
+
+.reflect { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.reflect > div { padding: 22px; border-radius: 18px; border: 1px solid var(--line); }
+.reflect i { font: italic 400 34px/1 var(--serif); color: var(--hue); }
+.reflect h4 { margin: 12px 0 6px; font-size: 16px; font-weight: 600; }
+.reflect p { font-size: 14.5px; line-height: 1.6; color: var(--muted); }
+
+@media (max-width: 900px) {
+  .cols-3, .reflect { grid-template-columns: minmax(0, 1fr); }
+  .cols-2 { grid-template-columns: minmax(0, 1fr); }
+}

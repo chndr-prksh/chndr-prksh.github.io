@@ -3,473 +3,339 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Chandra Prakash · Senior AI Product Manager</title>
-  <meta name="description" content="Chandra Prakash — Senior AI Product Manager with 9+ years building agentic AI, multimodal RAG and LLM evaluation. Case studies of enterprise AI agents, plus open-source tools I build in public.">
-  <meta name="theme-color" content="#0b0c10">
+  <title>Chandra Prakash — Senior AI Product Manager</title>
+  <meta name="description" content="Chandra Prakash, Senior AI Product Manager. 9+ years shipping 0→1 AI products: enterprise agents, multimodal RAG, evals and governance. Case studies and open-source work.">
+  <meta name="theme-color" content="#0d0e12">
   <meta name="color-scheme" content="dark">
-  <meta property="og:title" content="Chandra Prakash · Senior AI Product Manager">
-  <meta property="og:description" content="Agentic AI, multimodal RAG and LLM evals — plus working open-source tools.">
+  <meta property="og:title" content="Chandra Prakash — Senior AI Product Manager">
+  <meta property="og:description" content="Enterprise AI agents, multimodal RAG and evals, plus working open-source tools.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://chndr-prksh.github.io/">
   <meta property="og:image" content="https://chndr-prksh.github.io/img/chandra.jpg">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=21">
-  <link rel="stylesheet" href="case.css?v=20">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="case.css?v=30">
+  <link rel="stylesheet" href="ds.css?v=30">
+  <link rel="stylesheet" href="home.css?v=30">
+  <style>
+.vi .s-tbl td { padding: 11px 14px; }
+.vi .mic { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--a-brand-soft); font-size: 13px; }
+.audio { display: grid; grid-template-columns: 30px 1fr auto; gap: 10px; align-items: center; padding: 8px 10px; border-radius: 10px; background: var(--a-bg); box-shadow: 0 0 0 .5px var(--a-line); }
+.audio .play { width: 28px; height: 28px; border-radius: 50%; background: var(--a-brand); position: relative; cursor: pointer; }
+.audio .play::after { content: ""; position: absolute; left: 11px; top: 8px; border-left: 9px solid #fff; border-top: 6px solid transparent; border-bottom: 6px solid transparent; }
+.audio.on .play::after { left: 9px; top: 9px; width: 3px; height: 10px; border: 0; background: #fff; box-shadow: 6px 0 0 #fff; }
+.audio .aw { display: flex; align-items: center; gap: 2px; height: 26px; }
+.audio .aw i { flex: 1; border-radius: 2px; background: var(--a-faint); opacity: .55; }
+.audio.on .aw i { background: var(--a-brand); opacity: 1; animation: pw 1s ease-in-out infinite; }
+.preview .s-app { grid-template-columns: 130px minmax(0, 1fr); min-height: 460px; }
+.pv-side { align-items: center; gap: 10px; padding-top: 16px; }
+.pv-side a { flex-direction: column; gap: 6px; font-size: 11px; color: var(--a-muted); padding: 6px; width: 100%; }
+.pv-side a::before { display: none; }
+.pv-side .thumb { width: 62px; height: 80px; background: #2c2c2e; border-radius: 3px; box-shadow: 0 1px 3px rgba(0,0,0,.25); display: grid; gap: 4px; padding: 10px 8px; align-content: start; }
+.pv-side .thumb i { height: 3px; border-radius: 2px; background: #48484a; }
+.pv-side .thumb i:first-child { width: 70%; background: #ff9e6b; opacity: .7; }
+.pv-side a.on { background: transparent; color: var(--a-text); }
+.pv-side a.on .thumb { box-shadow: 0 0 0 3px var(--a-brand); }
+.pv-main { background: var(--a-bg3); padding: 22px; display: flex; flex-direction: column; gap: 14px; }
+.pg { background: #232326; color: #e5e5ea; border-radius: 4px; box-shadow: 0 0 0 .5px rgba(255,255,255,.08), 0 8px 24px rgba(0,0,0,.45); padding: 28px 30px; min-height: 340px; font-family: "Iowan Old Style", "Fraunces", Georgia, serif; }
+.pg-k { font: 600 10.5px/1 -apple-system, sans-serif; text-transform: uppercase; letter-spacing: .08em; color: #ff9e6b; }
+.pg h3 { margin: 12px 0 6px; font-size: 24px; font-weight: 500; line-height: 1.15; }
+.pg-s { color: #98989d; font-size: 14px; }
+.pg-meta { margin: 24px 0; display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid #3a3a3c; border-bottom: 1px solid #3a3a3c; }
+.pg-meta div { padding: 12px 8px; font-size: 22px; }
+.pg-meta small { display: block; font: 500 10px/1.2 -apple-system, sans-serif; color: #98989d; margin-bottom: 4px; }
+.pg-f { font: 400 11.5px/1.4 -apple-system, sans-serif; color: #98989d; }
+.pg-t { width: 100%; border-collapse: collapse; margin-top: 12px; font: 400 12.5px/1.4 -apple-system, sans-serif; }
+.pg-t th { text-align: left; font-weight: 600; color: #98989d; border-bottom: 1px solid #48484a; padding: 6px 4px; font-size: 11px; }
+.pg-t td { border-bottom: 1px solid #2f2f31; padding: 7px 4px; }
+.pg-t tr.gap td { color: #ff6b63; background: rgba(255,69,58,.1); }
+.pg-t .s-cite { background: rgba(10,132,255,.2); color: #64b5ff; }
+.pg-ph { margin-top: 14px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.pg-ph i { display: block; height: 110px; border-radius: 2px; background: linear-gradient(160deg, #9aa3a8, #6b7378 60%, #b5a78c); }
+.pg-ph i.b { background: linear-gradient(160deg, #8a96a3, #4f5d6b 55%, #c9a26a); }
+.pg-ph i.c { background: linear-gradient(160deg, #a7b0b8, #77828c 50%, #d8c3a0); }
+.pg-ph small { display: block; margin-top: 6px; font: 400 10.5px/1.3 -apple-system, sans-serif; color: #98989d; }
+.pg-src { margin-top: 12px; display: grid; gap: 7px; font: 400 12.5px/1.4 -apple-system, sans-serif; list-style: none; padding: 0; }
+.pg-src b { display: inline-block; width: 86px; color: #64b5ff; font-weight: 600; }
+.pv-bar { display: flex; align-items: center; gap: 12px; }
+.rep { display: flex; align-items: center; gap: 12px; }
+.ring { width: 66px; height: 66px; border-radius: 50%; display: grid; place-items: center; text-align: center; background: conic-gradient(#ff9f0a 0 92%, var(--a-fill) 0); position: relative; flex: none; }
+.ring::before { content: ""; position: absolute; inset: 6px; border-radius: 50%; background: var(--a-bg); }
+.ring b, .ring small { position: relative; }
+.ring b { font-size: 19px; line-height: 1; display: block; }
+.ring small { font-size: 8.5px; color: var(--a-muted); }
+.rep-t b { display: block; font-size: 14px; }
+.rep-t span { font-size: 11px; color: var(--a-muted); }
+.cbars { display: flex; align-items: flex-end; gap: 5px; height: 64px; margin-top: 8px; }
+.cbars i { flex: 1; border-radius: 4px 4px 2px 2px; background: linear-gradient(180deg, #ff9f0a, #ff7a00); transition: height .4s; }
+.shot { margin-top: 22px; }
+.shot__cap { margin-top: 12px; font-size: 13.5px; color: var(--faint); }
+.shot__cap b { color: var(--muted); font-weight: 600; }
+.scroll-x { overflow-x: auto; padding-bottom: 10px; }
+.scroll-x > .screen { min-width: 860px; }
+.side-by { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 34px; align-items: center; }
+.side-by p { font-size: 16px; line-height: 1.65; color: var(--muted); }
+.side-by p + p { margin-top: 12px; }
+.side-by b { color: var(--text); }
+@media (max-width: 900px) { .side-by { grid-template-columns: 1fr; } .side-by .phone { justify-self: center; } }
+</style>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
-
-  <header class="nav" id="nav">
-    <div class="nav__inner">
-      <a class="brand" href="#top" aria-label="Chandra Prakash, home">
-        <span class="brand__mark"><img src="img/avatar.webp" width="80" height="80" alt=""></span>
-        <span class="brand__name">Chandra Prakash</span>
-      </a>
-      <nav class="nav__links" id="navLinks" aria-label="Primary">
-        <a href="#cases">Case studies</a>
-        <a href="#work">Projects</a>
-        <a href="#experience">Experience</a>
-        <a href="#about">About</a>
-        <a href="#contact">Contact</a>
-      </nav>
-      <div class="nav__actions">
-        <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
-          <span></span><span></span>
-        </button>
-      </div>
-    </div>
+  <header class="nav">
+    <a class="brand" href="#home" aria-label="Chandra Prakash, home"><img src="img/avatar.webp" alt="" width="36" height="36"><span>Chandra Prakash</span></a>
+    <nav class="links" id="navLinks" aria-label="Main navigation">
+      <a href="#work">Work</a><a href="#experiments">Experiments</a><a href="#thinking">How I Think</a><a href="#experience">Experience</a>
+      <a href="https://www.linkedin.com/in/chndrprksh/" target="_blank" rel="noopener">LinkedIn ↗</a>
+      <a class="btn-pill" href="mailto:e2chndr@gmail.com">Say hello</a>
+    </nav>
+    <button class="menu" id="menuBtn" aria-label="Open navigation" aria-expanded="false" aria-controls="navLinks">☰</button>
   </header>
 
   <main id="main">
-    <!-- HERO -->
-    <section class="hero" id="top">
-      <div class="hero__bg" aria-hidden="true">
-        <div class="blob b1"></div><div class="blob b2"></div>
+    <section class="hero" id="home">
+      <div class="eyebrow"><span class="status"></span> Senior AI Product Manager · San Francisco</div>
+      <h1>I’m an AI Product Manager <span class="accent">connecting People, Business and AI.</span></h1>
+      <div class="sub">Building thoughtful AI products for complex real-world problems at
+        <span class="at-chip"><img src="img/logos/laminar-dark.png" alt="">Laminar</span></div>
+      <div class="actions">
+        <a class="btn-pill" href="#work">Explore handpicked work</a>
+        <button class="text-btn" id="aboutToggle" type="button" aria-expanded="false" aria-controls="about">A little about me</button>
       </div>
-      <div class="wrap hero__inner">
-        <div class="hero__grid">
-        <div class="deck reveal" aria-label="Featured case studies">
-          <div class="deck__cards">
-            <a class="dk" href="work/agent-platform/" style="--h:#8b7bff" tabindex="-1">
-              <span class="dk__top"><img src="img/logos/laminar-dark.png" alt="" width="20" height="20">Laminar<em>Product tour</em></span>
-              <span class="dk__vis" aria-hidden="true"><span class="mv-trace"><i><b>read</b><span class="tk"><s style="left:4%;width:22%;background:#2f5bea"></s></span></i><i><b>policy</b><span class="tk"><s style="left:27%;width:4%;background:#8b7bff"></s></span></i><i><b>llm</b><span class="tk"><s style="left:32%;width:38%;background:#a855f7"></s></span></i><i><b>ground</b><span class="tk"><s style="left:71%;width:6%;background:#0f9f8f"></s></span></i><i><b>tool</b><span class="tk"><s style="left:78%;width:4%;background:#d9822b"></s></span></i><i><b>approve</b><span class="tk"><s style="left:83%;width:14%;background:#c4302b"></s></span></i></span></span>
-              <span class="dk__t">Enterprise AI Agent Platform</span>
-              <span class="dk__o">$3M ARR · &gt;80% task completion</span>
-            </a><a class="dk" href="work/predictive-maintenance/" style="--h:#4fd1c5" tabindex="-1">
-              <span class="dk__top"><img src="img/logos/laminar-dark.png" alt="" width="20" height="20">Laminar<em>Incident replay</em></span>
-              <span class="dk__vis" aria-hidden="true"><svg class="mv-risk" viewBox="0 0 300 120" preserveAspectRatio="none"><line x1="0" x2="300" y1="42" y2="42" stroke="#ff6b63" stroke-dasharray="4 4"/><polyline points="0,100 23,99 46,84 69,85 92,80 115,64 138,61 161,54 184,34 207,34 230,95 253,100 276,102 300,103" fill="none" stroke="#4fd1c5" stroke-width="2.5"/><circle cx="184" cy="34" r="5" fill="#ff6b63"/><text x="184" y="22" fill="#ff6b63" font-size="10" text-anchor="middle" font-family="monospace">ALERT</text><circle cx="230" cy="95" r="4" fill="#4fd1c5"/></svg></span>
-              <span class="dk__t">Predictive Maintenance Agent</span>
-              <span class="dk__o">The breakdown that didn’t happen</span>
-            </a><a class="dk" href="work/trinkerr-feed/" style="--h:#ffb347" tabindex="-1">
-              <span class="dk__top"><img src="img/logos/trinkerr-dark.svg" alt="" width="20" height="20">Trinkerr<em>Ranking lab</em></span>
-              <span class="dk__vis" aria-hidden="true"><span class="mv-feed"><i class=""><em>1</em><span>Bank Nifty levels thread</span><s style="width:92%"></s></i><i class=""><em>2</em><span>Q3 IT results recap</span><s style="width:76%"></s></i><i class="bad"><em>6</em><span>🚀 INFY to 2000!!</span><s style="width:8%"></s></i></span></span>
-              <span class="dk__t">Personalized Feed</span>
-              <span class="dk__o">+15% session time · +12% retention</span>
-            </a><a class="dk" href="work/voice-to-forms/" style="--h:#6cb6ff" tabindex="-1">
-              <span class="dk__top"><img src="img/logos/laminar-dark.png" alt="" width="20" height="20">Laminar<em>Walkthrough</em></span>
-              <span class="dk__vis" aria-hidden="true"><span class="mv-voice"><span class="w"><i style="height:39%"></i><i style="height:63%"></i><i style="height:49%"></i><i style="height:68%"></i><i style="height:70%"></i><i style="height:25%"></i><i style="height:21%"></i><i style="height:86%"></i><i style="height:40%"></i><i style="height:38%"></i><i style="height:99%"></i><i style="height:57%"></i><i style="height:86%"></i><i style="height:58%"></i><i style="height:71%"></i><i style="height:32%"></i><i style="height:70%"></i><i style="height:89%"></i><i style="height:61%"></i><i style="height:79%"></i><i style="height:73%"></i><i style="height:25%"></i><i style="height:80%"></i><i style="height:67%"></i><i style="height:44%"></i><i style="height:22%"></i></span><span class="arr">→</span><span class="f"><b>L3 · C4</b><b>Fire stopping</b><b class="lo">Drylining?</b></span></span></span>
-              <span class="dk__t">On-prem Voice to Forms</span>
-              <span class="dk__o">Speech to a filed issue, no cloud</span>
-            </a><a class="dk" href="work/claims-agent/" style="--h:#ff9e6b" tabindex="-1">
-              <span class="dk__top"><img src="img/logos/laminar-dark.png" alt="" width="20" height="20">Laminar<em>Case file</em></span>
-              <span class="dk__vis" aria-hidden="true"><span class="mv-claims"><i class=""><b>03</b></i><i class=""><b>04</b></i><i class=""><b>05</b></i><i class=""><b>06</b></i><i class=""><b>11</b></i><i class="gap"><b>14–16</b></i><i class=""><b>21</b></i></span><span class="mv-cite">“…crane stood down for six hours <u>D-0303</u>”</span></span>
-              <span class="dk__t">Claims Agent</span>
-              <span class="dk__o">Every fact cited, every gap flagged</span>
-            </a>
-          </div>
-          <div class="deck__nav"><span class="deck__lbl">Case studies</span><span class="deck__dots" role="tablist"><button aria-label="Show case study 1"></button><button aria-label="Show case study 2"></button><button aria-label="Show case study 3"></button><button aria-label="Show case study 4"></button><button aria-label="Show case study 5"></button></span></div>
-        </div>
-        <div class="hero__text">
-        <p class="eyebrow reveal"><span class="dot"></span> Senior AI Product Manager · San Francisco, CA</p>
-        <h1 class="hero__title reveal">
-          I build AI products<br>
-          <em>— and the tools</em> behind them.
-        </h1>
-        <p class="hero__lede reveal">
-          9+ years shipping 0→1 AI products — agents, multimodal RAG and evals. I also build what I spec.
-        </p>
-        <div class="hero__cta reveal">
-          <a class="btn btn--primary" href="#cases">Read case studies
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
-          </a>
-          <a class="btn btn--ghost" href="https://www.linkedin.com/in/chndrprksh/" target="_blank" rel="noopener">LinkedIn</a>
-        </div>
-        <div class="proof reveal">
-          <div class="proof__group">
-            <span class="proof__label">Built AI at</span>
-            <ul class="stack">
-              <li data-name="Laminar"><img src="img/logos/laminar-dark.png" width="64" height="64" alt="Laminar"></li>
-              <li data-name="Trinkerr"><img src="img/logos/trinkerr-dark.svg" width="64" height="64" alt="Trinkerr"></li>
-              <li data-name="Inveskia (co-founded)"><img src="img/logos/inveskia-dark.png" width="64" height="64" alt="Inveskia"></li>
-            </ul>
-          </div>
-          <div class="proof__group">
-            <span class="proof__label">Studied at</span>
-            <ul class="stack">
-              <li data-name="UW Foster School of Business" class="pad"><img src="img/edu/uw-dark.svg" width="64" height="44" alt="University of Washington"></li>
-              <li data-name="Indian School of Business" class="pad"><img src="img/edu/isb-dark.png" width="64" height="30" alt="Indian School of Business"></li>
-              <li data-name="University of Delhi" class="pad"><img src="img/edu/du-dark.png" width="64" height="64" alt="University of Delhi"></li>
-            </ul>
-          </div>
-        </div>
-        </div>
-        </div>
-
-        <div class="ticker">
-        <p class="ticker__label">My AI is used on<br>projects for</p>
-        <div class="ticker__viewport"><ul class="ticker__track"><li><span class="tlogo" style="--src:url(img/logos/amazon.svg)" role="img" aria-label="Amazon"></span><small>Data centers</small></li><li><span class="tlogo" style="--src:url(img/logos/google.svg)" role="img" aria-label="Google"></span><small>Data centers</small></li><li><span class="tlogo t-tall" style="--src:url(img/logos/rolls-royce.svg)" role="img" aria-label="Rolls-Royce"></span><small>Nuclear</small></li><li><span class="tlogo t-wide" style="--src:url(img/logos/balfour-beatty.svg)" role="img" aria-label="Balfour Beatty"></span><small>Infrastructure</small></li><li><span class="tword">EMICO</span><small>Engineering</small></li><li><span class="tlogo t-wide" style="--src:url(img/logos/technip.svg)" role="img" aria-label="Technip"></span><small>Energy</small></li><li aria-hidden="true"><span class="tlogo" style="--src:url(img/logos/amazon.svg)" role="img" aria-label="Amazon"></span><small>Data centers</small></li><li aria-hidden="true"><span class="tlogo" style="--src:url(img/logos/google.svg)" role="img" aria-label="Google"></span><small>Data centers</small></li><li aria-hidden="true"><span class="tlogo t-tall" style="--src:url(img/logos/rolls-royce.svg)" role="img" aria-label="Rolls-Royce"></span><small>Nuclear</small></li><li aria-hidden="true"><span class="tlogo t-wide" style="--src:url(img/logos/balfour-beatty.svg)" role="img" aria-label="Balfour Beatty"></span><small>Infrastructure</small></li><li aria-hidden="true"><span class="tword">EMICO</span><small>Engineering</small></li><li aria-hidden="true"><span class="tlogo t-wide" style="--src:url(img/logos/technip.svg)" role="img" aria-label="Technip"></span><small>Energy</small></li><li aria-hidden="true"><span class="tlogo" style="--src:url(img/logos/amazon.svg)" role="img" aria-label="Amazon"></span><small>Data centers</small></li><li aria-hidden="true"><span class="tlogo" style="--src:url(img/logos/google.svg)" role="img" aria-label="Google"></span><small>Data centers</small></li><li aria-hidden="true"><span class="tlogo t-tall" style="--src:url(img/logos/rolls-royce.svg)" role="img" aria-label="Rolls-Royce"></span><small>Nuclear</small></li><li aria-hidden="true"><span class="tlogo t-wide" style="--src:url(img/logos/balfour-beatty.svg)" role="img" aria-label="Balfour Beatty"></span><small>Infrastructure</small></li><li aria-hidden="true"><span class="tword">EMICO</span><small>Engineering</small></li><li aria-hidden="true"><span class="tlogo t-wide" style="--src:url(img/logos/technip.svg)" role="img" aria-label="Technip"></span><small>Energy</small></li><li aria-hidden="true"><span class="tlogo" style="--src:url(img/logos/amazon.svg)" role="img" aria-label="Amazon"></span><small>Data centers</small></li><li aria-hidden="true"><span class="tlogo" style="--src:url(img/logos/google.svg)" role="img" aria-label="Google"></span><small>Data centers</small></li><li aria-hidden="true"><span class="tlogo t-tall" style="--src:url(img/logos/rolls-royce.svg)" role="img" aria-label="Rolls-Royce"></span><small>Nuclear</small></li><li aria-hidden="true"><span class="tlogo t-wide" style="--src:url(img/logos/balfour-beatty.svg)" role="img" aria-label="Balfour Beatty"></span><small>Infrastructure</small></li><li aria-hidden="true"><span class="tword">EMICO</span><small>Engineering</small></li><li aria-hidden="true"><span class="tlogo t-wide" style="--src:url(img/logos/technip.svg)" role="img" aria-label="Technip"></span><small>Energy</small></li></ul></div>
+      <div class="about" id="about" hidden>
+        <p>Hi, I’m Chandra — <span class="grad">product manager by profession, builder by default.</span></p>
+        <p>I like untangling messy, high-stakes workflows (construction claims, plant breakdowns, trading feeds) and finding the one place where AI genuinely helps.</p>
+        <p>I also build what I spec. Evals tooling, on-device voice AI and developer tools all live on my GitHub, because prototypes settle debates faster than documents.</p>
+        <p>I’m currently doing an MS in Business Analytics at UW Foster, after a product management programme at ISB and economics and maths at Delhi University.</p>
       </div>
-
-        <dl class="stats reveal">
-          <div class="stat"><dt>Incremental ARR from AI tiers</dt><dd data-count="3" data-prefix="$" data-suffix="M">$3M</dd></div>
-          <div class="stat"><dt>AI answer acceptance</dt><dd><span data-count="61" data-suffix="%">61%</span> <span class="arrow">→</span> <span data-count="84" data-suffix="%">84%</span></dd></div>
-          <div class="stat"><dt>Agent task completion</dt><dd data-count="80" data-prefix="&gt;" data-suffix="%">&gt;80%</dd></div>
-          <div class="stat"><dt>Enterprise tenants served</dt><dd data-count="100" data-suffix="+">100+</dd></div>
-        </dl>
-      </div>
-          </section>
-
-    <!-- CASE STUDIES -->
-    <section class="section" id="cases">
-      <div class="wrap">
-        <div class="section__head reveal">
-          <p class="kicker">01 — Case studies</p>
-          <h2>Products I led, <em>and how I thought about them</em></h2>
-          <p class="section__sub">Each one runs from the first signal to measured impact: discovery, options, trade-offs, design, evals and launch.</p>
-        </div>
-        <div class="how reveal" aria-label="How I work">
-          <div><i>01</i><b>Signal</b><span>Where the problem showed up</span></div>
-          <div><i>02</i><b>Discovery</b><span>Users, data, constraints</span></div>
-          <div><i>03</i><b>Framing</b><span>The real problem, restated</span></div>
-          <div><i>04</i><b>The bet</b><span>Options and trade-offs</span></div>
-          <div><i>05</i><b>Build + evals</b><span>Define “good” first</span></div>
-          <div><i>06</i><b>Launch</b><span>Staged, measured</span></div>
-        </div>
-        <div class="cases" style="margin-top:18px">
-          <article class="case-card case-card--lead reveal">
-            <div class="case-card__art" aria-hidden="true"><div class="screen" style="right:22px"><div class="s-bar"><span class="lights"><i></i><i></i><i></i></span><span class="url">Agent Studio › Delay early-warning</span></div>
-  <div class="s-app no-side" style="min-height:0;grid-template-columns:minmax(0,1fr) 190px">
-    <div class="s-main" style="padding:12px"><div class="s-canvas" style="min-height:0;padding:12px">
-      <div class="s-step"><span class="ic" style="background:#7b8496">ON</span><div><b>Daily report submitted</b><span>trigger</span></div><span class="s-pill">event</span></div><div class="s-link"></div>
-      <div class="s-step"><span class="ic" style="background:#2f5bea">RD</span><div><b>Diaries, issues, weather</b><span>permission-scoped</span></div><span class="s-pill brand">read</span></div><div class="s-link"></div>
-      <div class="s-step"><span class="ic" style="background:#8b5cf6">AI</span><div><b>Link events to schedule</b><span>routed by complexity</span></div><span class="s-pill">reason</span></div><div class="s-link"></div>
-      <div class="s-step sel"><span class="ic" style="background:#b25e09">WR</span><div><b>Create early-warning</b><span>Change Tracker</span></div><span class="s-pill warn">approval</span></div>
-    </div></div>
-    <div class="s-panel" style="gap:10px">
-      <div><span class="s-lbl">Autonomy</span><div class="s-seg"><span>Suggest</span><span class="on">Approve</span><span>Act</span></div></div>
-      <div><span class="s-lbl">Policies</span><div style="display:flex;gap:4px;flex-wrap:wrap"><span class="s-pill brand">No rates to subs</span><span class="s-pill brand">Cite facts</span></div></div>
-      <div class="s-card"><span class="s-lbl">Release gate</span><div class="s-row"><span>Golden set</span><span class="s-pill ok sdot">91%</span></div></div>
-    </div></div></div></div>
-            <div class="case-card__body">
-              <p class="case-card__meta"><img src="img/logos/laminar-dark.png" alt="" width="22" height="22">Laminar · Flagship<span class="fmt">Product tour</span></p>
-              <h3>Enterprise AI Agent Platform</h3>
-              <p>A 0→1 platform that lets 100+ enterprises build purpose-built agents on their own project data. I owned it end to end: data pipeline, agent builder, security and governance, Policy Studio, evals and monitoring.</p>
-              <div class="res"><div><b>$3M</b><span>incremental ARR</span></div><div><b>&gt;80%</b><span>task completion</span></div><div><b>61→84%</b><span>answer acceptance</span></div></div>
-              <div class="tags"><span>Agents</span><span>Governance</span><span>Evals</span><span>Platform</span></div>
-              <span class="go">Read the case study</span>
-            </div>
-            <a class="cover" href="work/agent-platform/" aria-label="Read the case study: Enterprise AI Agent Platform"></a>
-          </article>
-          <article class="case-card case-card--half reveal">
-            <div class="case-card__art" aria-hidden="true"><div class="screen"><div class="s-main" style="padding:14px 16px">
-  <div class="s-row"><b style="font-size:13px">EOT-07 · Late steel delivery</b><span class="s-pill warn sdot">Gap found</span></div>
-  <p style="font-size:12px;line-height:1.65;margin-top:8px">Planned delivery of Level 3 steel did not arrive and the crane stood down for six hours <span class="s-cite">D-0303</span>. Erection was recorded as blocked <span class="s-cite">ISS-214</span>. <span class="s-hl">No record covers 14–16 March.</span></p>
-  <div class="s-row" style="margin-top:10px"><span class="s-faint">Evidence strength</span><span class="s-pill ok">Cause: strong</span></div>
-  <div class="s-bar-h" style="margin-top:6px"><i class="ok" style="width:84%"></i></div></div></div></div>
-            <div class="case-card__body">
-              <p class="case-card__meta"><img src="img/logos/laminar-dark.png" alt="" width="22" height="22">Laminar<span class="fmt">Case file</span></p>
-              <h3>Claims Agent</h3>
-              <p>Turns scattered site records into a dated, cited claim chronology, and flags where the evidence is thin.</p>
-              
-              <div class="tags"><span>Multimodal RAG</span><span>Multi-agent</span><span>Cite or drop</span></div>
-              <span class="go">Read the case study</span>
-            </div>
-            <a class="cover" href="work/claims-agent/" aria-label="Read the case study: Claims Agent"></a>
-          </article>
-          <article class="case-card case-card--half reveal">
-            <div class="case-card__art" aria-hidden="true"><div class="screen"><div class="s-main" style="padding:12px 14px">
-  <div class="s-row"><b style="font-size:13px">Asset health</b><span class="s-pill brand">Critical path</span></div>
-  <table class="s-tbl" style="margin-top:6px"><tbody><tr><td><b>TC-02</b> <span class="s-faint">Tower crane</span></td><td style="width:42%"><div class="s-row"><span class="s-pill bad">High</span><b>0.72</b></div><div class="s-bar-h" style="margin-top:4px"><i class="bad" style="width:72%"></i></div></td></tr><tr><td><b>GEN-04</b> <span class="s-faint">Generator</span></td><td style="width:42%"><div class="s-row"><span class="s-pill warn">Watch</span><b>0.58</b></div><div class="s-bar-h" style="margin-top:4px"><i class="warn" style="width:57%"></i></div></td></tr><tr><td><b>HP-11</b> <span class="s-faint">Pump</span></td><td style="width:42%"><div class="s-row"><span class="s-pill warn">Watch</span><b>0.41</b></div><div class="s-bar-h" style="margin-top:4px"><i class="warn" style="width:41%"></i></div></td></tr></tbody></table></div></div></div>
-            <div class="case-card__body">
-              <p class="case-card__meta"><img src="img/logos/laminar-dark.png" alt="" width="22" height="22">Laminar<span class="fmt">Incident replay</span></p>
-              <h3>Predictive Maintenance Agent</h3>
-              <p>Reads daily site diaries, scores failure risk for each asset and ranks it by the work a failure would stop.</p>
-              
-              <div class="tags"><span>LLM + ML</span><span>Alert design</span><span>Ops</span></div>
-              <span class="go">Read the case study</span>
-            </div>
-            <a class="cover" href="work/predictive-maintenance/" aria-label="Read the case study: Predictive Maintenance Agent"></a>
-          </article>
-          <article class="case-card case-card--half reveal">
-            <div class="case-card__art" aria-hidden="true"><div class="phone" style="position:absolute;left:50%;top:22px;transform:translateX(-50%);width:230px"><div class="screen" style="height:420px"><div class="p-status"><span>9:41</span><span class="isl"></span><span>●●●</span></div><div class="p-body">
-  <div class="s-row"><span class="p-title">Check &amp; submit</span><span class="s-pill ok sdot">On-prem</span></div>
-  <div class="p-field"><small>Title</small><div>Missing fire stopping, cable tray</div></div>
-  <div class="s-grid2"><div class="p-field"><small>Location</small><div>L3 · C4</div></div><div class="p-field"><small>Category</small><div>Fire stopping</div></div></div>
-  <div class="p-field low"><small>Responsible <span>check</span></small><div>Northside Drylining</div></div></div></div></div></div>
-            <div class="case-card__body">
-              <p class="case-card__meta"><img src="img/logos/laminar-dark.png" alt="" width="22" height="22">Laminar<span class="fmt">One-sentence walkthrough</span></p>
-              <h3>On-prem Voice to Forms</h3>
-              <p>Speech to structured issues and forms on site, with every model running inside the customer’s network.</p>
-              
-              <div class="tags"><span>Speech recognition</span><span>On-prem</span><span>Regulated</span></div>
-              <span class="go">Read the case study</span>
-            </div>
-            <a class="cover" href="work/voice-to-forms/" aria-label="Read the case study: On-prem Voice to Forms"></a>
-          </article>
-          <article class="case-card case-card--half reveal">
-            <div class="case-card__art" aria-hidden="true"><div class="phone" style="position:absolute;left:50%;top:22px;transform:translateX(-50%);width:230px"><div class="screen" style="height:420px"><div class="p-status"><span>9:41</span><span class="isl"></span><span>●●●</span></div><div class="p-body">
-  <div class="s-row"><span class="p-title">For you</span><span class="s-pill ok sdot">Live</span></div>
-  <div class="p-post"><div class="who"><span class="s-avatar" style="background:#2f5bea">AK</span> Ankit K. <span class="s-pill brand" style="font-size:9px">4.6★</span></div>
-  <p>Bank Nifty holding the 20-DMA. Watching 44,200 for a breakout 👇</p><span class="why">Because you watch BANKNIFTY</span></div>
-  <div class="p-post"><div class="who"><span class="s-avatar" style="background:#12805c">RS</span> Riya S.</div><p>Q3 recap for IT majors: margins beat.</p></div></div></div></div></div>
-            <div class="case-card__body">
-              <p class="case-card__meta"><img src="img/logos/trinkerr-dark.svg" alt="" width="22" height="22">Trinkerr<span class="fmt">Ranking lab</span></p>
-              <h3>Personalized Feed</h3>
-              <p>Moved a social network for 1M+ traders from a chronological to a ranked feed built for value, not hype.</p>
-              <div class="res"><div><b>+15%</b><span>session time</span></div><div><b>+12%</b><span>retention</span></div><div><b>+31%</b><span>creators</span></div></div>
-              <div class="tags"><span>Ranking</span><span>Experiments</span><span>Creators</span></div>
-              <span class="go">Read the case study</span>
-            </div>
-            <a class="cover" href="work/trinkerr-feed/" aria-label="Read the case study: Personalized Feed"></a>
-          </article>
-        </div>
-      </div>
+      <section class="cm" aria-label="Clients"><p class="cm-label">My AI is used on projects for</p><div class="cm-viewport"><div class="cm-track"><ul class="cm-group"><li class="cm-item"><span class="cm-logo" style="--src:url(img/logos/amazon.svg);--w:74px" role="img" aria-label="Amazon"></span><span class="cm-tag">Data centers</span></li><li class="cm-item"><span class="cm-logo" style="--src:url(img/logos/google.svg);--w:74px" role="img" aria-label="Google"></span><span class="cm-tag">Data centers</span></li><li class="cm-item"><span class="cm-logo" style="--src:url(img/logos/rolls-royce.svg);--w:26px" role="img" aria-label="Rolls-Royce"></span><span class="cm-tag">Nuclear</span></li><li class="cm-item"><span class="cm-logo" style="--src:url(img/logos/balfour-beatty.svg);--w:130px" role="img" aria-label="Balfour Beatty"></span><span class="cm-tag">Infrastructure</span></li><li class="cm-item"><span class="cm-word">EMICO</span><span class="cm-tag">Engineering</span></li><li class="cm-item"><span class="cm-logo" style="--src:url(img/logos/technip.svg);--w:96px" role="img" aria-label="Technip"></span><span class="cm-tag">Energy</span></li></ul><ul class="cm-group" aria-hidden="true"><li class="cm-item" aria-hidden=true><span class="cm-logo" style="--src:url(img/logos/amazon.svg);--w:74px" role="img" aria-label="Amazon"></span><span class="cm-tag">Data centers</span></li><li class="cm-item" aria-hidden=true><span class="cm-logo" style="--src:url(img/logos/google.svg);--w:74px" role="img" aria-label="Google"></span><span class="cm-tag">Data centers</span></li><li class="cm-item" aria-hidden=true><span class="cm-logo" style="--src:url(img/logos/rolls-royce.svg);--w:26px" role="img" aria-label="Rolls-Royce"></span><span class="cm-tag">Nuclear</span></li><li class="cm-item" aria-hidden=true><span class="cm-logo" style="--src:url(img/logos/balfour-beatty.svg);--w:130px" role="img" aria-label="Balfour Beatty"></span><span class="cm-tag">Infrastructure</span></li><li class="cm-item" aria-hidden=true><span class="cm-word">EMICO</span><span class="cm-tag">Engineering</span></li><li class="cm-item" aria-hidden=true><span class="cm-logo" style="--src:url(img/logos/technip.svg);--w:96px" role="img" aria-label="Technip"></span><span class="cm-tag">Energy</span></li></ul></div></div></section>
     </section>
 
-    <!-- WORK -->
+    <div class="ticker"><span>Agentic AI</span><span>✳</span><span>Evals &amp; guardrails</span><span>✳</span><span>Multimodal RAG</span><span>✳</span><span>Enterprise AI</span></div>
+
     <section class="section" id="work">
-      <div class="wrap">
-        <div class="section__head reveal">
-          <p class="kicker">02 — Open source</p>
-          <h2>Things I've built in public</h2>
-          <p class="section__sub">Working tools with public source code. Filter by area.</p>
+      <div class="section-head reveal"><h2>Complexity, made<br>more human.</h2><p class="intro">A selection of AI products I led, across enterprise agents, field operations and consumer fintech. Each case study runs from the first signal to measured impact.</p></div>
+      <div class="filters" role="group" aria-label="Filter work"><button class="filter is-active" data-filter="all" aria-pressed="true">All</button><button class="filter" data-filter="enterprise" aria-pressed="false">Enterprise AI</button><button class="filter" data-filter="consumer" aria-pressed="false">Consumer</button></div>
+      <div class="grid" id="workGrid">
+      <a class="tile reveal" data-cat="enterprise" href="work/agent-platform/">
+        <div class="art" style="background:linear-gradient(135deg,#2a1470 0%,#5b3fd6 48%,#a58bff 100%)"><span class="logo"><img src="img/logos/laminar-dark.png" alt="">Laminar</span>
+          <i class="spark" style="left:86%;top:14%"></i><i class="spark sm" style="left:92%;top:30%"></i><i class="spark sm" style="left:8%;top:82%"></i>
+          <div class="stage" style="left:13%;top:20%" aria-hidden="true"><div class="screen"><div class="s-bar"><span class="lights"><i></i><i></i><i></i></span><span class="url">Agent Studio › Agents › Delay early-warning</span></div>
+  <div class="s-app wide-side">
+    <div class="s-side">
+      <div class="org"><i></i>Agent Studio</div>
+      <span>Overview</span><span class="on">Agents</span><span>Tools</span><span>Data sources</span>
+      <span class="grp">Governance</span><span>Policy Studio</span><span>Access &amp; roles</span><span>Audit log</span>
+      <span class="grp">Quality</span><span>Evals</span><span>Monitoring</span>
+    </div>
+    <div class="s-main">
+      <div class="s-head"><div><h6>Delay early-warning</h6><p>Draft · v3 · edited by Commercial team</p></div>
+        <div style="display:flex;gap:6px"><span class="s-btn ghost">Test run</span><span class="s-btn pri">Publish</span></div></div>
+      <div class="s-canvas">
+        <div class="s-step"><span class="ic" style="background:#7b8496">ON</span><div><b>Trigger · Daily report submitted</b><span>Any project in “Data Centres — EU”</span></div><span class="s-pill">event</span></div>
+        <div class="s-link"></div>
+        <div class="s-step"><span class="ic" style="background:#2f5bea">RD</span><div><b>Retrieve · Diaries, issues, weather</b><span>Last 14 days · scoped to the requester’s access</span></div><span class="s-pill brand">read</span></div>
+        <div class="s-link"></div>
+        <div class="s-step"><span class="ic" style="background:#8b5cf6">AI</span><div><b>Reason · Link events to schedule</b><span>Match blockers to P6 activities on the critical path</span></div><span class="s-pill">routed: large</span></div>
+        <div class="s-link"></div>
+        <div class="s-branch">
+          <div class="s-step sel"><span class="ic" style="background:#b25e09">WR</span><div><b>Create early-warning</b><span>Change Tracker</span></div><span class="s-pill warn">approval</span></div>
+          <div class="s-step"><span class="ic" style="background:#7b8496">LG</span><div><b>No risk · log</b><span>Close run</span></div><span class="s-pill">auto</span></div>
         </div>
-
-        <div class="filters reveal" role="tablist" aria-label="Filter projects">
-          <button class="chip is-active" data-filter="all" role="tab" aria-selected="true">All</button>
-          <button class="chip" data-filter="ai" role="tab" aria-selected="false">AI &amp; agents</button>
-          <button class="chip" data-filter="dev" role="tab" aria-selected="false">Developer tools</button>
-          <button class="chip" data-filter="markets" role="tab" aria-selected="false">Markets &amp; data</button>
+        <div class="s-link"></div>
+        <div class="s-step"><span class="ic" style="background:#12805c">NT</span><div><b>Notify · Commercial manager</b><span>With cited evidence</span></div><span class="s-pill ok">auto</span></div>
+      </div>
+    </div>
+    <div class="s-panel">
+      <div><span class="s-lbl">Step · Create early-warning</span><div class="s-input">Tool: change_tracker.create_notice</div></div>
+      <div><span class="s-lbl">Autonomy</span><div class="s-seg"><span data-vals='{"au": "Drafts only. A person does the action."}'>Suggest</span><span class="on" data-vals='{"au": "Write tools default to “Approve”."}'>Approve</span><span data-vals='{"au": "⚠︎ Acts without review. Needs an admin override."}'>Act</span></div>
+        <p class="s-faint" data-k="au" style="margin-top:6px;font-size:10.5px">Write tools default to “Approve”.</p></div>
+      <div><span class="s-lbl">Escalate below confidence</span><div class="s-row"><div class="s-bar-h" style="flex:1"><i style="width:75%"></i></div><b style="font-size:11.5px">0.75</b></div></div>
+      <div><span class="s-lbl">Policies applied</span><div style="display:flex;gap:5px;flex-wrap:wrap"><span class="s-pill brand">No rates to subcontractors</span><span class="s-pill brand">Cite every fact</span><span class="s-pill brand">PII redaction</span></div></div>
+      <div class="s-card" style="margin-top:auto"><span class="s-lbl">Release gate</span>
+        <div class="s-row"><span>Golden set · 120 cases</span><span class="s-pill ok sdot">91%</span></div>
+        <div class="s-row" style="margin-top:6px"><span class="s-muted">Bar to publish</span><b>≥ 85%</b></div></div>
+    </div>
+  </div></div></div>
         </div>
-
-        <div class="projects" id="projects">
-          <article class="card card--feature reveal" data-cat="ai">
-            <div class="card__visual v-evoo" aria-hidden="true"><img src="img/logos/evoo.webp" width="72" height="72" alt=""><div class="wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
-            <div class="card__body">
-              <div class="card__meta"><span class="tag">AI · on-device</span><span class="lang">Swift · MLX</span></div>
-              <h3>EVOO</h3>
-              <p>Private voice dictation for Mac. Hold fn, speak, release.</p>
-              <ul class="facts"><li><b>Own model</b><span>fine-tuned</span></li><li><b>349+</b><span>downloads</span></li><li><b>~2×</b><span>more exact</span></li></ul>
-              <div class="card__links"><a href="https://chndr-prksh.github.io/evoo/" target="_blank" rel="noopener" class="link-live">Website ↗</a><a href="https://huggingface.co/e2chndr/evoo-ai-v1" target="_blank" rel="noopener">Model</a><a href="https://github.com/chndr-prksh/evoo" target="_blank" rel="noopener">Source</a></div>
-            </div>
-          </article>
-          <article class="card card--feature reveal" data-cat="ai">
-            <div class="card__visual v-murmur" aria-hidden="true"><canvas class="dots"></canvas></div>
-            <div class="card__body">
-              <div class="card__meta"><span class="tag">AI · forecasting</span><span class="lang">JavaScript · Claude</span></div>
-              <h3>MURMUR</h3>
-              <p>News-grounded forecasts, with a crowd reaction you can watch.</p>
-              <ul class="facts"><li><b>1M</b><span>simulated people</span></li><li><b>Claude</b><span>forecasts</span></li><li><b>In-browser</b><span>simulation</span></li></ul>
-              <div class="card__links"><a href="https://chndr-prksh.github.io/murmur/" target="_blank" rel="noopener" class="link-live">Try it ↗</a><a href="https://github.com/chndr-prksh/murmur" target="_blank" rel="noopener">Source</a></div>
-            </div>
-          </article>
-          <article class="card card--feature reveal" data-cat="ai">
-            <div class="card__visual v-chat" aria-hidden="true"><div class="bubble bubble--me">What are the delay risks?</div><div class="bubble bubble--ai">Steel delivery and a crane permit.<span class="cites"><b>report.pdf</b><b>rfi-log.xlsx</b></span></div></div>
-            <div class="card__body">
-              <div class="card__meta"><span class="tag">AI · enterprise</span><span class="lang">TypeScript · RAG</span></div>
-              <h3>ENTERPRISE AI CHAT AGENT</h3>
-              <p>Chat with your documents, then spin up agents that act on them.</p>
-              <ul class="facts"><li><b>RAG</b><span>over files</span></li><li><b>Multi</b><span>agent builder</span></li><li><b>Live</b><span>demo</span></li></ul>
-              <div class="card__links"><a href="https://shape-ai-chat-286222700686.us-west1.run.app/" target="_blank" rel="noopener" class="link-live">Live app ↗</a><a href="https://github.com/chndr-prksh/Enterprise-AI-Chat-Agent" target="_blank" rel="noopener">Source</a></div>
-            </div>
-          </article>
-          <article class="card card--feature reveal" data-cat="dev">
-            <div class="card__visual v-facet" aria-hidden="true"><div class="dev d1"></div><div class="dev d2"></div><div class="dev d3"></div><div class="dev d4"></div></div>
-            <div class="card__body">
-              <div class="card__meta"><span class="tag">Developer tools</span><span class="lang">TypeScript · Electron</span></div>
-              <h3>FACET</h3>
-              <p>See any site on every screen at once, and catch layout bugs.</p>
-              <ul class="facts"><li><b>290+</b><span>devices</span></li><li><b>CLI + MCP</b><span>for agents</span></li><li><b>Free</b><span>open source</span></li></ul>
-              <div class="card__links"><a href="https://chndr-prksh.github.io/facet/" target="_blank" rel="noopener" class="link-live">Live site ↗</a><a href="https://github.com/chndr-prksh/facet" target="_blank" rel="noopener">Source</a></div>
-            </div>
-          </article>
-          <article class="card reveal" data-cat="ai">
-            <div class="card__meta"><span class="tag">AI · evals</span><span class="lang">Makefile · CI</span></div>
-            <h3>SHIPGATE</h3>
-            <p>Go / no-go eval gate for AI features in CI.</p>
-            <div class="card__links"><a href="https://github.com/chndr-prksh/shipgate" target="_blank" rel="noopener">Source</a></div>
-          </article>
-          <article class="card reveal" data-cat="ai">
-            <div class="card__meta"><span class="tag">AI · multimodal</span><span class="lang">TypeScript</span></div>
-            <h3>LOOKOUT ASSIST</h3>
-            <p>Point your camera, understand what you see.</p>
-            <div class="card__links"><a href="https://github.com/chndr-prksh/Lookout-Assist" target="_blank" rel="noopener">Source</a></div>
-          </article>
-          <article class="card reveal" data-cat="ai">
-            <div class="card__meta"><span class="tag">AI · marketing</span><span class="lang">TypeScript · Gemini</span></div>
-            <h3>AD INTEL</h3>
-            <p>LinkedIn ad library, turned into competitor dashboards.</p>
-            <div class="card__links"><a href="https://github.com/chndr-prksh/Ad-Intel-LinkedIn-" target="_blank" rel="noopener">Source</a></div>
-          </article>
-          <article class="card reveal" data-cat="markets">
-            <div class="card__meta"><span class="tag">Markets</span><span class="lang">Python · Actions</span></div>
-            <h3>LEDGERLINE</h3>
-            <p>Daily US and NSE stock signals, on the record.</p>
-            <div class="card__links"><a href="https://chndr-prksh.github.io/ledgerline/" target="_blank" rel="noopener" class="link-live">Live site ↗</a><a href="https://github.com/chndr-prksh/ledgerline" target="_blank" rel="noopener">Source</a></div>
-          </article>
-          <article class="card reveal" data-cat="markets">
-            <div class="card__meta"><span class="tag">Markets</span><span class="lang">TypeScript</span></div>
-            <h3>PIGEONAI</h3>
-            <p>53 scans for NSE stocks, with charts.</p>
-            <div class="card__links"><a href="https://chndr-prksh.github.io/pigeonai/" target="_blank" rel="noopener" class="link-live">Live site ↗</a><a href="https://github.com/chndr-prksh/pigeonai" target="_blank" rel="noopener">Source</a></div>
-          </article>
-          <article class="card reveal" data-cat="markets">
-            <div class="card__meta"><span class="tag">Markets</span><span class="lang">Python · Sheets</span></div>
-            <h3>US STOCK SCANNER</h3>
-            <p>Technical indicators for NYSE and NASDAQ.</p>
-            <div class="card__links"><a href="https://github.com/chndr-prksh/US-Stock-Scanner" target="_blank" rel="noopener">Source</a></div>
-          </article>
+        <div class="info"><p class="meta">Enterprise AI · Agent platform · Governance</p><h3>Enterprise AI Agent Platform</h3><p>A 0→1 platform that lets 100+ enterprises build governed, purpose-built agents on their own project data.</p><div class="res"><span><b>$3M</b> ARR</span><span><b>&gt;80%</b> task completion</span><span><b>61→84%</b> acceptance</span></div></div>
+      </a>
+      <a class="tile reveal" data-cat="enterprise" href="work/predictive-maintenance/">
+        <div class="art" style="background:linear-gradient(135deg,#032b27 0%,#0f766e 52%,#5eead4 100%)"><span class="logo"><img src="img/logos/laminar-dark.png" alt="">Laminar</span>
+          <i class="spark" style="left:86%;top:14%"></i><i class="spark sm" style="left:92%;top:30%"></i><i class="spark sm" style="left:8%;top:82%"></i>
+          <div class="stage" style="left:13%;top:20%" aria-hidden="true"><div class="screen"><div class="s-bar"><span class="lights"><i></i><i></i><i></i></span><span class="url">Plant Health — Riverside Data Hall</span></div>
+  <div class="s-app wide-side">
+    <div class="s-side"><div class="org"><i></i>Riverside Data Hall</div><span>Today</span><span class="on">Plant health</span><span>Work orders</span><span>Schedule</span><span class="grp">Sites</span><span>Data Hall · Ph 2</span><span>Riverside Logistics</span></div>
+    <div class="s-main">
+      <div class="s-head"><div><h6>Plant health</h6><p>46 assets · scored from today’s diaries at 07:40</p></div>
+        <div class="s-seg"><span class="on" data-vals='{"cnt": "3", "cap": "on the critical path"}'>Critical path</span><span data-vals='{"cnt": "7", "cap": "across all assets"}'>All assets</span></div></div>
+      <div class="s-grid4">
+        <div class="s-card s-kpi"><span class="s-lbl">At risk</span><b data-k="cnt">3</b><span class="s-faint" data-k="cap">on the critical path</span></div>
+        <div class="s-card s-kpi"><span class="s-lbl">Alert budget</span><b>4 of 6</b><span class="s-faint">this week</span></div>
+        <div class="s-card s-kpi"><span class="s-lbl">Diary notes read</span><b>212</b><span class="s-faint">last 7 days</span></div>
+        <div class="s-card s-kpi"><span class="s-lbl">Warning time</span><b>5.1 d</b><span class="s-faint">avg before a stoppage</span></div>
+      </div>
+      <table class="s-tbl" style="margin-top:12px"><thead><tr><th>Asset</th><th>Risk</th><th>Why</th><th>Next critical use</th></tr></thead><tbody><tr data-swap="0" class="sel"><td><b>TC-02</b><br><span class="s-faint">Tower crane</span></td>
+          <td style="min-width:110px"><div class="s-row"><span class="s-pill bad">High</span><b>0.72</b></div><div class="s-bar-h" style="margin-top:5px"><i class="bad" style="width:72%"></i></div></td>
+          <td class="s-muted">3 hydraulic stoppages in 9 days</td><td>L6 slab pour · Thu</td></tr><tr data-swap="1"><td><b>GEN-04</b><br><span class="s-faint">Generator 500 kVA</span></td>
+          <td style="min-width:110px"><div class="s-row"><span class="s-pill warn">Watch</span><b>0.58</b></div><div class="s-bar-h" style="margin-top:5px"><i class="warn" style="width:57%"></i></div></td>
+          <td class="s-muted">Hours 22% over plan; service overdue</td><td>Commissioning · Mon</td></tr><tr data-swap="2"><td><b>HP-11</b><br><span class="s-faint">Concrete pump</span></td>
+          <td style="min-width:110px"><div class="s-row"><span class="s-pill warn">Watch</span><b>0.41</b></div><div class="s-bar-h" style="margin-top:5px"><i class="warn" style="width:41%"></i></div></td>
+          <td class="s-muted">Line blockage noted twice</td><td>L6 slab pour · Thu</td></tr><tr data-swap="3"><td><b>MEWP-07</b><br><span class="s-faint">Scissor lift</span></td>
+          <td style="min-width:110px"><div class="s-row"><span class="s-pill ok">Low</span><b>0.12</b></div><div class="s-bar-h" style="margin-top:5px"><i class="ok" style="width:12%"></i></div></td>
+          <td class="s-muted">No signals</td><td>Fit-out · daily</td></tr></tbody></table>
+    </div>
+    <div class="s-panel" data-swap-target><div class="s-row"><b style="font-size:14px">TC-02 · Tower crane</b><span class="s-pill bad sdot">0.72</span></div>
+      <div><span class="s-lbl">Why it’s flagged</span><div style="display:grid;gap:7px;font-size:12px"><div>Hydraulic slowness or leaks on 4 of the last 7 days <span class="s-cite">D-1102</span><span class="s-cite">D-1106</span><span class="s-cite">D-1109</span></div><div>Hours 18% over plan <span class="s-cite">SM-hrs</span></div><div>Service overdue: 61 days, interval 45 <span class="s-cite">MNT-88</span></div></div></div>
+      <div class="s-card" style="background:var(--a-warn-soft);box-shadow:none"><span class="s-lbl">Impact if it fails</span><b style="font-size:12.5px">L6 slab pour, Thu · critical path, 0 days of float</b></div>
+      <div><span class="s-lbl">Recommended</span><div class="s-card">Inspect slew-ring hydraulics during Wed 13:00–15:00 planned downtime</div></div>
+      <div style="display:flex;gap:6px;margin-top:auto"><span class="s-btn pri">Draft work order</span><span class="s-btn">Snooze…</span></div></div>
+  </div></div></div>
         </div>
-        <p class="fineprint reveal">Market projects are for educational and research purposes and are not financial advice.</p>
+        <div class="info"><p class="meta">Enterprise AI · Field operations · Predictive</p><h3>Predictive Maintenance Agent</h3><p>Reads daily site diaries, scores failure risk for every asset and ranks it by the work a breakdown would stop.</p><div class="res"><span><b>LLM</b> + calibrated model</span><span><b>Alert</b> budget</span></div></div>
+      </a>
+      <a class="tile reveal" data-cat="enterprise" href="work/voice-to-forms/">
+        <div class="art" style="background:linear-gradient(135deg,#071f52 0%,#1d4ed8 52%,#7cb7ff 100%)"><span class="logo"><img src="img/logos/laminar-dark.png" alt="">Laminar</span>
+          <i class="spark" style="left:86%;top:14%"></i><i class="spark sm" style="left:92%;top:30%"></i><i class="spark sm" style="left:8%;top:82%"></i>
+          <div class="stage" style="left:13%;top:20%" aria-hidden="true"><div class="screen"><div class="s-bar"><span class="lights"><i></i><i></i><i></i></span><span class="url">Issue Tracker — Riverside Data Hall</span></div>
+  <div class="s-app wide-side vi">
+    <div class="s-side"><div class="org"><i></i>Issue Tracker</div><span class="on">Inbox</span><span>Assigned to me</span><span>Overdue</span><span class="grp">Filters</span><span>Captured by voice</span><span>Fire stopping</span><span>Safety</span></div>
+    <div class="s-main" style="padding:12px 0 0">
+      <div class="s-head" style="padding:0 14px"><div><h6>Inbox</h6><p>Today · 9 new · 6 captured by voice</p></div><div class="s-seg"><span class="on">All</span><span>Voice</span></div></div>
+      <table class="s-tbl"><tbody><tr data-swap="0" class="sel"><td><span class="mic">🎙</span></td><td><b>Missing fire stopping at cable tray penetration</b><br><span class="s-faint">ISS-231 · L3 · C4 · Riser 2</span></td><td><span class="s-pill bad">High</span></td></tr><tr data-swap="1"><td><span class="mic">🎙</span></td><td><b>Damaged insulation on chilled-water pipe</b><br><span class="s-faint">ISS-229 · L2 · Plant room</span></td><td><span class="s-pill warn">Medium</span></td></tr><tr data-swap="2"><td><span class="mic">🎙</span></td><td><b>Unsecured cable drums at loading bay</b><br><span class="s-faint">ISS-226 · Ground · Loading bay</span></td><td><span class="s-pill bad">High</span></td></tr></tbody></table>
+    </div>
+    <div class="s-panel" data-swap-target><div class="s-row"><span class="s-pill brand sdot">Filed by voice · on-prem</span><span class="s-faint">ISS-231</span></div>
+      <h6 style="margin:2px 0 0;font-size:15px;font-weight:700;letter-spacing:-.01em">Missing fire stopping at cable tray penetration</h6>
+      <div class="audio"><span class="play" role="button" aria-label="Play recording"></span><div class="aw"><i style="height:30%"></i><i style="height:60%"></i><i style="height:45%"></i><i style="height:80%"></i><i style="height:55%"></i><i style="height:90%"></i><i style="height:40%"></i><i style="height:70%"></i><i style="height:35%"></i><i style="height:65%"></i><i style="height:50%"></i><i style="height:85%"></i><i style="height:45%"></i><i style="height:60%"></i><i style="height:30%"></i><i style="height:75%"></i><i style="height:55%"></i><i style="height:40%"></i><i style="height:65%"></i><i style="height:35%"></i><i style="height:50%"></i><i style="height:70%"></i><i style="height:45%"></i><i style="height:30%"></i></div><span class="s-faint">0:11</span></div>
+      <div class="s-card" style="font-size:12px;line-height:1.55"><span class="s-lbl">Transcript</span>“Fire stopping missing around the cable tray penetration, level three, gridline C4, riser two side. Looks like the drylining crew skipped it. Needs fixing before the inspection Friday.”</div>
+      <div class="s-grid2">
+        <div class="s-card"><span class="s-lbl">Location</span>L3 · C4 · Riser 2</div><div class="s-card"><span class="s-lbl">Category</span>Fire stopping</div>
+        <div class="s-card"><span class="s-lbl">Responsible</span>Northside Drylining Ltd</div><div class="s-card"><span class="s-lbl">Priority · due</span>High · Thu</div>
+      </div>
+      <div class="s-row s-faint" style="font-size:11px"><span>Captured by J. Okafor · confirmed on phone</span><span>Audio stayed on site ✓</span></div></div>
+  </div></div></div>
+        </div>
+        <div class="info"><p class="meta">Enterprise AI · Voice · On-prem</p><h3>On-prem Voice to Forms</h3><p>Speech to structured issues and forms on site, with every model running inside the customer’s network.</p><div class="res"><span><b>0 bytes</b> leave the network</span><span><b>Any</b> form</span></div></div>
+      </a>
+      <a class="tile reveal" data-cat="enterprise" href="work/claims-agent/">
+        <div class="art" style="background:linear-gradient(135deg,#5a1606 0%,#ea580c 55%,#fdba74 100%)"><span class="logo"><img src="img/logos/laminar-dark.png" alt="">Laminar</span>
+          <i class="spark" style="left:86%;top:14%"></i><i class="spark sm" style="left:92%;top:30%"></i><i class="spark sm" style="left:8%;top:82%"></i>
+          <div class="stage" style="left:13%;top:20%" aria-hidden="true"><div class="screen preview"><div class="s-bar"><span class="lights"><i></i><i></i><i></i></span><span class="url">EOT-07 Evidence Pack.pdf — 4 pages</span></div>
+  <div class="s-app">
+    <div class="s-side pv-side"><span data-swap="0" class=on><span class="thumb"><i></i><i></i><i></i></span>Cover</span><span data-swap="1"><span class="thumb"><i></i><i></i><i></i></span>Chronology</span><span data-swap="2"><span class="thumb"><i></i><i></i><i></i></span>Photos</span><span data-swap="3"><span class="thumb"><i></i><i></i><i></i></span>Sources</span></div>
+    <div class="s-main pv-main"><div data-swap-target><div class="pg"><p class="pg-k">Evidence pack · EOT-07</p><h3>Late structural steel delivery, Level 3</h3><p class="pg-s">Riverside Data Hall, Phase 2 · delay window 03–21 Mar</p>
+      <div class="pg-meta"><div><small>Events</small>14</div><div><small>Sources</small>14</div><div><small>Unsupported statements</small>0</div><div><small>Open gaps</small>1</div></div>
+      <p class="pg-f">Prepared by Claims Agent · reviewed and signed by the Commercial team</p></div></div>
+      <div class="pv-bar"><span class="s-btn">Export evidence pack</span><span class="s-faint">Every statement links to its source record</span></div></div>
+  </div></div></div>
+        </div>
+        <div class="info"><p class="meta">Enterprise AI · Multimodal RAG · Multi-agent</p><h3>Claims Agent</h3><p>Turns scattered site records into a dated, cited claim chronology, and flags where the evidence is thin.</p><div class="res"><span><b>Every</b> fact cited</span><span><b>Gaps</b> flagged early</span></div></div>
+      </a>
+      <a class="tile reveal" data-cat="consumer" href="work/trinkerr-feed/">
+        <div class="art" style="background:linear-gradient(135deg,#3b1206 0%,#d97706 55%,#fcd34d 100%)"><span class="logo"><img src="img/logos/trinkerr-dark.svg" alt="">Trinkerr</span>
+          <i class="spark" style="left:86%;top:14%"></i><i class="spark sm" style="left:92%;top:30%"></i><i class="spark sm" style="left:8%;top:82%"></i>
+          <div class="stage" style="left:24%;top:12%" aria-hidden="true"><div style="display:flex;gap:48px"><div class="phone"><div class="screen"><div class="p-status"><span>9:41</span><span class="isl"></span><span>●●●</span></div>
+  <div class="p-body">
+    <div class="s-row"><span class="p-title">For you</span><span class="s-pill sdot ok">Market open</span></div>
+    <div class="p-tabs"><span class="on">For you</span><span>Following</span><span>Watchlist</span></div>
+    <div class="p-post"><div class="who"><span class="s-avatar" style="background:#2f5bea">AK</span> Ankit K. <span class="s-pill brand" style="font-size:9px">Top analyst · 4.6★</span></div>
+      <p>Bank Nifty holding the 20-DMA for the third session. Watching 44,200 for a breakout. Thread with levels 👇</p><div class="p-chart"><svg viewBox="0 0 100 40" preserveAspectRatio="none"><polyline points="0,30 12,28 22,31 34,22 46,24 58,15 70,17 82,9 100,6" fill="none" stroke="var(--a-ok)" stroke-width="2" vector-effect="non-scaling-stroke"/></svg></div>
+      <span class="why">Because you watch BANKNIFTY</span><div class="acts"><span>💬 48</span><span>↻ 21</span><span>♡ 312</span><span>🔖 Save</span></div></div>
+    <div class="p-post"><div class="who"><span class="s-avatar" style="background:#12805c">RS</span> Riya S. <span>· 12m</span></div>
+      <p>Q3 results recap for IT majors: margins better than expected; guidance cautious.</p>
+      <span class="why">Similar traders read this</span><div class="acts"><span>💬 19</span><span>↻ 8</span><span>♡ 140</span></div></div>
+  </div></div></div><div class="phone"><div class="screen"><div class="p-status"><span>9:41</span><span class="isl"></span><span>●●●</span></div>
+  <div class="p-body">
+    <div class="s-row"><span class="p-title">Insights</span><span class="s-avatar" style="background:#2f5bea;width:28px;height:28px">AK</span></div>
+    <div class="p-tabs"><span class="on" data-vals='{"rep": "4.6", "sv": "312", "rp": "48", "fl": "+126", "rch": "18.4k", "bars": "<i style=\"height:30%\"></i><i style=\"height:45%\"></i><i style=\"height:38%\"></i><i style=\"height:60%\"></i><i style=\"height:72%\"></i><i style=\"height:55%\"></i><i style=\"height:88%\"></i>"}'>Week</span><span data-vals='{"rep": "4.5", "sv": "1,204", "rp": "211", "fl": "+540", "rch": "71k", "bars": "<i style=\"height:40%\"></i><i style=\"height:52%\"></i><i style=\"height:48%\"></i><i style=\"height:66%\"></i><i style=\"height:58%\"></i><i style=\"height:74%\"></i><i style=\"height:80%\"></i>"}'>Month</span></div>
+    <div class="rep"><div class="ring"><b data-k="rep">4.6</b><small>reputation</small></div><div class="rep-t"><b>Top analyst</b><span>Earned from saves and discussion, not likes</span></div></div>
+    <div class="s-grid2"><div class="s-card s-kpi"><span class="s-lbl">Saves</span><b data-k="sv">312</b></div><div class="s-card s-kpi"><span class="s-lbl">Replies</span><b data-k="rp">48</b></div></div>
+    <div class="s-card"><div class="s-row"><span class="s-lbl" style="margin:0">Reach from the ranked feed</span><b data-k="rch" style="font-size:13px">18.4k</b></div><div class="cbars" data-k="bars"><i style="height:30%"></i><i style="height:45%"></i><i style="height:38%"></i><i style="height:60%"></i><i style="height:72%"></i><i style="height:55%"></i><i style="height:88%"></i></div></div>
+    <div class="s-card" style="font-size:11.5px"><b>Followers</b> <span data-k="fl">+126</span> · <span class="s-faint">analysis threads drive 71%</span></div>
+  </div></div></div></div></div>
+        </div>
+        <div class="info"><p class="meta">Consumer · Ranking · Experimentation</p><h3>Personalized Feed</h3><p>Moved a social network for 1M+ traders from a chronological feed to one ranked for value, not hype.</p><div class="res"><span><b>+15%</b> session time</span><span><b>+12%</b> retention</span><span><b>+31%</b> creators</span></div></div>
+      </a>
       </div>
     </section>
 
-    <!-- EXPERIENCE -->
-    <section class="section section--alt" id="experience">
-      <div class="wrap">
-        <div class="section__head reveal">
-          <p class="kicker">03 — Experience</p>
-          <h2>Where I've done the work</h2>
-        </div>
-
-        <ol class="timeline">
-          <li class="role reveal">
-            <div class="role__when">
-              <div class="role__logos">
-                <span class="logo-tile"><img src="img/logos/laminar-dark.png" width="64" height="64" alt="Laminar logo"></span>
-              </div>
-              <span>Dec 2023 — Jul 2026</span><span class="role__where">San Francisco, CA</span>
-            </div>
-            <div class="role__body">
-              <h3>Senior AI Product Manager <span class="at">@ Laminar</span></h3>
-              <p class="role__ctx">Enterprise SaaS · <a href="https://www.laminarprojects.com" target="_blank" rel="noopener">Laminar</a>, a work-management platform for 100+ enterprises managing $10B+ in annual project value</p>
-              <ul>
-                <li>Owned the AI product portfolio: identified high-value AI workflows, shaped strategy and monetization, and launched packaged AI tiers that drove <strong>$3M in incremental ARR</strong>.</li>
-                <li>Led 0→1 multi-agent solutions that synthesize documents, images, chats, forms and tables into grounded, actionable outputs — with autonomy boundaries, tool permissions and confidence-based escalation, reaching <strong>&gt;80% task completion</strong> and near-zero critical incidents.</li>
-                <li>Raised AI answer acceptance from <strong>61% to 84%</strong> by turning customer feedback and failure patterns into eval sets: golden datasets, human-calibrated LLM-as-judge, regression gates and human-in-the-loop review.</li>
-                <li>Treated quality, latency and inference cost as core product trade-offs — model selection, complexity-based routing, caching — and set quality SLOs and cost-per-task economics for deployment across 100+ enterprise tenants.</li>
-              </ul>
-              <p class="role__cases">Case studies: <a href="work/agent-platform/">Agent Platform</a> · <a href="work/claims-agent/">Claims Agent</a> · <a href="work/predictive-maintenance/">Predictive Maintenance</a> · <a href="work/voice-to-forms/">On-prem Voice</a></p>
-            </div>
-          </li>
-          <li class="role reveal">
-            <div class="role__when">
-              <div class="role__logos"><span class="logo-tile"><img src="img/logos/trinkerr-dark.svg" width="64" height="64" alt="Trinkerr logo"></span></div>
-              <span>Apr 2021 — Dec 2023</span><span class="role__where">Bangalore, India</span>
-            </div>
-            <div class="role__body">
-              <h3>Technical Product Manager <span class="at">@ Trinkerr</span></h3>
-              <p class="role__ctx">Fintech · Accel-backed, Series A · 1M+ users · a social network for the trading community</p>
-              <ul>
-                <li>Shaped strategy and launch through 100+ customer interviews, competitive analysis and regulatory research, validating product-market fit with a beta before full rollout.</li>
-                <li>Moved the feed from chronological to algorithmic personalization — defined ranking objectives, prioritized behavioral signals and ran ranking experiments with data science: <strong>+15% DAU session duration</strong>, <strong>+12% retention</strong>.</li>
-                <li>Designed the creator growth roadmap with incentive and reputation mechanics — <strong>+31% creator participation</strong>.</li>
-                <li>Championed continuous A/B testing and iterative UX (media previews, thread nesting) — <strong>+22% engagement</strong> in likes, reposts and replies.</li>
-              </ul>
-              <p class="role__cases">Case study: <a href="work/trinkerr-feed/">Personalized Feed</a></p>
-            </div>
-          </li>
-          <li class="role reveal">
-            <div class="role__when">
-              <div class="role__logos"><span class="logo-tile"><img src="img/logos/inveskia-dark.png" width="64" height="64" alt="Inveskia Trading logo"></span></div>
-              <span>Jul 2017 — Mar 2021</span><span class="role__where">Bangalore, India</span>
-            </div>
-            <div class="role__body">
-              <h3>Co-Founder, Head of Product &amp; Tech <span class="at">@ Inveskia Trading</span></h3>
-              <p class="role__ctx">Fintech · <a href="https://inveskia.com" target="_blank" rel="noopener">analytics platform</a> for stocks, futures &amp; options</p>
-              <ul>
-                <li>Built and monetized the stock analytics platform from 0→1 to <strong>$60K ARR</strong> in premium subscriptions.</li>
-                <li>Led strategy and development of stock and options scanners, portfolio tracking, watchlists and market-screening tools, consolidating multiple trading workflows into one platform.</li>
-                <li>Designed end-to-end trader workflows for stock discovery, technical analysis and options research.</li>
-              </ul>
-            </div>
-          </li>
-        </ol>
+    <section class="section" id="experiments">
+      <div class="section-head reveal"><h2>Curiosity, in progress.</h2><p class="intro">Things I build in public, exploring how product, code and AI come together. Every one is a working tool with source code.</p></div>
+      <div class="grid">
+      <a class="tile reveal" href="https://chndr-prksh.github.io/evoo/" target="_blank" rel="noopener">
+        <div class="art"><div style="position:absolute;inset:0;background:linear-gradient(135deg,#120a33 0%,#3b1f9e 55%,#8b6cf5 100%)"></div>
+  <div class="evoo"><img src="img/logos/evoo.webp" alt=""><div class="wv"><i style="--h:0.3"></i><i style="--h:0.55"></i><i style="--h:0.8"></i><i style="--h:0.45"></i><i style="--h:0.95"></i><i style="--h:0.6"></i><i style="--h:0.35"></i><i style="--h:0.75"></i><i style="--h:0.5"></i><i style="--h:0.9"></i><i style="--h:0.4"></i><i style="--h:0.65"></i><i style="--h:0.85"></i><i style="--h:0.45"></i><i style="--h:0.3"></i></div></div>
+  <p class="evoo-cap">Hold fn. Speak. It types what you meant.</p></div>
+        <div class="info"><p class="meta">On-device AI · Own fine-tuned model</p><h3>EVOO</h3><p>Private voice dictation for Mac. 349+ downloads, and my own model on Hugging Face.</p></div>
+      </a>
+      <a class="tile reveal" href="https://chndr-prksh.github.io/murmur/" target="_blank" rel="noopener">
+        <div class="art"><div style="position:absolute;inset:0;background:linear-gradient(135deg,#0b0b1e,#312e81 60%,#6366f1)"></div><div class="frame"><span class="bar"><i></i><i></i><i></i></span><img class="sc" src="img/exp/murmur.webp" alt="" loading="lazy"></div></div>
+        <div class="info"><p class="meta">AI forecasting · Simulation</p><h3>MURMUR</h3><p>News-grounded forecasts, with a crowd of a million simulated people reacting in your browser.</p></div>
+      </a>
+      <a class="tile reveal" href="https://shape-ai-chat-286222700686.us-west1.run.app/" target="_blank" rel="noopener">
+        <div class="art"><div style="position:absolute;inset:0;background:linear-gradient(135deg,#3a1206 0%,#c2410c 55%,#fb923c 100%)"></div>
+  <div class="chat"><div class="b me">What are the delay risks on Level 3?</div><div class="b ai">Steel delivery and a crane permit are the two open risks. <span><u>report.pdf</u><u>rfi-log.xlsx</u></span></div><div class="b me sm">Draft a mitigation agent for it</div></div></div>
+        <div class="info"><p class="meta">Enterprise AI · RAG · Agents</p><h3>ENTERPRISE AI CHAT AGENT</h3><p>Chat with your documents, then spin up agents that act on them.</p></div>
+      </a>
+      <a class="tile reveal" href="https://chndr-prksh.github.io/facet/" target="_blank" rel="noopener">
+        <div class="art"><div style="position:absolute;inset:0;background:linear-gradient(135deg,#0d1a0a,#3f6212 60%,#a3e635)"></div><div class="frame"><span class="bar"><i></i><i></i><i></i></span><img class="sc" src="img/exp/facet.webp" alt="" loading="lazy"></div></div>
+        <div class="info"><p class="meta">Developer tools · CLI + MCP</p><h3>FACET</h3><p>See any site on 290+ screens at once and catch layout bugs. Agents can use it too.</p></div>
+      </a>
+      <a class="tile reveal" href="https://chndr-prksh.github.io/ledgerline/" target="_blank" rel="noopener">
+        <div class="art"><div style="position:absolute;inset:0;background:linear-gradient(135deg,#071a2e,#0e4a7a 60%,#38bdf8)"></div><div class="frame"><span class="bar"><i></i><i></i><i></i></span><img class="sc" src="img/exp/ledgerline.webp" alt="" loading="lazy"></div></div>
+        <div class="info"><p class="meta">Markets · Rule-based signals</p><h3>LEDGERLINE</h3><p>Daily US and NSE stock signals, published on the record. Not financial advice.</p></div>
+      </a>
+      <a class="tile reveal" href="https://chndr-prksh.github.io/pigeonai/" target="_blank" rel="noopener">
+        <div class="art"><div style="position:absolute;inset:0;background:linear-gradient(135deg,#0a1530,#1e3a8a 60%,#60a5fa)"></div><div class="frame"><span class="bar"><i></i><i></i><i></i></span><img class="sc" src="img/exp/pigeonai.webp" alt="" loading="lazy"></div></div>
+        <div class="info"><p class="meta">Markets · Scanners</p><h3>PIGEONAI</h3><p>53 technical scans for NSE stocks, with market breadth and charts.</p></div>
+      </a>
+      <a class="tile reveal" href="https://github.com/chndr-prksh/shipgate" target="_blank" rel="noopener">
+        <div class="art"><div style="position:absolute;inset:0;background:linear-gradient(135deg,#140a33,#4c1d95 60%,#a78bfa)"></div><pre class="term"><b>$ shipgate run answer-quality</b>
+loading golden set + calibrated judge…
+answer acceptance     84%   ✓ ≥ 80%
+agent task completion &gt;80%  ✓ ≥ 80%
+critical incidents    0     ✓ = 0
+<em>GO · exit 0</em></pre></div>
+        <div class="info"><p class="meta">AI evals · CI</p><h3>SHIPGATE</h3><p>A go / no-go eval gate for AI features in CI: define “good” before you ship.</p></div>
+      </a>
+      <a class="tile reveal" href="https://github.com/chndr-prksh/Lookout-Assist" target="_blank" rel="noopener">
+        <div class="art"><div style="position:absolute;inset:0;background:linear-gradient(135deg,#1a0b26,#86198f 60%,#e879f9)"></div><pre class="term"><b>📷 Lookout Assist</b>
+“What am I looking at?”
+→ A pedestrian crossing, signal is red.
+→ Two steps ahead: a kerb.
+<em>multimodal · on camera</em></pre></div>
+        <div class="info"><p class="meta">AI · Multimodal</p><h3>LOOKOUT ASSIST</h3><p>Point your camera and understand what you see.</p></div>
+      </a>
       </div>
     </section>
 
-    <!-- ABOUT: education + skills -->
-    <section class="section" id="about">
-      <div class="wrap about">
-        <div class="section__head reveal">
-          <p class="kicker">04 — About</p>
-          <h2>Product judgment, hands on the keyboard</h2>
-          <p class="section__sub">I combine customer discovery, strategy and experimentation with hands-on technical execution — so specs come with prototypes, and evals come before launch.</p>
-        </div>
+    <section class="section" id="thinking">
+      <div class="section-head reveal"><h2>Start with the real thing.</h2><p class="intro">AI is a material, not a starting point. The work begins with people, context, and a measurable reason to ship.</p></div>
+      <div class="steps"><div class="step reveal"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></span><p>Start with the human and business problem.<small>Who is stuck, what it costs, and how we’ll know it’s fixed.</small></p></div><div class="step reveal"><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 3l2.2 5.4L20 9l-4.4 3.8L17 19l-5-3-5 3 1.4-6.2L4 9l5.8-.6z"/></svg></span><p>Find where AI creates genuine value.<small>Often it’s one step in a workflow, not a chatbot on top.</small></p></div><div class="step reveal"><span class="ic"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M4 10h16M10 10v10"/></svg></span><p>Define AI’s role and the human’s control.<small>Autonomy per action, with escalation when unsure.</small></p></div><div class="step reveal"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/></svg></span><p>Define “good” before shipping.<small>Golden sets, calibrated judges and a release gate.</small></p></div><div class="step reveal"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg></span><p>Launch in stages and measure outcomes.<small>Shadow, pilot, then scale, watching guardrails.</small></p></div></div>
+    </section>
 
-        <div class="edu-cards">
-          <article class="edu-card reveal">
-            <span class="edu-card__logo"><img src="img/edu/uw-dark.svg" width="80" height="55" alt="University of Washington"></span>
-            <span class="edu-card__yr">Expected 2027</span>
-            <h3>MS, Business Analytics</h3>
-            <p>Foster School of Business, University of Washington</p>
-          </article>
-          <article class="edu-card reveal">
-            <span class="edu-card__logo"><img src="img/edu/isb-dark.png" width="120" height="55" alt="Indian School of Business"></span>
-            <span class="edu-card__yr">2023</span>
-            <h3>Professional Degree, Product Management</h3>
-            <p>Indian School of Business, Hyderabad</p>
-          </article>
-          <article class="edu-card reveal">
-            <span class="edu-card__logo"><img src="img/edu/du-dark.png" width="60" height="60" alt="University of Delhi"></span>
-            <span class="edu-card__yr">2017</span>
-            <h3>BSc, Economics &amp; Mathematics</h3>
-            <p>University of Delhi</p>
-          </article>
-        </div>
-
-        <div class="panel reveal">
-          <h3 class="panel__title">Toolkit</h3>
-          <div class="skills">
-            <div><p class="skills__label">Product</p>
-            <ul class="pills"><li>Roadmapping</li><li>Discovery</li><li>0→1</li><li>Scaling</li><li>MVP</li><li>A/B testing</li><li>Experimentation</li><li>UX research</li><li>Market research</li><li>Competitive analysis</li><li>Go-to-market</li><li>Stakeholder management</li><li>Agile</li></ul></div>
-            <div><p class="skills__label">AI</p>
-            <ul class="pills"><li>LLM agents</li><li>Guardrails</li><li>Fallback strategies</li><li>Model evaluation &amp; evals</li><li>Conversational AI</li><li>RAG architecture</li><li>Prompt engineering</li><li>ASR / voice-to-text</li><li>ETL architecture</li><li>LangChain</li></ul></div>
-            <div><p class="skills__label">Tools</p>
-            <ul class="pills"><li>Claude Code</li><li>Cursor</li><li>Gemini</li><li>n8n</li><li>LangSmith</li><li>LibreChat</li><li>Figma</li><li>Tableau</li><li>SQL</li><li>Python</li><li>GitHub</li><li>Jira</li><li>Notion</li></ul></div>
-          </div>
-        </div>
+    <section class="section" id="experience">
+      <div class="section-head reveal"><h2>Where I’ve done the work.</h2><p class="intro">9+ years turning customer problems into 0→1 AI and data products.</p></div>
+      <div class="cards"><a class="xp reveal" href="#work"><span class="lg"><img src="img/logos/laminar-dark.png" alt=""></span><div><strong>Senior AI Product Manager · Laminar</strong><span class="when">Dec 2023 — Jul 2026 · San Francisco</span><p>Owned the AI portfolio for a work-management platform serving 100+ enterprises with $10B+ in annual project value: agents, multimodal RAG, evals and governance.</p><div class="res"><span><b>$3M</b> incremental ARR</span><span><b>61→84%</b> acceptance</span><span><b>&gt;80%</b> task completion</span></div></div><span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="xp reveal" href="work/trinkerr-feed/"><span class="lg"><img src="img/logos/trinkerr-dark.svg" alt=""></span><div><strong>Technical Product Manager · Trinkerr</strong><span class="when">Apr 2021 — Dec 2023 · Bangalore</span><p>Fintech, Accel-backed Series A, 1M+ users. Launched a social network for traders, then a personalized feed and creator growth.</p><div class="res"><span><b>+15%</b> session time</span><span><b>+12%</b> retention</span><span><b>+31%</b> creators</span></div></div><span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><div class="xp reveal"><span class="lg"><img src="img/logos/inveskia-dark.png" alt=""></span><div><strong>Co-Founder, Head of Product & Tech · Inveskia Trading</strong><span class="when">Jul 2017 — Mar 2021 · Bangalore</span><p>Built and monetized a stock analytics platform from 0→1: scanners, portfolio tracking and trader workflows in one place.</p><div class="res"><span><b>$60K</b> ARR</span></div></div></div><a class="xp reveal" href="https://github.com/chndr-prksh/"><span class="lg"><img src="img/avatar.webp" alt=""></span><div><strong>Builder · Open source</strong><span class="when">Ongoing</span><p>I build what I spec: evals tooling, on-device AI, developer tools and market signals, all public on GitHub.</p><div class="res"><span><b>8+</b> shipped tools</span></div></div><span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></div>
+      <div class="edu reveal">
+        <div><img src="img/edu/uw-dark.svg" alt="University of Washington"><span><b>MS, Business Analytics</b>Foster School of Business · 2027</span></div>
+        <div><img src="img/edu/isb-dark.png" alt="Indian School of Business"><span><b>Product Management</b>Indian School of Business · 2023</span></div>
+        <div><img src="img/edu/du-dark.png" alt="University of Delhi"><span><b>BSc, Economics &amp; Maths</b>University of Delhi · 2017</span></div>
       </div>
     </section>
 
-    <!-- CONTACT -->
-    <section class="section contact" id="contact">
-      <div class="wrap">
-        <div class="contact__card reveal">
-          <p class="kicker">05 — Contact</p>
-          <h2>Building something with AI?<br><em>Let's talk.</em></h2>
-          <p>Email me or reach out on LinkedIn.</p>
-          <div class="hero__cta">
-            <a class="btn btn--primary" href="mailto:e2chndr@gmail.com">e2chndr@gmail.com</a>
-            <a class="btn btn--ghost" href="https://www.linkedin.com/in/chndrprksh/" target="_blank" rel="noopener">LinkedIn ↗</a>
-            <a class="btn btn--ghost" href="https://github.com/chndr-prksh" target="_blank" rel="noopener">GitHub</a>
-          </div>
-        </div>
+    <section class="section" id="contact">
+      <div class="contact reveal">
+        <h2>Building something with AI?<br><em>Let’s talk!</em></h2>
+        <p class="intro">I’d love to hear what you’re working on.</p>
+        <div class="actions"><a class="btn-pill" href="mailto:e2chndr@gmail.com">Say hello</a><a class="btn-ghost" href="https://www.linkedin.com/in/chndrprksh/" target="_blank" rel="noopener">LinkedIn ↗</a><a class="btn-ghost" href="https://github.com/chndr-prksh" target="_blank" rel="noopener">GitHub ↗</a></div>
       </div>
     </section>
   </main>
 
-  <footer class="footer">
-    <div class="wrap footer__inner">
-      <span>© <span id="year">2026</span> Chandra Prakash</span>
-      <span class="credits">Logos are trademarks of their respective owners.</span>
-      <a href="#top">Back to top ↑</a>
-    </div>
-  </footer>
-
-  <script src="script.js?v=20" defer></script>
+  <footer><span>© <span id="year">2026</span> Chandra Prakash</span><span>Designed with curiosity and care. Product screens use fictional data; logos belong to their owners.</span><a href="#home">Back to top ↑</a></footer>
+  <script src="home.js?v=30" defer></script>
 </body>
 </html>

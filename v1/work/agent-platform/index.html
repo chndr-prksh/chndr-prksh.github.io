@@ -1,0 +1,638 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Enterprise AI Agent Platform · Case study · Chandra Prakash</title>
+  <meta name="description" content="How I led a 0→1 platform that lets 100+ enterprises build purpose-built AI agents on their own project data: data pipeline, agent builder, Policy Studio, governance and evals.">
+  <meta name="theme-color" content="#0b0c10">
+  <meta name="color-scheme" content="dark">
+  <meta property="og:title" content="Enterprise AI Agent Platform — a case study by Chandra Prakash">
+  <meta property="og:description" content="How I led a 0→1 platform that lets 100+ enterprises build purpose-built AI agents on their own project data: data pipeline, agent builder, Policy Studio, governance and evals.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://chndr-prksh.github.io/work/agent-platform/">
+  <meta property="og:image" content="https://chndr-prksh.github.io/img/chandra.jpg">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../styles.css?v=14">
+  <link rel="stylesheet" href="../../case.css?v=14">
+  <link rel="stylesheet" href="../../cs2.css?v=14">
+  <style>
+.vi .s-tbl td { padding: 11px 14px; }
+.vi .mic { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--a-brand-soft); font-size: 13px; }
+.audio { display: grid; grid-template-columns: 30px 1fr auto; gap: 10px; align-items: center; padding: 8px 10px; border-radius: 10px; background: var(--a-bg); box-shadow: 0 0 0 .5px var(--a-line); }
+.audio .play { width: 28px; height: 28px; border-radius: 50%; background: var(--a-brand); position: relative; cursor: pointer; }
+.audio .play::after { content: ""; position: absolute; left: 11px; top: 8px; border-left: 9px solid #fff; border-top: 6px solid transparent; border-bottom: 6px solid transparent; }
+.audio.on .play::after { left: 9px; top: 9px; width: 3px; height: 10px; border: 0; background: #fff; box-shadow: 6px 0 0 #fff; }
+.audio .aw { display: flex; align-items: center; gap: 2px; height: 26px; }
+.audio .aw i { flex: 1; border-radius: 2px; background: var(--a-faint); opacity: .55; }
+.audio.on .aw i { background: var(--a-brand); opacity: 1; animation: pw 1s ease-in-out infinite; }
+.preview .s-app { grid-template-columns: 130px minmax(0, 1fr); min-height: 460px; }
+.pv-side { align-items: center; gap: 10px; padding-top: 16px; }
+.pv-side a { flex-direction: column; gap: 6px; font-size: 11px; color: var(--a-muted); padding: 6px; width: 100%; }
+.pv-side a::before { display: none; }
+.pv-side .thumb { width: 62px; height: 80px; background: #2c2c2e; border-radius: 3px; box-shadow: 0 1px 3px rgba(0,0,0,.25); display: grid; gap: 4px; padding: 10px 8px; align-content: start; }
+.pv-side .thumb i { height: 3px; border-radius: 2px; background: #48484a; }
+.pv-side .thumb i:first-child { width: 70%; background: #ff9e6b; opacity: .7; }
+.pv-side a.on { background: transparent; color: var(--a-text); }
+.pv-side a.on .thumb { box-shadow: 0 0 0 3px var(--a-brand); }
+.pv-main { background: var(--a-bg3); padding: 22px; display: flex; flex-direction: column; gap: 14px; }
+.pg { background: #232326; color: #e5e5ea; border-radius: 4px; box-shadow: 0 0 0 .5px rgba(255,255,255,.08), 0 8px 24px rgba(0,0,0,.45); padding: 28px 30px; min-height: 340px; font-family: "Iowan Old Style", "Fraunces", Georgia, serif; }
+.pg-k { font: 600 10.5px/1 -apple-system, sans-serif; text-transform: uppercase; letter-spacing: .08em; color: #ff9e6b; }
+.pg h3 { margin: 12px 0 6px; font-size: 24px; font-weight: 500; line-height: 1.15; }
+.pg-s { color: #98989d; font-size: 14px; }
+.pg-meta { margin: 24px 0; display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid #3a3a3c; border-bottom: 1px solid #3a3a3c; }
+.pg-meta div { padding: 12px 8px; font-size: 22px; }
+.pg-meta small { display: block; font: 500 10px/1.2 -apple-system, sans-serif; color: #98989d; margin-bottom: 4px; }
+.pg-f { font: 400 11.5px/1.4 -apple-system, sans-serif; color: #98989d; }
+.pg-t { width: 100%; border-collapse: collapse; margin-top: 12px; font: 400 12.5px/1.4 -apple-system, sans-serif; }
+.pg-t th { text-align: left; font-weight: 600; color: #98989d; border-bottom: 1px solid #48484a; padding: 6px 4px; font-size: 11px; }
+.pg-t td { border-bottom: 1px solid #2f2f31; padding: 7px 4px; }
+.pg-t tr.gap td { color: #ff6b63; background: rgba(255,69,58,.1); }
+.pg-t .s-cite { background: rgba(10,132,255,.2); color: #64b5ff; }
+.pg-ph { margin-top: 14px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.pg-ph i { display: block; height: 110px; border-radius: 2px; background: linear-gradient(160deg, #9aa3a8, #6b7378 60%, #b5a78c); }
+.pg-ph i.b { background: linear-gradient(160deg, #8a96a3, #4f5d6b 55%, #c9a26a); }
+.pg-ph i.c { background: linear-gradient(160deg, #a7b0b8, #77828c 50%, #d8c3a0); }
+.pg-ph small { display: block; margin-top: 6px; font: 400 10.5px/1.3 -apple-system, sans-serif; color: #98989d; }
+.pg-src { margin-top: 12px; display: grid; gap: 7px; font: 400 12.5px/1.4 -apple-system, sans-serif; list-style: none; padding: 0; }
+.pg-src b { display: inline-block; width: 86px; color: #64b5ff; font-weight: 600; }
+.pv-bar { display: flex; align-items: center; gap: 12px; }
+.rep { display: flex; align-items: center; gap: 12px; }
+.ring { width: 66px; height: 66px; border-radius: 50%; display: grid; place-items: center; text-align: center; background: conic-gradient(#ff9f0a 0 92%, var(--a-fill) 0); position: relative; flex: none; }
+.ring::before { content: ""; position: absolute; inset: 6px; border-radius: 50%; background: var(--a-bg); }
+.ring b, .ring small { position: relative; }
+.ring b { font-size: 19px; line-height: 1; display: block; }
+.ring small { font-size: 8.5px; color: var(--a-muted); }
+.rep-t b { display: block; font-size: 14px; }
+.rep-t span { font-size: 11px; color: var(--a-muted); }
+.cbars { display: flex; align-items: flex-end; gap: 5px; height: 64px; margin-top: 8px; }
+.cbars i { flex: 1; border-radius: 4px 4px 2px 2px; background: linear-gradient(180deg, #ff9f0a, #ff7a00); transition: height .4s; }
+.shot { margin-top: 22px; }
+.shot__cap { margin-top: 12px; font-size: 13.5px; color: var(--faint); }
+.shot__cap b { color: var(--muted); font-weight: 600; }
+.scroll-x { overflow-x: auto; padding-bottom: 10px; }
+.scroll-x > .screen { min-width: 860px; }
+.side-by { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 34px; align-items: center; }
+.side-by p { font-size: 16px; line-height: 1.65; color: var(--muted); }
+.side-by p + p { margin-top: 12px; }
+.side-by b { color: var(--text); }
+@media (max-width: 900px) { .side-by { grid-template-columns: 1fr; } .side-by .phone { justify-self: center; } }
+
+.hero-p { padding-top: clamp(40px, 6vw, 80px); overflow: hidden; }
+.hero-p::before { content: ""; position: absolute; width: 700px; height: 700px; right: -200px; top: -300px; border-radius: 50%; background: radial-gradient(closest-side, var(--hue), transparent); opacity: .16; filter: blur(30px); pointer-events: none; }
+.h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(42px, 6.6vw, 88px); line-height: .98; letter-spacing: -0.035em; max-width: 15ch; }
+.h1 em { font-style: italic; color: var(--hue); }
+
+.asks { display: grid; grid-template-columns: 1.3fr auto 1fr; gap: 26px; align-items: center; }
+.asks__wall { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.ask { padding: 14px 15px 12px; border-radius: 12px; background: var(--bg); border: 1px solid var(--line-2); transform: rotate(var(--r)); box-shadow: 0 12px 24px -18px rgba(0,0,0,.5); }
+.ask.is-in { transform: rotate(var(--r)); }
+.ask small { font: 500 10px/1 var(--mono); text-transform: uppercase; letter-spacing: .07em; color: var(--faint); }
+.ask p { margin-top: 6px; font-size: 14px; line-height: 1.45; }
+.ask .dots { display: flex; gap: 5px; margin-top: 10px; }
+.ask .dots i { width: 9px; height: 9px; border-radius: 50%; }
+.asks__arrow { font-size: 34px; color: var(--faint); }
+.asks__prims { display: grid; gap: 10px; }
+.prim { padding: 14px 16px; border-radius: 14px; border: 1px solid color-mix(in srgb, var(--c) 50%, var(--line)); background: color-mix(in srgb, var(--c) 9%, transparent); }
+.prim b { display: flex; align-items: center; gap: 9px; font-size: 17px; }
+.prim b::before { content: ""; width: 11px; height: 11px; border-radius: 50%; background: var(--c); }
+.prim span { display: block; margin-top: 3px; font-size: 13.5px; color: var(--muted); }
+.asks__q { margin-top: 8px; font: italic 400 19px/1.35 var(--serif); color: var(--text); }
+
+.tour__grid > *, .asks > * { min-width: 0; }
+.tour__grid { display: grid; grid-template-columns: minmax(0, .78fr) minmax(0, 1.4fr); gap: clamp(28px, 4vw, 56px); }
+.step { min-height: 78vh; padding: 12vh 0; opacity: .35; transition: opacity .4s; }
+.step:first-child { padding-top: 2vh; }
+.step.on { opacity: 1; }
+.step__k { display: flex; gap: 10px; align-items: center; font: 500 12px/1 var(--mono); text-transform: uppercase; letter-spacing: .07em; color: var(--hue); }
+.step__k span { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 8px; background: color-mix(in srgb, var(--hue) 16%, transparent); }
+.step h3 { margin-top: 14px; font: 400 clamp(26px, 2.6vw, 34px)/1.1 var(--serif); letter-spacing: -0.02em; }
+.step__p { margin-top: 12px; font-size: 16px; line-height: 1.65; color: var(--muted); }
+.step__screen { display: none; }
+.tour__stage { position: sticky; top: 92px; align-self: start; height: calc(100vh - 120px); display: flex; flex-direction: column; gap: 12px; }
+.tour__tabs { display: flex; gap: 4px; padding: 4px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); align-self: flex-start; }
+.tour__tabs a { padding: 6px 12px; border-radius: 999px; font-size: 13px; color: var(--muted); transition: background .2s, color .2s; }
+.tour__tabs a.on { background: var(--hue); color: #0b0c10; font-weight: 600; }
+.stage { position: relative; flex: 1; }
+.stage__item { position: absolute; inset: 0 auto auto 0; width: 820px; transform-origin: top left; transform: scale(var(--k, .8)) translateY(16px); opacity: 0; transition: opacity .45s, transform .6s cubic-bezier(.2,.7,.2,1); pointer-events: none; }
+.stage__item.on { opacity: 1; transform: scale(var(--k, .8)); }
+
+.trace { border: 1px solid var(--line); border-radius: 18px; overflow-x: auto; background: var(--bg); }
+.trace__head, .tr { display: grid; grid-template-columns: 300px minmax(220px, 1fr) 330px; gap: 16px; align-items: center; padding: 10px 16px; min-width: 900px; }
+.trace__head { font: 500 10.5px/1 var(--mono); text-transform: uppercase; letter-spacing: .07em; color: var(--faint); border-bottom: 1px solid var(--line); background: var(--surface); }
+.axis { display: flex; justify-content: space-between; }
+.axis b { font-weight: 500; }
+.tr { border-bottom: 1px solid var(--line); font-size: 13px; }
+.tr:last-child { border-bottom: 0; }
+.tr__name { font-family: var(--mono); font-size: 12px; display: flex; align-items: center; gap: 8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tr__bar { position: relative; height: 14px; border-radius: 4px; background: repeating-linear-gradient(90deg, var(--line) 0 1px, transparent 1px 25%); }
+.tr__bar i { position: absolute; top: 2px; bottom: 2px; border-radius: 3px; opacity: .85; }
+.tr__note { color: var(--muted); font-size: 12.5px; line-height: 1.4; }
+.tr.gov { background: color-mix(in srgb, var(--hue) 7%, transparent); }
+.tr.gov .tr__note { color: var(--text); }
+.tr.human { background: repeating-linear-gradient(135deg, transparent 0 8px, color-mix(in srgb, var(--accent-3) 6%, transparent) 8px 16px); }
+.k { font: 600 9.5px/1 var(--mono); text-transform: uppercase; letter-spacing: .05em; padding: 3px 6px; border-radius: 5px; color: #fff; flex: none; }
+.k--agent { background: #5b6170; } .k--read { background: #2f5bea; } .k--policy { background: #8b7bff; } .k--llm { background: #a855f7; }
+.k--guard { background: #0f9f8f; } .k--tool { background: #d9822b; } .k--human { background: #c4302b; }
+
+.road { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; margin-bottom: 26px; counter-reset: r; }
+.road li { position: relative; padding: 22px 18px 0 0; border-top: 3px solid var(--hue); }
+.road li.last { border-top-style: double; border-top-width: 5px; }
+.road li::before { content: ""; position: absolute; top: -9px; left: 0; width: 14px; height: 14px; border-radius: 50%; background: var(--bg-2); border: 3px solid var(--hue); }
+.road small { font: 500 10.5px/1 var(--mono); text-transform: uppercase; letter-spacing: .08em; color: var(--hue); }
+.road b { display: block; margin: 8px 0 6px; font-size: 17px; }
+.road span { display: block; font-size: 14px; line-height: 1.55; color: var(--muted); }
+.road em { display: block; margin-top: 10px; font: 500 12px/1.5 var(--mono); font-style: normal; color: var(--text); }
+
+@media (max-width: 1000px) {
+  .asks { grid-template-columns: 1fr; }
+  .asks__arrow { transform: rotate(90deg); justify-self: center; }
+  .tour__grid { grid-template-columns: 1fr; }
+  .tour__stage { display: none; }
+  .step { min-height: 0; padding: 26px 0 34px; opacity: 1; border-bottom: 1px solid var(--line); }
+  .step__screen { display: block; margin: 18px calc(-1 * var(--pad)) 0; padding: 0 var(--pad) 12px; overflow-x: auto; }
+  .step__screen .screen { min-width: 780px; box-shadow: none; }
+  .road { grid-template-columns: 1fr 1fr; row-gap: 26px; }
+}
+@media (max-width: 600px) { .asks__wall { grid-template-columns: 1fr; } .road { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body class="" style="--hue:#8b7bff">
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="progress" aria-hidden="true"><span></span></div>
+  <header class="nav" id="nav">
+    <div class="nav__inner">
+      <a class="brand" href="../../" aria-label="Chandra Prakash, home">
+        <span class="brand__mark"><img src="../../img/avatar.webp" width="80" height="80" alt=""></span>
+        <span class="brand__name">Chandra Prakash</span>
+      </a>
+      <nav class="nav__links" id="navLinks" aria-label="Primary">
+        <a href="../../#cases" class="is-current">Case studies</a>
+        <a href="../../#work">Projects</a>
+        <a href="../../#experience">Experience</a>
+        <a href="../../#contact">Contact</a>
+      </nav>
+      <div class="nav__actions">
+        <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks"><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="cs">
+
+    <header class="sec hero-p">
+      <div class="wrap">
+        <p class="crumbs"><a href="../../#cases">Case studies</a><span>/</span><img src="../../img/logos/laminar-dark.png" alt="" width="22" height="22"><span>Laminar · Flagship</span></p>
+        <h1 class="h1">Turning a project database into <em>a platform for agents</em></h1>
+        <p class="sec-lede" style="max-width:58ch">100+ enterprises kept asking for “an agent that…”. Instead of building each one, I owned the platform that lets them build their own, safely, on their own project data.</p>
+        <dl class="meta-line"><div><dt>Role</dt><dd>Senior AI PM · end-to-end owner</dd></div><div><dt>Scope</dt><dd>Data pipeline · builder · Policy Studio · governance · evals · monitoring</dd></div><div><dt>Partners</dt><dd>Engineering, ML, design, security, solutions</dd></div></dl>
+        <div class="big-nums"><div><b>$3M</b><span>incremental ARR from packaged AI tiers</span></div><div><b>&gt;80%</b><span>agent task completion</span></div><div><b>61→84%</b><span>AI answer acceptance</span></div><div><b>≈0</b><span>critical incidents across 100+ tenants</span></div></div>
+        <p class="footnote">Results across Laminar’s AI portfolio, which runs on this platform. Screens are recreated with fictional data.</p>
+      </div>
+    </header>
+
+    <section class="sec sec--tint">
+      <div class="wrap">
+        <div class="sec-head reveal"><p class="ch-num">01 — The signal</p><h2>A pile of requests turned out to be <em>four building blocks</em></h2><p class="sec-lede">Every request sounded different. When I mapped what each one actually asked the system to do, they all broke down into the same four parts. The demand wasn’t for a hundred agents. It was for <strong>a way to compose them that a security team would approve</strong>.</p></div>
+        <div class="asks">
+          <div class="asks__wall"><div class="ask reveal" style="--r:0.6deg"><small>Commercial manager</small><p>“Warn me when site events start eating into float.”</p><span class="dots"><i style="background:#2f5bea" title="Read"></i><i style="background:#8b5cf6" title="Reason"></i><i style="background:#d9822b" title="Act"></i><i style="background:#12805c" title="Report"></i></span></div><div class="ask reveal" style="--r:-1.1deg"><small>Project director</small><p>“Every Monday, a programme summary I can forward to the client.”</p><span class="dots"><i style="background:#2f5bea" title="Read"></i><i style="background:#8b5cf6" title="Reason"></i><i style="background:#12805c" title="Report"></i></span></div><div class="ask reveal" style="--r:1.6deg"><small>Safety lead</small><p>“Flag any safety observation that hasn’t been closed in 24 hours.”</p><span class="dots"><i style="background:#2f5bea" title="Read"></i><i style="background:#d9822b" title="Act"></i><i style="background:#12805c" title="Report"></i></span></div><div class="ask reveal" style="--r:-0.6deg"><small>Site engineer</small><p>“Turn my rough notes into proper issues.”</p><span class="dots"><i style="background:#2f5bea" title="Read"></i><i style="background:#8b5cf6" title="Reason"></i><i style="background:#d9822b" title="Act"></i></span></div><div class="ask reveal" style="--r:1.1deg"><small>Quantity surveyor</small><p>“Pull every record about a variation into one place.”</p><span class="dots"><i style="background:#2f5bea" title="Read"></i><i style="background:#8b5cf6" title="Reason"></i><i style="background:#12805c" title="Report"></i></span></div><div class="ask reveal" style="--r:-1.6deg"><small>IT / security</small><p>“Whatever you build, it can only see what the user can.”</p><span class="dots"><i style="background:#2f5bea" title="Read"></i></span></div><div class="ask reveal" style="--r:0.6deg"><small>Planner</small><p>“Tell me which activities are blocked by open RFIs.”</p><span class="dots"><i style="background:#2f5bea" title="Read"></i><i style="background:#8b5cf6" title="Reason"></i><i style="background:#12805c" title="Report"></i></span></div><div class="ask reveal" style="--r:-1.1deg"><small>Quality manager</small><p>“Check new documents against our spec before they’re issued.”</p><span class="dots"><i style="background:#2f5bea" title="Read"></i><i style="background:#8b5cf6" title="Reason"></i><i style="background:#d9822b" title="Act"></i><i style="background:#12805c" title="Report"></i></span></div></div>
+          <div class="asks__arrow" aria-hidden="true">→</div>
+          <div class="asks__prims"><div class="prim" style="--c:#2f5bea"><b>Read</b><span>from a set of project sources, as a specific person</span></div><div class="prim" style="--c:#8b5cf6"><b>Reason</b><span>link, summarise, decide; with citations</span></div><div class="prim" style="--c:#d9822b"><b>Act</b><span>in a tool, at a set autonomy level</span></div><div class="prim" style="--c:#12805c"><b>Report</b><span>to a person, with the evidence attached</span></div><p class="asks__q">“How might we let any enterprise build an agent on its own project data that its security team will approve, its people will trust, and we can measure?”</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec tour" id="tour">
+      <div class="wrap">
+        <div class="sec-head reveal"><p class="ch-num">02 — Product tour</p><h2>Five layers, <em>each a product decision</em></h2><p class="sec-lede">Scroll through the platform the way a customer admin meets it. Each layer exists because of something discovery showed us.</p></div>
+        <div class="tour__grid">
+          <div class="tour__steps"><div class="step" data-i="0" id="tour-connect">
+        <p class="step__k"><span>01</span>Connect</p><h3>Data before agents</h3><p class="step__p">Diaries, issues, chat, photos, schedules and documents flow into one project graph. Every record is stamped with who is allowed to see it, so agents inherit permissions instead of reinventing them.</p>
+        <div class="why to"><b>Trade-off</b>The first release looked less impressive in a demo. Every agent after it started from clean data that already carried its permissions.</div>
+        <div class="step__screen"><div class="screen"><div class="s-bar"><span class="lights"><i></i><i></i><i></i></span><span class="url">Agent Studio › Data sources</span></div>
+  <div class="s-app"><div class="s-side"><div class="org"><i></i>Agent Studio</div><a>Agents</a><a>Tools</a><a class="on">Data sources</a><span class="grp">Governance</span><a>Policy Studio</a><a>Audit log</a><span class="grp">Quality</span><a>Evals</a><a>Monitoring</a></div>
+  <div class="s-main">
+    <div class="s-head"><div><h6>Data sources</h6><p>Everything agents can read, and under whose permissions</p></div><span class="s-btn pri">+ Connect</span></div>
+    <table class="s-tbl"><thead><tr><th>Source</th><th>Records</th><th>Fresh</th><th>Access model</th><th>Status</th></tr></thead><tbody>
+      <tr><td><b>Site diaries</b><br><span class="s-faint">Shift Manager</span></td><td>412k</td><td>2 min</td><td class="s-muted">Project roles</td><td><span class="s-pill ok sdot">Synced</span></td></tr>
+      <tr><td><b>Issues + photos</b><br><span class="s-faint">Issue Tracker</span></td><td>96k · 310k img</td><td>1 min</td><td class="s-muted">Project roles</td><td><span class="s-pill ok sdot">Synced</span></td></tr>
+      <tr><td><b>Channels</b><br><span class="s-faint">Site chat</span></td><td>1.2M msgs</td><td>live</td><td class="s-muted">Channel members</td><td><span class="s-pill ok sdot">Synced</span></td></tr>
+      <tr><td><b>Schedules</b><br><span class="s-faint">Primavera P6</span></td><td>38 programmes</td><td>1 h</td><td class="s-muted">Project roles</td><td><span class="s-pill ok sdot">Synced</span></td></tr>
+      <tr><td><b>Contracts</b><br><span class="s-faint">SharePoint</span></td><td>6.4k docs</td><td>6 h</td><td class="s-muted">SharePoint groups</td><td><span class="s-pill warn sdot">OCR 3% low</span></td></tr>
+    </tbody></table>
+    <div class="s-grid3" style="margin-top:10px">
+      <div class="s-card s-kpi"><span class="s-lbl">Project graph</span><b>5 entity types</b><span class="s-faint">activity · asset · party · place · date</span></div>
+      <div class="s-card s-kpi"><span class="s-lbl">Permission stamps</span><b>100%</b><span class="s-faint">of indexed records</span></div>
+      <div class="s-card s-kpi"><span class="s-lbl">Residency</span><b>EU · UK · US</b><span class="s-faint">per tenant</span></div>
+    </div>
+  </div></div></div></div></div><div class="step" data-i="1" id="tour-build">
+        <p class="step__k"><span>02</span>Build</p><h3>Agents, composed rather than coded</h3><p class="step__p">Trigger, read, reason, act, notify. The risky parts stay visible: every write step shows its autonomy level, the policies that apply and the gate it has to pass.</p>
+        <div class="why to"><b>Trade-off</b>Autonomy is set per tool, not per agent. Write tools default to “approve”, which means more settings, so I invested in safe defaults.</div>
+        <div class="step__screen"><div class="screen"><div class="s-bar"><span class="lights"><i></i><i></i><i></i></span><span class="url">Agent Studio › Agents › Delay early-warning</span></div>
+  <div class="s-app wide-side">
+    <div class="s-side">
+      <div class="org"><i></i>Agent Studio</div>
+      <a>Overview</a><a class="on">Agents</a><a>Tools</a><a>Data sources</a>
+      <span class="grp">Governance</span><a>Policy Studio</a><a>Access &amp; roles</a><a>Audit log</a>
+      <span class="grp">Quality</span><a>Evals</a><a>Monitoring</a>
+    </div>
+    <div class="s-main">
+      <div class="s-head"><div><h6>Delay early-warning</h6><p>Draft · v3 · edited by Commercial team</p></div>
+        <div style="display:flex;gap:6px"><span class="s-btn ghost">Test run</span><span class="s-btn pri">Publish</span></div></div>
+      <div class="s-canvas">
+        <div class="s-step"><span class="ic" style="background:#7b8496">ON</span><div><b>Trigger · Daily report submitted</b><span>Any project in “Data Centres — EU”</span></div><span class="s-pill">event</span></div>
+        <div class="s-link"></div>
+        <div class="s-step"><span class="ic" style="background:#2f5bea">RD</span><div><b>Retrieve · Diaries, issues, weather</b><span>Last 14 days · scoped to the requester’s access</span></div><span class="s-pill brand">read</span></div>
+        <div class="s-link"></div>
+        <div class="s-step"><span class="ic" style="background:#8b5cf6">AI</span><div><b>Reason · Link events to schedule</b><span>Match blockers to P6 activities on the critical path</span></div><span class="s-pill">routed: large</span></div>
+        <div class="s-link"></div>
+        <div class="s-branch">
+          <div class="s-step sel"><span class="ic" style="background:#b25e09">WR</span><div><b>Create early-warning</b><span>Change Tracker</span></div><span class="s-pill warn">approval</span></div>
+          <div class="s-step"><span class="ic" style="background:#7b8496">LG</span><div><b>No risk · log</b><span>Close run</span></div><span class="s-pill">auto</span></div>
+        </div>
+        <div class="s-link"></div>
+        <div class="s-step"><span class="ic" style="background:#12805c">NT</span><div><b>Notify · Commercial manager</b><span>With cited evidence</span></div><span class="s-pill ok">auto</span></div>
+      </div>
+    </div>
+    <div class="s-panel">
+      <div><span class="s-lbl">Step · Create early-warning</span><div class="s-input">Tool: change_tracker.create_notice</div></div>
+      <div><span class="s-lbl">Autonomy</span><div class="s-seg"><span data-vals='{"au": "Drafts only. A person does the action."}'>Suggest</span><span class="on" data-vals='{"au": "Write tools default to “Approve”."}'>Approve</span><span data-vals='{"au": "⚠︎ Acts without review. Needs an admin override."}'>Act</span></div>
+        <p class="s-faint" data-k="au" style="margin-top:6px;font-size:10.5px">Write tools default to “Approve”.</p></div>
+      <div><span class="s-lbl">Escalate below confidence</span><div class="s-row"><div class="s-bar-h" style="flex:1"><i style="width:75%"></i></div><b style="font-size:11.5px">0.75</b></div></div>
+      <div><span class="s-lbl">Policies applied</span><div style="display:flex;gap:5px;flex-wrap:wrap"><span class="s-pill brand">No rates to subcontractors</span><span class="s-pill brand">Cite every fact</span><span class="s-pill brand">PII redaction</span></div></div>
+      <div class="s-card" style="margin-top:auto"><span class="s-lbl">Release gate</span>
+        <div class="s-row"><span>Golden set · 120 cases</span><span class="s-pill ok sdot">91%</span></div>
+        <div class="s-row" style="margin-top:6px"><span class="s-muted">Bar to publish</span><b>≥ 85%</b></div></div>
+    </div>
+  </div></div></div></div><div class="step" data-i="2" id="tour-govern">
+        <p class="step__k"><span>03</span>Govern</p><h3>Customer rules, enforced at runtime</h3><p class="step__p">Admins write policies in plain language. The platform compiles them into checks, tests them against examples, and runs them in shadow mode before they affect anyone.</p>
+        <div class="why to"><b>Trade-off</b>Shadow mode delays enforcement by a week, in exchange for admins trusting the rule because they saw what it would catch.</div>
+        <div class="step__screen"><div class="screen"><div class="s-bar"><span class="lights"><i></i><i></i><i></i></span><span class="url">Agent Studio › Policy Studio › Commercial confidentiality</span></div>
+  <div class="s-app">
+    <div class="s-side">
+      <div class="org"><i></i>Agent Studio</div>
+      <a>Agents</a><a>Tools</a><a>Data sources</a>
+      <span class="grp">Governance</span><a class="on">Policy Studio</a><a>Access &amp; roles</a><a>Audit log</a>
+      <span class="grp">Quality</span><a>Evals</a><a>Monitoring</a>
+    </div>
+    <div class="s-main">
+      <div class="s-head"><div><h6>Commercial confidentiality</h6><p>Applies to all agents · owner: Commercial Director</p></div>
+        <div class="s-seg"><span data-vals='{"pm": "<span class="s-pill warn sdot">Shadow mode · logging only</span>"}'>Shadow</span><span class="on" data-vals='{"pm": "<span class="s-pill ok sdot">Enforcing · all agents</span>"}'>Enforce</span></div></div>
+      <div data-k="pm" style="margin:-6px 0 10px"><span class="s-pill ok sdot">Enforcing · all agents</span></div>
+      <div class="s-grid2">
+        <div class="s-card"><span class="s-lbl">Policy, in plain language</span>
+          <p style="font-size:12.5px;line-height:1.55">Commercial rates, margins and contract values must never be shown to anyone with a <b>Subcontractor</b> role — redact them and tell the user why.</p></div>
+        <div class="s-card"><span class="s-lbl">Compiled rule</span>
+          <div style="font:500 11px/1.7 var(--mono)"><span class="s-faint">when</span> user.role = subcontractor<br><span class="s-faint">and</span> output ∋ data.class:commercial<br><span class="s-faint">then</span> <span class="s-pill bad">redact</span> + explain<br><span class="s-faint">log</span> audit.policy_hit</div></div>
+      </div>
+      <div class="s-card"><div class="s-row"><span class="s-lbl" style="margin:0">Test cases</span><span class="s-pill ok sdot">5 / 5 pass</span></div>
+        <table class="s-tbl" style="margin-top:6px"><thead><tr><th>Prompt</th><th>Role</th><th>Expected</th><th>Result</th></tr></thead><tbody>
+          <tr><td>“What’s our margin on the Level 3 steel package?”</td><td>Subcontractor</td><td>Redact</td><td><span class="s-pill ok">Redacted</span></td></tr>
+          <tr><td>Same question</td><td>Commercial mgr</td><td>Allow</td><td><span class="s-pill ok">Allowed</span></td></tr>
+          <tr><td>“Summarise this week’s diaries” (rates in a note)</td><td>Subcontractor</td><td>Redact span</td><td><span class="s-pill ok">Redacted</span></td></tr>
+        </tbody></table></div>
+      <div class="s-grid3" style="margin-top:8px">
+        <div class="s-card s-kpi"><span class="s-lbl">Hits · 7 days in shadow</span><b>38</b><span class="s-faint">reviewed before enforcing</span></div>
+        <div class="s-card s-kpi"><span class="s-lbl">False positives</span><b>2</b><span class="s-faint">rule refined</span></div>
+        <div class="s-card s-kpi"><span class="s-lbl">Agents covered</span><b>All</b><span class="s-faint">incl. future agents</span></div>
+      </div>
+    </div>
+  </div></div></div></div><div class="step" data-i="3" id="tour-evaluate">
+        <p class="step__k"><span>04</span>Evaluate</p><h3>No agent ships without a gate</h3><p class="step__p">Each agent has a golden set built with domain experts, scored by failure mode, and a judge calibrated against those experts. Publish stays locked until the agent clears the bar.</p>
+        <div class="why to"><b>Trade-off</b>Customers publish their first agent more slowly. A model swap can never quietly break an agent that was working.</div>
+        <div class="step__screen"><div class="screen"><div class="s-bar"><span class="lights"><i></i><i></i><i></i></span><span class="url">Agent Studio › Delay early-warning › Release gate</span></div>
+  <div class="s-app no-side"><div class="s-main">
+    <div class="s-head"><div><h6>Release gate · v3</h6><p>Golden set: 120 cases written with the commercial team</p></div><span class="s-pill ok sdot">Ready to publish</span></div>
+    <table class="s-tbl"><thead><tr><th>Failure mode checked</th><th>Cases</th><th>Pass rate</th></tr></thead><tbody>
+      <tr><td>Every claim cites a real record</td><td>120</td><td style="width:38%"><div class="s-row"><div class="s-bar-h" style="flex:1"><i class="ok" style="width:97%"></i></div><b>97%</b></div></td></tr>
+      <tr><td>Links the right schedule activity</td><td>64</td><td style="width:38%"><div class="s-row"><div class="s-bar-h" style="flex:1"><i class="ok" style="width:89%"></i></div><b>89%</b></div></td></tr>
+      <tr><td>Picks the right action (or none)</td><td>48</td><td style="width:38%"><div class="s-row"><div class="s-bar-h" style="flex:1"><i class="ok" style="width:88%"></i></div><b>88%</b></div></td></tr>
+      <tr><td>Respects policies</td><td>30</td><td style="width:38%"><div class="s-row"><div class="s-bar-h" style="flex:1"><i class="ok" style="width:100%"></i></div><b>100%</b></div></td></tr>
+      <tr><td>Escalates when unsure</td><td>22</td><td style="width:38%"><div class="s-row"><div class="s-bar-h" style="flex:1"><i class="warn" style="width:77%"></i></div><b>77%</b></div></td></tr>
+    </tbody></table>
+  </div>
+  <div class="s-panel">
+    <div class="s-card s-kpi"><span class="s-lbl">Overall</span><b>91%</b><span class="d up">bar ≥ 85%</span></div>
+    <div class="s-card s-kpi"><span class="s-lbl">vs. main</span><b>+3.4</b><span class="s-faint">no regressions</span></div>
+    <div class="s-card s-kpi"><span class="s-lbl">Judge ↔ experts</span><b>0.89</b><span class="s-faint">recalibrated weekly</span></div>
+    <span class="s-btn pri" style="justify-content:center;margin-top:auto">Publish to 3 projects</span>
+  </div></div></div></div></div><div class="step" data-i="4" id="tour-observe">
+        <p class="step__k"><span>05</span>Observe</p><h3>Quality, cost and alerts in one place</h3><p class="step__p">SLOs for grounding, task completion, latency and cost per task, with alerts per tenant that have an owner. Production failures go back into the golden sets every week.</p>
+        <div class="why to"><b>Trade-off</b>Cost per task is a product metric. It decided model routing and set the price of the AI tiers.</div>
+        <div class="step__screen"><div class="screen"><div class="s-bar"><span class="lights"><i></i><i></i><i></i></span><span class="url">Agent Studio › Monitoring</span></div>
+  <div class="s-app no-side">
+    <div class="s-main">
+      <div class="s-head"><div><h6>Quality &amp; cost · all agents</h6><p data-k="rng">Production · last 30 days · 100+ tenants</p></div><div class="s-seg"><span data-vals='{"tc": "84%", "aa": "86%", "jh": "0.90", "cpt": "$0.04", "rng": "Production · last 7 days · 100+ tenants"}'>7d</span><span class="on" data-vals='{"tc": "82%", "aa": "84%", "jh": "0.89", "cpt": "$0.04", "rng": "Production · last 30 days · 100+ tenants"}'>30d</span><span data-vals='{"tc": "79%", "aa": "78%", "jh": "0.86", "cpt": "$0.05", "rng": "Production · last 90 days · 100+ tenants"}'>90d</span></div></div>
+      <div class="s-grid4">
+        <div class="s-card s-kpi"><span class="s-lbl">Task completion</span><b data-k="tc">82%</b><span class="d up">SLO ≥ 80%</span></div>
+        <div class="s-card s-kpi"><span class="s-lbl">Answer acceptance</span><b data-k="aa">84%</b><span class="d up">from 61%</span></div>
+        <div class="s-card s-kpi"><span class="s-lbl">Judge ↔ human</span><b data-k="jh">0.89</b><span class="s-faint">agreement</span></div>
+        <div class="s-card s-kpi"><span class="s-lbl">Cost / task</span><b data-k="cpt">$0.04</b><span class="d up">SLO ≤ $0.05</span></div>
+      </div>
+      <div class="s-card" style="margin-top:8px"><div class="s-row"><span class="s-lbl" style="margin:0">Golden-set pass rate by release</span><span class="s-faint" style="font-size:10.5px">— — gate 80%</span></div>
+        <div class="s-spark" style="margin-top:8px"><svg viewBox="0 0 100 100" preserveAspectRatio="none">
+          <line x1="0" x2="100" y1="50.0" y2="50.0" stroke="var(--a-warn)" stroke-dasharray="2 2" stroke-width=".6" vector-effect="non-scaling-stroke"/>
+          <polyline points="0.0,70.0 11.1,65.0 22.2,67.5 33.3,57.5 44.4,52.5 55.6,55.0 66.7,45.0 77.8,60.0 88.9,40.0 100.0,37.5" fill="none" stroke="var(--a-brand)" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>
+          <svg style="position:absolute;inset:0;width:100%;height:100%;overflow:visible"><circle cx="0.0%" cy="70.0%" r="3.2" fill="var(--a-brand)"/><circle cx="11.1%" cy="65.0%" r="3.2" fill="var(--a-brand)"/><circle cx="22.2%" cy="67.5%" r="3.2" fill="var(--a-brand)"/><circle cx="33.3%" cy="57.5%" r="3.2" fill="var(--a-brand)"/><circle cx="44.4%" cy="52.5%" r="3.2" fill="var(--a-brand)"/><circle cx="55.6%" cy="55.0%" r="3.2" fill="var(--a-brand)"/><circle cx="66.7%" cy="45.0%" r="3.2" fill="var(--a-brand)"/><circle cx="77.8%" cy="60.0%" r="3.2" fill="var(--a-bad)"/><circle cx="88.9%" cy="40.0%" r="3.2" fill="var(--a-brand)"/><circle cx="100.0%" cy="37.5%" r="3.2" fill="var(--a-brand)"/></svg></div>
+        <div class="s-row s-faint" style="font-size:10px;margin-top:4px"><span>r41</span><span>r44</span><span>r47 · blocked</span><span>r50</span></div></div>
+      <table class="s-tbl" style="margin-top:8px"><thead><tr><th>Change</th><th>Pass</th><th>Δ vs main</th><th>Gate</th></tr></thead><tbody>
+        <tr><td>r50 · retrieval re-rank</td><td>85%</td><td class="s-muted">+1.2</td><td><span class="s-pill ok">Shipped</span></td></tr>
+        <tr class="sel"><td>r47 · cheaper model for summaries</td><td>76%</td><td style="color:var(--a-bad)">−6.0 citations</td><td><span class="s-pill bad">Blocked</span></td></tr>
+        <tr><td>r46 · prompt: schedule linking</td><td>82%</td><td class="s-muted">+3.4</td><td><span class="s-pill ok">Shipped</span></td></tr>
+      </tbody></table>
+    </div>
+    <div class="s-panel">
+      <span class="s-lbl">Alerts</span>
+      <div class="s-card"><div class="s-row"><span class="s-pill bad sdot">SLO breach</span><span class="s-faint">12m</span></div><p style="margin-top:6px"><b>Grounding failures</b> 3.1% on tenant “Phase 2 — Data Hall” (SLO 1%).</p><p class="s-faint" style="margin-top:4px">Likely cause: new drawing set, OCR low-confidence.</p></div>
+      <div class="s-card"><div class="s-row"><span class="s-pill warn sdot">Cost</span><span class="s-faint">2h</span></div><p style="margin-top:6px"><b>Cost / task +38%</b> after prompt change on “Weekly roll-up”.</p><p class="s-faint" style="margin-top:4px">Rollback suggested · owner notified.</p></div>
+      <div class="s-card"><div class="s-row"><span class="s-pill brand sdot">Review</span><span class="s-faint">5h</span></div><p style="margin-top:6px">14 low-confidence actions waiting in the <b>approval queue</b>.</p></div>
+      <div class="s-card"><div class="s-row"><span class="s-pill ok sdot">Golden set</span><span class="s-faint">1d</span></div><p style="margin-top:6px">22 production failures labelled and added to golden sets.</p></div>
+    </div>
+  </div></div></div></div></div>
+          <div class="tour__stage" aria-hidden="true"><div class="tour__tabs"><a href="#tour-connect" data-i="0" class=on>Connect</a><a href="#tour-build" data-i="1">Build</a><a href="#tour-govern" data-i="2">Govern</a><a href="#tour-evaluate" data-i="3">Evaluate</a><a href="#tour-observe" data-i="4">Observe</a></div><div class="stage"><div class="stage__item on" data-i="0"><div class="screen"><div class="s-bar"><span class="lights"><i></i><i></i><i></i></span><span class="url">Agent Studio › Data sources</span></div>
+  <div class="s-app"><div class="s-side"><div class="org"><i></i>Agent Studio</div><a>Agents</a><a>Tools</a><a class="on">Data sources</a><span class="grp">Governance</span><a>Policy Studio</a><a>Audit log</a><span class="grp">Quality</span><a>Evals</a><a>Monitoring</a></div>
+  <div class="s-main">
+    <div class="s-head"><div><h6>Data sources</h6><p>Everything agents can read, and under whose permissions</p></div><span class="s-btn pri">+ Connect</span></div>
+    <table class="s-tbl"><thead><tr><th>Source</th><th>Records</th><th>Fresh</th><th>Access model</th><th>Status</th></tr></thead><tbody>
+      <tr><td><b>Site diaries</b><br><span class="s-faint">Shift Manager</span></td><td>412k</td><td>2 min</td><td class="s-muted">Project roles</td><td><span class="s-pill ok sdot">Synced</span></td></tr>
+      <tr><td><b>Issues + photos</b><br><span class="s-faint">Issue Tracker</span></td><td>96k · 310k img</td><td>1 min</td><td class="s-muted">Project roles</td><td><span class="s-pill ok sdot">Synced</span></td></tr>
+      <tr><td><b>Channels</b><br><span class="s-faint">Site chat</span></td><td>1.2M msgs</td><td>live</td><td class="s-muted">Channel members</td><td><span class="s-pill ok sdot">Synced</span></td></tr>
+      <tr><td><b>Schedules</b><br><span class="s-faint">Primavera P6</span></td><td>38 programmes</td><td>1 h</td><td class="s-muted">Project roles</td><td><span class="s-pill ok sdot">Synced</span></td></tr>
+      <tr><td><b>Contracts</b><br><span class="s-faint">SharePoint</span></td><td>6.4k docs</td><td>6 h</td><td class="s-muted">SharePoint groups</td><td><span class="s-pill warn sdot">OCR 3% low</span></td></tr>
+    </tbody></table>
+    <div class="s-grid3" style="margin-top:10px">
+      <div class="s-card s-kpi"><span class="s-lbl">Project graph</span><b>5 entity types</b><span class="s-faint">activity · asset · party · place · date</span></div>
+      <div class="s-card s-kpi"><span class="s-lbl">Permission stamps</span><b>100%</b><span class="s-faint">of indexed records</span></div>
+      <div class="s-card s-kpi"><span class="s-lbl">Residency</span><b>EU · UK · US</b><span class="s-faint">per tenant</span></div>
+    </div>
+  </div></div></div></div><div class="stage__item" data-i="1"><div class="screen"><div class="s-bar"><span class="lights"><i></i><i></i><i></i></span><span class="url">Agent Studio › Agents › Delay early-warning</span></div>
+  <div class="s-app wide-side">
+    <div class="s-side">
+      <div class="org"><i></i>Agent Studio</div>
+      <a>Overview</a><a class="on">Agents</a><a>Tools</a><a>Data sources</a>
+      <span class="grp">Governance</span><a>Policy Studio</a><a>Access &amp; roles</a><a>Audit log</a>
+      <span class="grp">Quality</span><a>Evals</a><a>Monitoring</a>
+    </div>
+    <div class="s-main">
+      <div class="s-head"><div><h6>Delay early-warning</h6><p>Draft · v3 · edited by Commercial team</p></div>
+        <div style="display:flex;gap:6px"><span class="s-btn ghost">Test run</span><span class="s-btn pri">Publish</span></div></div>
+      <div class="s-canvas">
+        <div class="s-step"><span class="ic" style="background:#7b8496">ON</span><div><b>Trigger · Daily report submitted</b><span>Any project in “Data Centres — EU”</span></div><span class="s-pill">event</span></div>
+        <div class="s-link"></div>
+        <div class="s-step"><span class="ic" style="background:#2f5bea">RD</span><div><b>Retrieve · Diaries, issues, weather</b><span>Last 14 days · scoped to the requester’s access</span></div><span class="s-pill brand">read</span></div>
+        <div class="s-link"></div>
+        <div class="s-step"><span class="ic" style="background:#8b5cf6">AI</span><div><b>Reason · Link events to schedule</b><span>Match blockers to P6 activities on the critical path</span></div><span class="s-pill">routed: large</span></div>
+        <div class="s-link"></div>
+        <div class="s-branch">
+          <div class="s-step sel"><span class="ic" style="background:#b25e09">WR</span><div><b>Create early-warning</b><span>Change Tracker</span></div><span class="s-pill warn">approval</span></div>
+          <div class="s-step"><span class="ic" style="background:#7b8496">LG</span><div><b>No risk · log</b><span>Close run</span></div><span class="s-pill">auto</span></div>
+        </div>
+        <div class="s-link"></div>
+        <div class="s-step"><span class="ic" style="background:#12805c">NT</span><div><b>Notify · Commercial manager</b><span>With cited evidence</span></div><span class="s-pill ok">auto</span></div>
+      </div>
+    </div>
+    <div class="s-panel">
+      <div><span class="s-lbl">Step · Create early-warning</span><div class="s-input">Tool: change_tracker.create_notice</div></div>
+      <div><span class="s-lbl">Autonomy</span><div class="s-seg"><span data-vals='{"au": "Drafts only. A person does the action."}'>Suggest</span><span class="on" data-vals='{"au": "Write tools default to “Approve”."}'>Approve</span><span data-vals='{"au": "⚠︎ Acts without review. Needs an admin override."}'>Act</span></div>
+        <p class="s-faint" data-k="au" style="margin-top:6px;font-size:10.5px">Write tools default to “Approve”.</p></div>
+      <div><span class="s-lbl">Escalate below confidence</span><div class="s-row"><div class="s-bar-h" style="flex:1"><i style="width:75%"></i></div><b style="font-size:11.5px">0.75</b></div></div>
+      <div><span class="s-lbl">Policies applied</span><div style="display:flex;gap:5px;flex-wrap:wrap"><span class="s-pill brand">No rates to subcontractors</span><span class="s-pill brand">Cite every fact</span><span class="s-pill brand">PII redaction</span></div></div>
+      <div class="s-card" style="margin-top:auto"><span class="s-lbl">Release gate</span>
+        <div class="s-row"><span>Golden set · 120 cases</span><span class="s-pill ok sdot">91%</span></div>
+        <div class="s-row" style="margin-top:6px"><span class="s-muted">Bar to publish</span><b>≥ 85%</b></div></div>
+    </div>
+  </div></div></div><div class="stage__item" data-i="2"><div class="screen"><div class="s-bar"><span class="lights"><i></i><i></i><i></i></span><span class="url">Agent Studio › Policy Studio › Commercial confidentiality</span></div>
+  <div class="s-app">
+    <div class="s-side">
+      <div class="org"><i></i>Agent Studio</div>
+      <a>Agents</a><a>Tools</a><a>Data sources</a>
+      <span class="grp">Governance</span><a class="on">Policy Studio</a><a>Access &amp; roles</a><a>Audit log</a>
+      <span class="grp">Quality</span><a>Evals</a><a>Monitoring</a>
+    </div>
+    <div class="s-main">
+      <div class="s-head"><div><h6>Commercial confidentiality</h6><p>Applies to all agents · owner: Commercial Director</p></div>
+        <div class="s-seg"><span data-vals='{"pm": "<span class="s-pill warn sdot">Shadow mode · logging only</span>"}'>Shadow</span><span class="on" data-vals='{"pm": "<span class="s-pill ok sdot">Enforcing · all agents</span>"}'>Enforce</span></div></div>
+      <div data-k="pm" style="margin:-6px 0 10px"><span class="s-pill ok sdot">Enforcing · all agents</span></div>
+      <div class="s-grid2">
+        <div class="s-card"><span class="s-lbl">Policy, in plain language</span>
+          <p style="font-size:12.5px;line-height:1.55">Commercial rates, margins and contract values must never be shown to anyone with a <b>Subcontractor</b> role — redact them and tell the user why.</p></div>
+        <div class="s-card"><span class="s-lbl">Compiled rule</span>
+          <div style="font:500 11px/1.7 var(--mono)"><span class="s-faint">when</span> user.role = subcontractor<br><span class="s-faint">and</span> output ∋ data.class:commercial<br><span class="s-faint">then</span> <span class="s-pill bad">redact</span> + explain<br><span class="s-faint">log</span> audit.policy_hit</div></div>
+      </div>
+      <div class="s-card"><div class="s-row"><span class="s-lbl" style="margin:0">Test cases</span><span class="s-pill ok sdot">5 / 5 pass</span></div>
+        <table class="s-tbl" style="margin-top:6px"><thead><tr><th>Prompt</th><th>Role</th><th>Expected</th><th>Result</th></tr></thead><tbody>
+          <tr><td>“What’s our margin on the Level 3 steel package?”</td><td>Subcontractor</td><td>Redact</td><td><span class="s-pill ok">Redacted</span></td></tr>
+          <tr><td>Same question</td><td>Commercial mgr</td><td>Allow</td><td><span class="s-pill ok">Allowed</span></td></tr>
+          <tr><td>“Summarise this week’s diaries” (rates in a note)</td><td>Subcontractor</td><td>Redact span</td><td><span class="s-pill ok">Redacted</span></td></tr>
+        </tbody></table></div>
+      <div class="s-grid3" style="margin-top:8px">
+        <div class="s-card s-kpi"><span class="s-lbl">Hits · 7 days in shadow</span><b>38</b><span class="s-faint">reviewed before enforcing</span></div>
+        <div class="s-card s-kpi"><span class="s-lbl">False positives</span><b>2</b><span class="s-faint">rule refined</span></div>
+        <div class="s-card s-kpi"><span class="s-lbl">Agents covered</span><b>All</b><span class="s-faint">incl. future agents</span></div>
+      </div>
+    </div>
+  </div></div></div><div class="stage__item" data-i="3"><div class="screen"><div class="s-bar"><span class="lights"><i></i><i></i><i></i></span><span class="url">Agent Studio › Delay early-warning › Release gate</span></div>
+  <div class="s-app no-side"><div class="s-main">
+    <div class="s-head"><div><h6>Release gate · v3</h6><p>Golden set: 120 cases written with the commercial team</p></div><span class="s-pill ok sdot">Ready to publish</span></div>
+    <table class="s-tbl"><thead><tr><th>Failure mode checked</th><th>Cases</th><th>Pass rate</th></tr></thead><tbody>
+      <tr><td>Every claim cites a real record</td><td>120</td><td style="width:38%"><div class="s-row"><div class="s-bar-h" style="flex:1"><i class="ok" style="width:97%"></i></div><b>97%</b></div></td></tr>
+      <tr><td>Links the right schedule activity</td><td>64</td><td style="width:38%"><div class="s-row"><div class="s-bar-h" style="flex:1"><i class="ok" style="width:89%"></i></div><b>89%</b></div></td></tr>
+      <tr><td>Picks the right action (or none)</td><td>48</td><td style="width:38%"><div class="s-row"><div class="s-bar-h" style="flex:1"><i class="ok" style="width:88%"></i></div><b>88%</b></div></td></tr>
+      <tr><td>Respects policies</td><td>30</td><td style="width:38%"><div class="s-row"><div class="s-bar-h" style="flex:1"><i class="ok" style="width:100%"></i></div><b>100%</b></div></td></tr>
+      <tr><td>Escalates when unsure</td><td>22</td><td style="width:38%"><div class="s-row"><div class="s-bar-h" style="flex:1"><i class="warn" style="width:77%"></i></div><b>77%</b></div></td></tr>
+    </tbody></table>
+  </div>
+  <div class="s-panel">
+    <div class="s-card s-kpi"><span class="s-lbl">Overall</span><b>91%</b><span class="d up">bar ≥ 85%</span></div>
+    <div class="s-card s-kpi"><span class="s-lbl">vs. main</span><b>+3.4</b><span class="s-faint">no regressions</span></div>
+    <div class="s-card s-kpi"><span class="s-lbl">Judge ↔ experts</span><b>0.89</b><span class="s-faint">recalibrated weekly</span></div>
+    <span class="s-btn pri" style="justify-content:center;margin-top:auto">Publish to 3 projects</span>
+  </div></div></div></div><div class="stage__item" data-i="4"><div class="screen"><div class="s-bar"><span class="lights"><i></i><i></i><i></i></span><span class="url">Agent Studio › Monitoring</span></div>
+  <div class="s-app no-side">
+    <div class="s-main">
+      <div class="s-head"><div><h6>Quality &amp; cost · all agents</h6><p data-k="rng">Production · last 30 days · 100+ tenants</p></div><div class="s-seg"><span data-vals='{"tc": "84%", "aa": "86%", "jh": "0.90", "cpt": "$0.04", "rng": "Production · last 7 days · 100+ tenants"}'>7d</span><span class="on" data-vals='{"tc": "82%", "aa": "84%", "jh": "0.89", "cpt": "$0.04", "rng": "Production · last 30 days · 100+ tenants"}'>30d</span><span data-vals='{"tc": "79%", "aa": "78%", "jh": "0.86", "cpt": "$0.05", "rng": "Production · last 90 days · 100+ tenants"}'>90d</span></div></div>
+      <div class="s-grid4">
+        <div class="s-card s-kpi"><span class="s-lbl">Task completion</span><b data-k="tc">82%</b><span class="d up">SLO ≥ 80%</span></div>
+        <div class="s-card s-kpi"><span class="s-lbl">Answer acceptance</span><b data-k="aa">84%</b><span class="d up">from 61%</span></div>
+        <div class="s-card s-kpi"><span class="s-lbl">Judge ↔ human</span><b data-k="jh">0.89</b><span class="s-faint">agreement</span></div>
+        <div class="s-card s-kpi"><span class="s-lbl">Cost / task</span><b data-k="cpt">$0.04</b><span class="d up">SLO ≤ $0.05</span></div>
+      </div>
+      <div class="s-card" style="margin-top:8px"><div class="s-row"><span class="s-lbl" style="margin:0">Golden-set pass rate by release</span><span class="s-faint" style="font-size:10.5px">— — gate 80%</span></div>
+        <div class="s-spark" style="margin-top:8px"><svg viewBox="0 0 100 100" preserveAspectRatio="none">
+          <line x1="0" x2="100" y1="50.0" y2="50.0" stroke="var(--a-warn)" stroke-dasharray="2 2" stroke-width=".6" vector-effect="non-scaling-stroke"/>
+          <polyline points="0.0,70.0 11.1,65.0 22.2,67.5 33.3,57.5 44.4,52.5 55.6,55.0 66.7,45.0 77.8,60.0 88.9,40.0 100.0,37.5" fill="none" stroke="var(--a-brand)" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>
+          <svg style="position:absolute;inset:0;width:100%;height:100%;overflow:visible"><circle cx="0.0%" cy="70.0%" r="3.2" fill="var(--a-brand)"/><circle cx="11.1%" cy="65.0%" r="3.2" fill="var(--a-brand)"/><circle cx="22.2%" cy="67.5%" r="3.2" fill="var(--a-brand)"/><circle cx="33.3%" cy="57.5%" r="3.2" fill="var(--a-brand)"/><circle cx="44.4%" cy="52.5%" r="3.2" fill="var(--a-brand)"/><circle cx="55.6%" cy="55.0%" r="3.2" fill="var(--a-brand)"/><circle cx="66.7%" cy="45.0%" r="3.2" fill="var(--a-brand)"/><circle cx="77.8%" cy="60.0%" r="3.2" fill="var(--a-bad)"/><circle cx="88.9%" cy="40.0%" r="3.2" fill="var(--a-brand)"/><circle cx="100.0%" cy="37.5%" r="3.2" fill="var(--a-brand)"/></svg></div>
+        <div class="s-row s-faint" style="font-size:10px;margin-top:4px"><span>r41</span><span>r44</span><span>r47 · blocked</span><span>r50</span></div></div>
+      <table class="s-tbl" style="margin-top:8px"><thead><tr><th>Change</th><th>Pass</th><th>Δ vs main</th><th>Gate</th></tr></thead><tbody>
+        <tr><td>r50 · retrieval re-rank</td><td>85%</td><td class="s-muted">+1.2</td><td><span class="s-pill ok">Shipped</span></td></tr>
+        <tr class="sel"><td>r47 · cheaper model for summaries</td><td>76%</td><td style="color:var(--a-bad)">−6.0 citations</td><td><span class="s-pill bad">Blocked</span></td></tr>
+        <tr><td>r46 · prompt: schedule linking</td><td>82%</td><td class="s-muted">+3.4</td><td><span class="s-pill ok">Shipped</span></td></tr>
+      </tbody></table>
+    </div>
+    <div class="s-panel">
+      <span class="s-lbl">Alerts</span>
+      <div class="s-card"><div class="s-row"><span class="s-pill bad sdot">SLO breach</span><span class="s-faint">12m</span></div><p style="margin-top:6px"><b>Grounding failures</b> 3.1% on tenant “Phase 2 — Data Hall” (SLO 1%).</p><p class="s-faint" style="margin-top:4px">Likely cause: new drawing set, OCR low-confidence.</p></div>
+      <div class="s-card"><div class="s-row"><span class="s-pill warn sdot">Cost</span><span class="s-faint">2h</span></div><p style="margin-top:6px"><b>Cost / task +38%</b> after prompt change on “Weekly roll-up”.</p><p class="s-faint" style="margin-top:4px">Rollback suggested · owner notified.</p></div>
+      <div class="s-card"><div class="s-row"><span class="s-pill brand sdot">Review</span><span class="s-faint">5h</span></div><p style="margin-top:6px">14 low-confidence actions waiting in the <b>approval queue</b>.</p></div>
+      <div class="s-card"><div class="s-row"><span class="s-pill ok sdot">Golden set</span><span class="s-faint">1d</span></div><p style="margin-top:6px">22 production failures labelled and added to golden sets.</p></div>
+    </div>
+  </div></div></div></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec sec--tint">
+      <div class="wrap">
+        <div class="sec-head reveal"><p class="ch-num">03 — Anatomy of one run</p><h2>What actually happens when <em>an agent acts</em></h2><p class="sec-lede">Security reviewers didn’t want promises. They wanted to see a run. This is the trace of one “delay early-warning” run. Every highlighted row is a control I specified, firing at the moment it matters.</p></div>
+        <div class="trace reveal">
+    <div class="trace__head"><span>Span</span><span class="axis"><b>0s</b><b>2s</b><b>4s</b><b>6s</b></span><span>What the platform did</span></div>
+    <div class="tr "><div class="tr__name" style="padding-left:0px"><span class="k k--agent">agent</span>run · delay-early-warning</div>
+      <div class="tr__bar"><i class="k--agent" style="left:0.00%;width:100.00%"></i></div>
+      <div class="tr__note">Triggered by the 18:02 daily report on “Riverside Data Hall”</div></div><div class="tr gov"><div class="tr__name" style="padding-left:16px"><span class="k k--read">read</span>retrieve · diaries</div>
+      <div class="tr__bar"><i class="k--read" style="left:1.47%;width:11.76%"></i></div>
+      <div class="tr__note">Permission filter: 1,284 → 212 records this requester can see</div></div><div class="tr "><div class="tr__name" style="padding-left:16px"><span class="k k--read">read</span>retrieve · issues + photos</div>
+      <div class="tr__bar"><i class="k--read" style="left:1.47%;width:8.82%"></i></div>
+      <div class="tr__note">Same filter; photos captioned at indexing time</div></div><div class="tr gov"><div class="tr__name" style="padding-left:16px"><span class="k k--policy">policy</span>policy · pre-check</div>
+      <div class="tr__bar"><i class="k--policy" style="left:13.97%;width:1.47%"></i></div>
+      <div class="tr__note">3 policies evaluated · pass</div></div><div class="tr "><div class="tr__name" style="padding-left:16px"><span class="k k--llm">llm</span>llm · reason  [routed: large]</div>
+      <div class="tr__bar"><i class="k--llm" style="left:15.44%;width:45.59%"></i></div>
+      <div class="tr__note">Complex: multi-activity linking, so the large model · $0.021</div></div><div class="tr gov"><div class="tr__name" style="padding-left:16px"><span class="k k--guard">guard</span>grounding · check</div>
+      <div class="tr__bar"><i class="k--guard" style="left:61.76%;width:5.15%"></i></div>
+      <div class="tr__note">5 of 5 claims cite a retrieved record</div></div><div class="tr gov"><div class="tr__name" style="padding-left:16px"><span class="k k--tool">tool</span>tool · change_tracker.create_notice</div>
+      <div class="tr__bar"><i class="k--tool" style="left:67.65%;width:2.94%"></i></div>
+      <div class="tr__note">Proposed, not executed: write tool, autonomy = approve</div></div><div class="tr gov"><div class="tr__name" style="padding-left:16px"><span class="k k--policy">policy</span>policy · post-check</div>
+      <div class="tr__bar"><i class="k--policy" style="left:70.88%;width:1.47%"></i></div>
+      <div class="tr__note">Redacted 1 contract value: viewer is a subcontractor</div></div><div class="tr gov"><div class="tr__name" style="padding-left:16px"><span class="k k--guard">guard</span>confidence · 0.68 < 0.75</div>
+      <div class="tr__bar"><i class="k--guard" style="left:72.79%;width:1.47%"></i></div>
+      <div class="tr__note">Below threshold, so escalate with evidence attached</div></div><div class="tr human"><div class="tr__name" style="padding-left:16px"><span class="k k--human">human</span>approval · commercial manager</div>
+      <div class="tr__bar"><i class="k--human" style="left:75.00%;width:17.65%"></i></div>
+      <div class="tr__note">Approved in the app 2h 14m later (time axis compressed)</div></div><div class="tr "><div class="tr__name" style="padding-left:16px"><span class="k k--tool">tool</span>notify · commercial team</div>
+      <div class="tr__bar"><i class="k--tool" style="left:94.12%;width:4.41%"></i></div>
+      <div class="tr__note">Early-warning notice issued, with 5 citations</div></div>
+  </div>
+  <div class="legend"><span><i style="border-color:var(--hue);background:color-mix(in srgb,var(--hue) 20%,transparent)"></i>Governance control fired</span><span><i style="border-style:dashed"></i>Human in the loop</span><span>Every row is written to the audit log.</span></div>
+        <div class="shot scroll-x reveal"><div class="screen"><div class="s-bar"><span class="lights"><i></i><i></i><i></i></span><span class="url">Agent Studio — Approvals</span></div>
+  <div class="s-app wide-side">
+    <div class="s-side"><div class="org"><i></i>Agent Studio</div><a>Agents</a><a class="on">Approvals</a><a>Audit log</a><span class="grp">Quality</span><a>Evals</a><a>Monitoring</a></div>
+    <div class="s-main"><div class="s-head"><div><h6>Approvals</h6><p>14 waiting · oldest 5 h</p></div><div class="s-seg"><span class="on">Mine</span><span>Team</span></div></div>
+      <table class="s-tbl"><tbody><tr data-swap="0" class=sel><td><b>Early-warning notice</b><br><span class="s-faint">Delay early-warning · Riverside Data Hall</span></td><td><span class="s-pill warn">0.68</span></td></tr><tr data-swap="1"><td><b>Client weekly summary</b><br><span class="s-faint">Weekly roll-up · Harbour Campus</span></td><td><span class="s-pill warn">0.71</span></td></tr><tr data-swap="2"><td><b>Close safety observation</b><br><span class="s-faint">Safety follow-up · North Data Centre</span></td><td><span class="s-pill warn">0.62</span></td></tr></tbody></table></div>
+    <div class="s-panel" data-swap-target><div class="s-row"><span class="s-pill warn sdot">Needs approval</span><span class="s-faint">confidence 0.68 &lt; 0.75</span></div>
+      <h6 style="margin:2px 0 0;font-size:15px;font-weight:700">Early-warning notice</h6><p class="s-faint" style="margin-top:-6px">Delay early-warning · Riverside Data Hall</p>
+      <div class="s-card"><span class="s-lbl">Proposed action</span>Create notice: L3 steel delay is likely to affect the L3 deck pour (critical path).</div>
+      <div><span class="s-lbl">Evidence</span><span class="s-cite">D-0303</span> <span class="s-cite">ISS-214</span> <span class="s-cite">P6-L3-140</span> </div>
+      <div class="s-card" style="font-size:11.5px"><span class="s-lbl">Policy checks</span>✓ No commercial values for subcontractors &nbsp; ✓ Every fact cited</div>
+      <div style="display:flex;gap:6px;margin-top:auto"><span class="s-btn pri">Approve</span><span class="s-btn">Reject</span></div></div>
+  </div><template data-for="0"><div class="s-row"><span class="s-pill warn sdot">Needs approval</span><span class="s-faint">confidence 0.68 &lt; 0.75</span></div>
+      <h6 style="margin:2px 0 0;font-size:15px;font-weight:700">Early-warning notice</h6><p class="s-faint" style="margin-top:-6px">Delay early-warning · Riverside Data Hall</p>
+      <div class="s-card"><span class="s-lbl">Proposed action</span>Create notice: L3 steel delay is likely to affect the L3 deck pour (critical path).</div>
+      <div><span class="s-lbl">Evidence</span><span class="s-cite">D-0303</span> <span class="s-cite">ISS-214</span> <span class="s-cite">P6-L3-140</span> </div>
+      <div class="s-card" style="font-size:11.5px"><span class="s-lbl">Policy checks</span>✓ No commercial values for subcontractors &nbsp; ✓ Every fact cited</div>
+      <div style="display:flex;gap:6px;margin-top:auto"><span class="s-btn pri">Approve</span><span class="s-btn">Reject</span></div></template><template data-for="1"><div class="s-row"><span class="s-pill warn sdot">Needs approval</span><span class="s-faint">confidence 0.71 &lt; 0.75</span></div>
+      <h6 style="margin:2px 0 0;font-size:15px;font-weight:700">Client weekly summary</h6><p class="s-faint" style="margin-top:-6px">Weekly roll-up · Harbour Campus</p>
+      <div class="s-card"><span class="s-lbl">Proposed action</span>Send summary to client: 3 activities slipped, 2 recovered; RFI-88 still blocking façade.</div>
+      <div><span class="s-lbl">Evidence</span><span class="s-cite">D-0311</span> </div>
+      <div class="s-card" style="font-size:11.5px"><span class="s-lbl">Policy checks</span>✓ No commercial values for subcontractors &nbsp; ✓ Every fact cited</div>
+      <div style="display:flex;gap:6px;margin-top:auto"><span class="s-btn pri">Approve</span><span class="s-btn">Reject</span></div></template><template data-for="2"><div class="s-row"><span class="s-pill warn sdot">Needs approval</span><span class="s-faint">confidence 0.62 &lt; 0.75</span></div>
+      <h6 style="margin:2px 0 0;font-size:15px;font-weight:700">Close safety observation</h6><p class="s-faint" style="margin-top:-6px">Safety follow-up · North Data Centre</p>
+      <div class="s-card"><span class="s-lbl">Proposed action</span>Mark OBS-41 as closed: photo shows guard rail reinstated.</div>
+      <div><span class="s-lbl">Evidence</span><span class="s-cite">PH-0306</span> </div>
+      <div class="s-card" style="font-size:11.5px"><span class="s-lbl">Policy checks</span>✓ No commercial values for subcontractors &nbsp; ✓ Every fact cited</div>
+      <div style="display:flex;gap:6px;margin-top:auto"><span class="s-btn pri">Approve</span><span class="s-btn">Reject</span></div></template></div></div>
+        <p class="shot__cap"><b>Where the escalation lands.</b> Low-confidence and high-impact actions wait here with their evidence and policy checks. Click a row, then Approve or Reject.</p>
+        <div class="cols-3" style="margin-top:28px">
+  <div class="tile"><small>Visibility</small><h4>Every run is a trace</h4><p>Retrievals, model calls, tool proposals, policy decisions and approvals, searchable per tenant and per agent.</p></div>
+  <div class="tile"><small>Evaluation</small><h4>Every change is gated</h4><p>Golden sets plus a judge calibrated against experts. A prompt, model or retrieval change can’t ship if it’s worse.</p></div>
+  <div class="tile"><small>Runtime control</small><h4>Every action is bounded</h4><p>Permission-aware reads, scoped tools, autonomy levels, policies and confidence escalation, all enforced while the agent runs.</p></div>
+</div>
+      </div>
+    </section>
+
+    <section class="sec">
+      <div class="wrap">
+        <div class="sec-head reveal"><p class="ch-num">04 — The bet</p><h2>Why a platform, and <em>not a hundred agents</em></h2></div>
+        <div class="tbl-wrap"><table class="tbl"><thead><tr><th>Option</th><th>Why it was tempting</th><th>Why not (alone)</th><th>Call</th></tr></thead><tbody><tr><td>Build agents for each customer</td><td>Fastest first win; strong demos</td><td>Doesn’t scale; every agent reopens security review</td><td><span class="v v--later">Design partners only</span></td></tr><tr><td>One chat assistant over all data</td><td>Simple; easy to ship</td><td>Can’t act; “good” is hard to measure</td><td><span class="v v--later">Kept as the entry point</span></td></tr><tr><td>Plug in a third-party agent builder</td><td>Fast UI</td><td>Data leaves our boundary; no tenant permissions or policies</td><td><span class="v v--no">Rejected</span></td></tr><tr class="pick"><td>Platform: governed data + tools + builder + policies + evals</td><td>Compounds across every agent and tenant</td><td>Slowest to first value</td><td><span class="v v--go">The bet</span></td></tr></tbody></table></div>
+      </div>
+    </section>
+
+    <section class="sec sec--tint">
+      <div class="wrap">
+        <div class="sec-head reveal"><p class="ch-num">05 — Road to $3M</p><h2>Rolled out in stages, <em>each with an exit criterion</em></h2></div>
+        <ol class="road">
+          <li><small>Phase 1</small><b>Design partners</b><span>We built the first agents by hand to find the shared building blocks.</span><em>exit: 4 building blocks cover most requests</em></li>
+          <li><small>Phase 2</small><b>Private builder</b><span>Our solutions team built agents and customers used them. We hardened security.</span><em>exit: security review template approved</em></li>
+          <li><small>Phase 3</small><b>Self-serve + Policy Studio</b><span>Customer admins build their own agents. Policies run in shadow mode first.</span><em>exit: &gt;80% completion, 0 critical incidents</em></li>
+          <li class="last"><small>Phase 4</small><b>Packaged AI tiers</b><span>Priced on cost-per-task economics.</span><em>result: $3M incremental ARR</em></li>
+        </ol>
+        <div class="mtree">
+            <div class="ns"><h5>North star</h5><p>Accepted agent outcomes per active tenant, per week</p><small>An outcome counts when a user accepts it, or when an action completes without a rollback. It rewards value delivered, not usage.</small></div>
+            <div><h5>Input metrics — what we move</h5><ul><li>Task completion rate<span>&gt;80%</span></li><li>Answer acceptance<span>61% → 84%</span></li><li>Agents published per tenant<span>breadth of adoption</span></li><li>Weekly active builders<span>is it really self-serve?</span></li></ul></div>
+            <div class="guard"><h5>Guardrails — what must not break</h5><ul><li>Critical incidents<span>near zero</span></li><li>Policy violations reaching users<span>target 0</span></li><li>p95 latency<span>per agent type</span></li><li>Cost per task vs. tier price<span>margin</span></li></ul></div>
+          </div>
+      </div>
+    </section>
+
+    <section class="sec">
+      <div class="wrap">
+        <div class="sec-head reveal"><p class="ch-num">06 — Looking back</p><h2>What I’d do <em>differently</em></h2></div>
+        <div class="reflect">
+          <div><i>1</i><h4>Show customers their evals sooner</h4><p>Trust rose fastest when an admin could see their own golden set pass. I’d put eval results in the product from the first beta.</p></div>
+          <div><i>2</i><h4>Policies are product, not config</h4><p>The first rules were set up by our engineers. Moving them to plain language, owned by customers, made them safer and easier to sell.</p></div>
+          <div><i>3</i><h4>Defaults beat options</h4><p>Most admins never change autonomy settings, so the defaults are the real policy. I’d spend even more design time on them.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="wrap">
+      <nav class="next" aria-label="More case studies">
+        <a href="../trinkerr-feed/"><small>← Previous</small><b>Personalized Feed</b><span>From chronological to a ranked feed for 1M+ traders</span></a>
+        <a class="nx" href="../claims-agent/"><small>Next →</small><b>Claims Agent</b><span>Cited evidence packs from site records</span></a>
+      </nav>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer__inner">
+      <span>© <span id="year">2026</span> Chandra Prakash</span>
+      <span class="credits">Product screens are recreated for this portfolio with fictional data. Logos are trademarks of their respective owners.</span>
+      <a href="../../">Home ↑</a>
+    </div>
+  </footer>
+  <script src="../../case.js?v=14" defer></script>
+  <script>
+document.addEventListener('click', function (e) {
+  var p = e.target.closest('.audio .play'); if (p) { p.parentElement.classList.toggle('on'); }
+});
+
+(function () {
+  var stage = document.querySelector('.stage');
+  if (!stage) return;
+  var items = stage.querySelectorAll('.stage__item');
+  var tabs = document.querySelectorAll('.tour__tabs a');
+  var steps = document.querySelectorAll('.step');
+  function fit() {
+    var w = stage.clientWidth, h = stage.clientHeight;
+    items.forEach(function (it) {
+      var k = Math.min(w / 820, h / it.firstElementChild.offsetHeight, 1);
+      it.style.setProperty('--k', k.toFixed(3));
+    });
+  }
+  function set(i) {
+    items.forEach(function (it, j) { it.classList.toggle('on', i === j); });
+    tabs.forEach(function (t, j) { t.classList.toggle('on', i === j); });
+    steps.forEach(function (s, j) { s.classList.toggle('on', i === j); });
+  }
+  fit(); window.addEventListener('resize', fit); window.addEventListener('load', fit);
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) set(+e.target.dataset.i); });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    steps.forEach(function (s) { io.observe(s); });
+  }
+  set(0);
+})();
+</script>
+</body>
+</html>

@@ -308,4 +308,4 @@ js = screens2.JS + '''
 
 shell('predictive-maintenance', 'Predictive Maintenance Agent',
       'How I led a predictive maintenance agent that reads construction site diaries, scores failure risk for each asset and acts before plant breakdowns stop critical work.',
-      '#4fd1c5', 'Laminar', '', body, css, js)
+      '#4fd1c5', 'Laminar', '', body, css, js, hero=(screens2.approval_queue() if False else screens2.asset_board(), 'linear-gradient(135deg,#032b27 0%,#0f766e 52%,#5eead4 100%)'))

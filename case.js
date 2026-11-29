@@ -8,12 +8,8 @@
   localStorage.removeItem('theme');
 
   /* Nav + mobile menu */
-  var nav = document.getElementById('nav');
-  var menuBtn = document.getElementById('menuBtn');
-  var links = document.getElementById('navLinks');
   var bar = document.querySelector('.progress span');
   function onScroll() {
-    nav.classList.toggle('is-scrolled', window.scrollY > 12);
     if (bar) {
       var h = document.documentElement.scrollHeight - window.innerHeight;
       bar.style.width = (h > 0 ? Math.min(window.scrollY / h, 1) * 100 : 0) + '%';
@@ -21,16 +17,23 @@
   }
   onScroll();
   window.addEventListener('scroll', onScroll, { passive: true });
-  function setMenu(open) {
-    menuBtn.setAttribute('aria-expanded', String(open));
-    menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
-    links.classList.toggle('is-open', open);
-    nav.classList.toggle('menu-open', open);
+
+  /* Section navigation (left rail), built from the page's own section headings */
+  var rail = document.getElementById('secnav');
+  if (rail) {
+    var heads = Array.prototype.slice.call(document.querySelectorAll('[data-toc]'));
+    rail.innerHTML = heads.map(function (h, i) {
+      if (!h.id) h.id = 's' + (i + 1);
+      return '<a href="#' + h.id + '">' + h.getAttribute('data-toc') + '</a>';
+    }).join('');
+    var ra = Array.prototype.slice.call(rail.querySelectorAll('a'));
+    if ('IntersectionObserver' in window) {
+      var ro = new IntersectionObserver(function (es) {
+        es.forEach(function (en) { if (en.isIntersecting) ra.forEach(function (a) { a.classList.toggle('on', a.getAttribute('href') === '#' + en.target.id); }); });
+      }, { rootMargin: '-35% 0px -60% 0px' });
+      heads.forEach(function (h) { ro.observe(h); });
+    }
   }
-  menuBtn.addEventListener('click', function () { setMenu(menuBtn.getAttribute('aria-expanded') !== 'true'); });
-  links.addEventListener('click', function (e) { if (e.target.closest('a')) setMenu(false); });
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setMenu(false); });
-  document.addEventListener('click', function (e) { if (!nav.contains(e.target)) setMenu(false); });
 
   /* Reveal */
   var reveals = document.querySelectorAll('.reveal');

@@ -44,7 +44,6 @@ body = f'''
           {meta_line([('Role', 'Technical PM · feed &amp; creators'), ('Company', 'Trinkerr · Accel-backed, Series A'), ('Worked with', 'Data science, engineering, design, compliance')])}
           <div class="big-nums"><div><b>+15%</b><span>DAU session duration</span></div><div><b>+12%</b><span>retention</span></div><div><b>+31%</b><span>creator participation</span></div><div><b>+22%</b><span>engagement</span></div></div>
         </div>
-        <div class="f-hero__phone">{feed_phone}</div>
       </div>
     </header>
 
@@ -142,7 +141,7 @@ body = f'''
 
 css = screens2.CSS + '''
 .f-hero { padding-top: clamp(40px, 6vw, 80px); }
-.f-hero__grid { display: grid; grid-template-columns: minmax(0, 1.4fr) auto; gap: 50px; align-items: center; }
+.f-hero__grid { display: block; }
 .f-hero__phone { transform: rotate(3deg); }
 .h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(40px, 6vw, 80px); line-height: 1; letter-spacing: -0.035em; max-width: 15ch; }
 .h1 em { font-style: italic; color: var(--hue); }
@@ -311,4 +310,4 @@ js = screens2.JS + '''
 
 shell('trinkerr-feed', 'Personalized Feed',
       'How I moved Trinkerr, a social network for 1M+ traders, from a chronological to a personalized feed: +15% session duration, +12% retention, +31% creator participation.',
-      '#ffb347', 'Trinkerr', '', body, css, js)
+      '#ffb347', 'Trinkerr', '', body, css, js, hero=('<div class="phone-pair">' + feed_phone + screens2.creator_phone() + '</div>', 'linear-gradient(135deg,#3b1206 0%,#d97706 55%,#fcd34d 100%)'))

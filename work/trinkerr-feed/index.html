@@ -15,10 +15,11 @@
   <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../../styles.css?v=14">
-  <link rel="stylesheet" href="../../case.css?v=14">
-  <link rel="stylesheet" href="../../cs2.css?v=14">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../styles.css?v=31">
+  <link rel="stylesheet" href="../../case.css?v=31">
+  <link rel="stylesheet" href="../../cs2.css?v=31">
+  <link rel="stylesheet" href="../../cs3.css?v=31">
   <style>
 .vi .s-tbl td { padding: 11px 14px; }
 .vi .mic { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--a-brand-soft); font-size: 13px; }
@@ -82,7 +83,7 @@
 @media (max-width: 900px) { .side-by { grid-template-columns: 1fr; } .side-by .phone { justify-self: center; } }
 
 .f-hero { padding-top: clamp(40px, 6vw, 80px); }
-.f-hero__grid { display: grid; grid-template-columns: minmax(0, 1.4fr) auto; gap: 50px; align-items: center; }
+.f-hero__grid { display: block; }
 .f-hero__phone { transform: rotate(3deg); }
 .h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(40px, 6vw, 80px); line-height: 1; letter-spacing: -0.035em; max-width: 15ch; }
 .h1 em { font-style: italic; color: var(--hue); }
@@ -183,30 +184,15 @@
 }
 </style>
 </head>
-<body class="" style="--hue:#ffb347">
+<body class="" style="--hue:#a78bfa">
   <a class="skip" href="#main">Skip to content</a>
   <div class="progress" aria-hidden="true"><span></span></div>
-  <header class="nav" id="nav">
-    <div class="nav__inner">
-      <a class="brand" href="../../" aria-label="Chandra Prakash, home">
-        <span class="brand__mark"><img src="../../img/avatar.webp" width="80" height="80" alt=""></span>
-        <span class="brand__name">Chandra Prakash</span>
-      </a>
-      <nav class="nav__links" id="navLinks" aria-label="Primary">
-        <a href="../../#cases" class="is-current">Case studies</a>
-        <a href="../../#work">Projects</a>
-        <a href="../../#experience">Experience</a>
-        <a href="../../#contact">Contact</a>
-      </nav>
-      <div class="nav__actions">
-        <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks"><span></span><span></span></button>
-      </div>
-    </div>
-  </header>
+  <nav class="topbar" aria-label="Breadcrumb"><a href="../../#work">← Work</a><span aria-hidden="true">/</span><b>Personalized Feed</b><a class="topbar__hello" href="mailto:e2chndr@gmail.com">Say hello</a></nav>
+  <nav class="secnav" id="secnav" aria-label="On this page"></nav>
 
   <main id="main" class="cs">
 
-    <header class="sec f-hero">
+    <header data-toc="Overview" class="sec f-hero">
       <div class="wrap f-hero__grid">
         <div>
           <p class="crumbs"><a href="../../#cases">Case studies</a><span>/</span><img src="../../img/logos/trinkerr-dark.svg" alt="" width="22" height="22"><span>Trinkerr · Fintech, Series A</span></p>
@@ -215,7 +201,9 @@
           <dl class="meta-line"><div><dt>Role</dt><dd>Technical PM · feed &amp; creators</dd></div><div><dt>Company</dt><dd>Trinkerr · Accel-backed, Series A</dd></div><div><dt>Worked with</dt><dd>Data science, engineering, design, compliance</dd></div></dl>
           <div class="big-nums"><div><b>+15%</b><span>DAU session duration</span></div><div><b>+12%</b><span>retention</span></div><div><b>+31%</b><span>creator participation</span></div><div><b>+22%</b><span>engagement</span></div></div>
         </div>
-        <div class="f-hero__phone"><div class="phone"><div class="screen"><div class="p-status"><span>9:41</span><span class="isl"></span><span>●●●</span></div>
+      </div>
+    </header>
+    <div class="wrap hero-shot reveal"><div class="cover-art" style="background:linear-gradient(135deg,#3b1206 0%,#d97706 55%,#fcd34d 100%)"><div class="cover-in"><div class="phone-pair"><div class="phone"><div class="screen"><div class="p-status"><span>9:41</span><span class="isl"></span><span>●●●</span></div>
   <div class="p-body">
     <div class="s-row"><span class="p-title">For you</span><span class="s-pill sdot ok">Market open</span></div>
     <div class="p-tabs"><span class="on">For you</span><span>Following</span><span>Watchlist</span></div>
@@ -225,13 +213,19 @@
     <div class="p-post"><div class="who"><span class="s-avatar" style="background:#12805c">RS</span> Riya S. <span>· 12m</span></div>
       <p>Q3 results recap for IT majors: margins better than expected; guidance cautious.</p>
       <span class="why">Similar traders read this</span><div class="acts"><span>💬 19</span><span>↻ 8</span><span>♡ 140</span></div></div>
-  </div></div></div></div>
-      </div>
-    </header>
+  </div></div></div><div class="phone"><div class="screen"><div class="p-status"><span>9:41</span><span class="isl"></span><span>●●●</span></div>
+  <div class="p-body">
+    <div class="s-row"><span class="p-title">Insights</span><span class="s-avatar" style="background:#2f5bea;width:28px;height:28px">AK</span></div>
+    <div class="p-tabs"><span class="on" data-vals='{"rep": "4.6", "sv": "312", "rp": "48", "fl": "+126", "rch": "18.4k", "bars": "<i style=\"height:30%\"></i><i style=\"height:45%\"></i><i style=\"height:38%\"></i><i style=\"height:60%\"></i><i style=\"height:72%\"></i><i style=\"height:55%\"></i><i style=\"height:88%\"></i>"}'>Week</span><span data-vals='{"rep": "4.5", "sv": "1,204", "rp": "211", "fl": "+540", "rch": "71k", "bars": "<i style=\"height:40%\"></i><i style=\"height:52%\"></i><i style=\"height:48%\"></i><i style=\"height:66%\"></i><i style=\"height:58%\"></i><i style=\"height:74%\"></i><i style=\"height:80%\"></i>"}'>Month</span></div>
+    <div class="rep"><div class="ring"><b data-k="rep">4.6</b><small>reputation</small></div><div class="rep-t"><b>Top analyst</b><span>Earned from saves and discussion, not likes</span></div></div>
+    <div class="s-grid2"><div class="s-card s-kpi"><span class="s-lbl">Saves</span><b data-k="sv">312</b></div><div class="s-card s-kpi"><span class="s-lbl">Replies</span><b data-k="rp">48</b></div></div>
+    <div class="s-card"><div class="s-row"><span class="s-lbl" style="margin:0">Reach from the ranked feed</span><b data-k="rch" style="font-size:13px">18.4k</b></div><div class="cbars" data-k="bars"><i style="height:30%"></i><i style="height:45%"></i><i style="height:38%"></i><i style="height:60%"></i><i style="height:72%"></i><i style="height:55%"></i><i style="height:88%"></i></div></div>
+    <div class="s-card" style="font-size:11.5px"><b>Followers</b> <span data-k="fl">+126</span> · <span class="s-faint">analysis threads drive 71%</span></div>
+  </div></div></div></div></div></div></div>
 
     <section class="sec sec--tint">
       <div class="wrap">
-        <div class="sec-head reveal"><p class="ch-num">01 — Before the feed</p><h2>First the network, <em>then the ranking problem</em></h2></div>
+        <div class="sec-head reveal" data-toc="Before the feed"><p class="ch-num">01 — Before the feed</p><h2>First the network, <em>then the ranking problem</em></h2></div>
         <div class="pre">
           <div><b>100+</b><span>customer interviews, plus competitive and regulatory research, to shape the product</span></div>
           <div><b>Beta</b><span>to check product-market fit before full rollout</span></div>
@@ -246,7 +240,7 @@
 
     <section class="sec" id="lab">
       <div class="wrap">
-        <div class="sec-head reveal"><p class="ch-num">02 — Ranking lab</p><h2>Try ranking <em>Priya’s</em> feed</h2><p class="sec-lede">Six posts are waiting. Switch between three ranking strategies, then move the weights yourself. Watch what rises: it’s the debate we had, in sixty seconds.</p></div>
+        <div class="sec-head reveal" data-toc="Ranking lab"><p class="ch-num">02 — Ranking lab</p><h2>Try ranking <em>Priya’s</em> feed</h2><p class="sec-lede">Six posts are waiting. Switch between three ranking strategies, then move the weights yourself. Watch what rises: it’s the debate we had, in sixty seconds.</p></div>
         <div class="lab">
           <aside class="persona">
             <div class="pa"><span class="av">P</span><div><b>Priya</b><small>Swing trader · 2 years on Trinkerr</small></div></div>
@@ -276,7 +270,7 @@
 
     <section class="sec sec--tint">
       <div class="wrap">
-        <div class="sec-head reveal"><p class="ch-num">03 — System card</p><h2>How the feed is assembled</h2><p class="sec-lede">Explained the way ranking teams explain their feeds to users: stages, signals and what each stage is for.</p></div>
+        <div class="sec-head reveal" data-toc="System card"><p class="ch-num">03 — System card</p><h2>How the feed is assembled</h2><p class="sec-lede">Explained the way ranking teams explain their feeds to users: stages, signals and what each stage is for.</p></div>
         <div class="stages"><div class="scs"><span>1</span><b>Candidates</b><p>Followed creators, watchlist tickers, similar traders, trending in market hours.</p></div><div class="scs"><span>2</span><b>Filters</b><p>Spam, blocked users, and the unverified-tip policy: some posts are never eligible for a boost.</p></div><div class="scs"><span>3</span><b>Score</b><p>Weighted meaningful engagement + reputation + watchlist match + freshness − hide/report.</p></div><div class="scs"><span>4</span><b>Re-rank</b><p>Diversity per creator and ticker, so one account can’t take over the feed.</p></div><div class="scs"><span>5</span><b>Explain</b><p>Every post carries its reason and a one-tap “show less”.</p></div></div>
         <div class="signals">
           <div><h5 class="pos">Counts for</h5><ul><li>Saves</li><li>Replies and threads</li><li>Long reading time</li><li>New follows from a post</li><li>Watchlist ticker match</li></ul></div>
@@ -288,7 +282,7 @@
 
     <section class="sec">
       <div class="wrap">
-        <div class="sec-head reveal"><p class="ch-num">04 — The creator side</p><h2>Give creators a reason to post <em>quality</em></h2></div>
+        <div class="sec-head reveal" data-toc="The creator side"><p class="ch-num">04 — The creator side</p><h2>Give creators a reason to post <em>quality</em></h2></div>
         <div class="side-by reveal"><div class="phone"><div class="screen"><div class="p-status"><span>9:41</span><span class="isl"></span><span>●●●</span></div>
   <div class="p-body">
     <div class="s-row"><span class="p-title">Insights</span><span class="s-avatar" style="background:#2f5bea;width:28px;height:28px">AK</span></div>
@@ -307,7 +301,7 @@
 
     <section class="sec sec--tint">
       <div class="wrap">
-        <div class="sec-head reveal"><p class="ch-num">05 — Experiment readouts</p><h2>What we tested, <em>and what moved</em></h2><p class="sec-lede">Each test had a pre-registered primary metric and guardrails (hide rate, report rate, creator concentration).</p></div>
+        <div class="sec-head reveal" data-toc="Experiment readouts"><p class="ch-num">05 — Experiment readouts</p><h2>What we tested, <em>and what moved</em></h2><p class="sec-lede">Each test had a pre-registered primary metric and guardrails (hide rate, report rate, creator concentration).</p></div>
         <div class="ros"><article class="ro reveal"><header><span class="ro-tag">A/B test</span><span class="ro-ship">Shipped</span></header><h4>Ranked feed vs. chronological</h4><p class="ro-ch">Multi-objective scorer + diversity and freshness re-rank</p><div class="ro-m"><span>DAU session duration</span>
         <div class="ro-bars"><div><em>Control</em><i style="width:87.0%"></i><b>100</b></div><div class="t"><em>Treatment</em><i style="width:100%"></i><b>+15%</b></div></div></div><div class="ro-m"><span>Platform retention</span>
         <div class="ro-bars"><div><em>Control</em><i style="width:89.3%"></i><b>100</b></div><div class="t"><em>Treatment</em><i style="width:100%"></i><b>+12%</b></div></div></div><p class="ro-note">Long-term holdout kept on to separate retention from novelty.</p></article><article class="ro reveal"><header><span class="ro-tag">A/B test</span><span class="ro-ship">Shipped</span></header><h4>Creator reputation &amp; incentives</h4><p class="ro-ch">Reputation from saves and discussion; recognition for creators</p><div class="ro-m"><span>Creator participation</span>
@@ -323,7 +317,7 @@
 
     <section class="sec">
       <div class="wrap">
-        <div class="sec-head reveal"><p class="ch-num">06 — Looking back</p><h2>What I’d do <em>differently</em></h2></div>
+        <div class="sec-head reveal" data-toc="Looking back"><p class="ch-num">06 — Looking back</p><h2>What I’d do <em>differently</em></h2></div>
         <div class="reflect">
           <div><i>1</i><h4>Long-term holdout from day one</h4><p>Early wins looked bigger because of novelty. A holdout from the first test would have saved several debates.</p></div>
           <div><i>2</i><h4>Compliance in the objective, early</h4><p>Their view of what must never be boosted improved the ranker, not just its safety.</p></div>
@@ -343,11 +337,11 @@
   <footer class="footer">
     <div class="wrap footer__inner">
       <span>© <span id="year">2026</span> Chandra Prakash</span>
-      <span class="credits">Product screens are recreated for this portfolio with fictional data. Logos are trademarks of their respective owners.</span>
-      <a href="../../">Home ↑</a>
+      <span class="credits">Designed with curiosity and care. Product screens use fictional data; logos belong to their owners.</span>
+      <a href="../../#work">← All work</a>
     </div>
   </footer>
-  <script src="../../case.js?v=14" defer></script>
+  <script src="../../case.js?v=31" defer></script>
   <script>
 document.addEventListener('click', function (e) {
   var p = e.target.closest('.audio .play'); if (p) { p.parentElement.classList.toggle('on'); }

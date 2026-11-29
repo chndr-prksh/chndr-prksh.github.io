@@ -271,4 +271,4 @@ js = screens2.JS + '''
 
 shell('voice-to-forms', 'On-prem Voice to Forms',
       'How I led an on-premise voice AI pipeline that turns a spoken note on a construction site into a structured issue, report or form, with nothing leaving the customer’s network.',
-      '#6cb6ff', 'Laminar', '', body, css, js)
+      '#6cb6ff', 'Laminar', '', body, css, js, hero=(screens2.issue_inbox(), 'linear-gradient(135deg,#071f52 0%,#1d4ed8 52%,#7cb7ff 100%)'))

@@ -6,7 +6,7 @@ import screens2
 
 
 def exhibit(letter, title, body, note_h, note_p, wide=False):
-    return f'''<section class="ex reveal{" ex--wide" if wide else ""}">
+    return f'''<section class="ex reveal{" ex--wide" if wide else ""}" data-toc="{letter} · {title}">
         <div class="ex__main"><p class="ex__k">Exhibit {letter}</p><h2>{title}</h2>{body}</div>
         <aside class="ex__note"><span>PM note</span><h4>{note_h}</h4><p>{note_p}</p></aside>
       </section>'''
@@ -83,7 +83,7 @@ body = f'''
                 '<ol class="proc"><li><b>Shadow on closed claims</b><span>Compared the agent’s chronology with what experts had built.</span></li><li><b>Assist on live projects</b><span>Drafts used alongside the usual process.</span></li><li><b>Gap alerts while work is live</b><span>Weak evidence flagged during the project, not after.</span></li></ol>',
                'Golden sets from experts', 'Golden chronologies were built with commercial experts, and every reviewer edit went back in. The citation check had its own targets, because everything depends on it.', wide=True)}
 
-      <section class="findings reveal">
+      <section class="findings reveal" data-toc="Findings">
         <p class="ex__k">Findings</p>
         <h2>What changed for commercial teams</h2>
         <div class="vd">
@@ -201,4 +201,4 @@ css = screens2.CSS + '''
 
 shell('claims-agent', 'Claims Agent',
       'How I led an AI agent that turns a construction project’s daily records into a cited claim chronology, and shows reviewers where the evidence is thin.',
-      '#ff9e6b', 'Laminar', '', body, css, screens2.JS)
+      '#ff9e6b', 'Laminar', '', body, css, screens2.JS, hero=(workspace, 'linear-gradient(135deg,#5a1606 0%,#ea580c 55%,#fdba74 100%)'))

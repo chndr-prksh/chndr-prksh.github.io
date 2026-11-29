@@ -2,10 +2,10 @@
 import os
 from lib import SITE, CASES, BLURB, LOGO, ICON_SUN, ICON_MOON
 
-V = '14'
+V = '31'
 
 
-def shell(slug, title, desc, hue, company, crumb, body, css='', js='', body_class=''):
+def shell(slug, title, desc, hue, company, crumb, body, css='', js='', body_class='', hero=''):
     idx = [s for s, _, _ in CASES].index(slug)
     prev_s, prev_t, _ = CASES[idx - 1]
     next_s, next_t, _ = CASES[(idx + 1) % len(CASES)]
@@ -26,32 +26,18 @@ def shell(slug, title, desc, hue, company, crumb, body, css='', js='', body_clas
   <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../../styles.css?v={V}">
   <link rel="stylesheet" href="../../case.css?v={V}">
   <link rel="stylesheet" href="../../cs2.css?v={V}">
+  <link rel="stylesheet" href="../../cs3.css?v={V}">
   <style>{css}</style>
 </head>
-<body class="{body_class}" style="--hue:{hue}">
+<body class="{body_class}" style="--hue:#a78bfa">
   <a class="skip" href="#main">Skip to content</a>
   <div class="progress" aria-hidden="true"><span></span></div>
-  <header class="nav" id="nav">
-    <div class="nav__inner">
-      <a class="brand" href="../../" aria-label="Chandra Prakash, home">
-        <span class="brand__mark"><img src="../../img/avatar.webp" width="80" height="80" alt=""></span>
-        <span class="brand__name">Chandra Prakash</span>
-      </a>
-      <nav class="nav__links" id="navLinks" aria-label="Primary">
-        <a href="../../#cases" class="is-current">Case studies</a>
-        <a href="../../#work">Projects</a>
-        <a href="../../#experience">Experience</a>
-        <a href="../../#contact">Contact</a>
-      </nav>
-      <div class="nav__actions">
-        <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks"><span></span><span></span></button>
-      </div>
-    </div>
-  </header>
+  <nav class="topbar" aria-label="Breadcrumb"><a href="../../#work">← Work</a><span aria-hidden="true">/</span><b>{title}</b><a class="topbar__hello" href="mailto:e2chndr@gmail.com">Say hello</a></nav>
+  <nav class="secnav" id="secnav" aria-label="On this page"></nav>
 
   <main id="main" class="cs">
 {body}
@@ -66,8 +52,8 @@ def shell(slug, title, desc, hue, company, crumb, body, css='', js='', body_clas
   <footer class="footer">
     <div class="wrap footer__inner">
       <span>© <span id="year">2026</span> Chandra Prakash</span>
-      <span class="credits">Product screens are recreated for this portfolio with fictional data. Logos are trademarks of their respective owners.</span>
-      <a href="../../">Home ↑</a>
+      <span class="credits">Designed with curiosity and care. Product screens use fictional data; logos belong to their owners.</span>
+      <a href="../../#work">← All work</a>
     </div>
   </footer>
   <script src="../../case.js?v={V}" defer></script>
@@ -75,6 +61,11 @@ def shell(slug, title, desc, hue, company, crumb, body, css='', js='', body_clas
 </body>
 </html>
 '''
+    html = html.replace('<header class="sec', '<header data-toc="Overview" class="sec', 1)
+    if hero:
+        k = html.index('</header>', html.index('data-toc="Overview"')) + len('</header>')
+        h, grad = hero if isinstance(hero, tuple) else (hero, 'linear-gradient(135deg,#2a1470,#5b3fd6 48%,#a58bff)')
+        html = html[:k] + f'\n    <div class="wrap hero-shot reveal"><div class="cover-art" style="background:{grad}"><div class="cover-in">{h}</div></div></div>' + html[k:]
     d = os.path.join(SITE, 'work', slug)
     os.makedirs(d, exist_ok=True)
     open(os.path.join(d, 'index.html'), 'w').write(html)
@@ -87,7 +78,8 @@ def crumbs(company, crumb):
 
 def sec_head(kicker, h2, lede=''):
     l = f'<p class="sec-lede">{lede}</p>' if lede else ''
-    return f'<div class="sec-head reveal"><p class="ch-num">{kicker}</p><h2>{h2}</h2>{l}</div>'
+    toc = kicker.split('—', 1)[-1].strip()
+    return f'<div class="sec-head reveal" data-toc="{toc}"><p class="ch-num">{kicker}</p><h2>{h2}</h2>{l}</div>'
 
 
 def meta_line(items):
