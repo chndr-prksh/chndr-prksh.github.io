@@ -6,7 +6,7 @@ from c1_platform import builder
 from c4_voice import phone2
 from c5_trinkerr import feed as feed_phone
 
-V = '30'
+V = '34'
 
 def strip_live(html):  # tile art is decorative: no templates, no nested links
     html = re.sub(r'<template[\s\S]*?</template>', '', html)
@@ -131,6 +131,7 @@ def cm_items(hidden=False):
     return out
 cm = f'<ul class="cm-group">{cm_items()}</ul><ul class="cm-group" aria-hidden="true">{cm_items(True)}</ul>'
 
+DECK = open(os.path.join(os.path.dirname(__file__), 'parts', 'deck.html')).read().strip().replace(' reveal', '')
 html = f'''<!doctype html>
 <html lang="en">
 <head>
@@ -168,21 +169,45 @@ html = f'''<!doctype html>
 
   <main id="main">
     <section class="hero" id="home">
-      <div class="eyebrow"><span class="status"></span> Senior AI Product Manager · San Francisco</div>
-      <h1>I’m an AI Product Manager <span class="accent">connecting People, Business and AI.</span></h1>
+      <div class="hero-grid">
+      <div class="hero-text">
+      <div class="eyebrow"><span class="status"></span> Senior AI Product Manager · San Francisco, CA</div>
+      <h1>I build AI products <span class="accent">— and the tools behind them.</span></h1>
+      <p class="lede">9+ years shipping 0→1 AI products — agents, multimodal RAG and evals. I also build what I spec.</p>
       <div class="sub">Building thoughtful AI products for complex real-world problems at
         <span class="at-chip"><img src="{L}" alt="">Laminar</span></div>
       <div class="actions">
-        <a class="btn-pill" href="#work">Explore handpicked work</a>
+        <a class="btn-pill" href="#work">Read case studies ↓</a>
+        <a class="btn-ghost" href="https://www.linkedin.com/in/chndrprksh/" target="_blank" rel="noopener">LinkedIn ↗</a>
         <button class="text-btn" id="aboutToggle" type="button" aria-expanded="false" aria-controls="about">A little about me</button>
       </div>
       <div class="about" id="about" hidden>
         <p>Hi, I’m Chandra — <span class="grad">product manager by profession, builder by default.</span></p>
         <p>I like untangling messy, high-stakes workflows (construction claims, plant breakdowns, trading feeds) and finding the one place where AI genuinely helps.</p>
         <p>I also build what I spec. Evals tooling, on-device voice AI and developer tools all live on my GitHub, because prototypes settle debates faster than documents.</p>
-        <p>I’m currently doing an MS in Business Analytics at UW Foster, after a product management programme at ISB and economics and maths at Delhi University.</p>
+      </div>
+      <div class="proof">
+        <div class="pgrp"><span class="plbl">Built AI at</span><ul class="logos">
+          <li data-name="Laminar"><img src="img/logos/laminar-dark.png" alt="Laminar"></li>
+          <li data-name="Trinkerr"><img src="img/logos/trinkerr-dark.svg" alt="Trinkerr"></li>
+          <li class="w" data-name="Inveskia (co-founded)"><img src="img/logos/inveskia-dark.png" alt="Inveskia"></li>
+        </ul></div>
+        <div class="pgrp"><span class="plbl">Studied at</span><ul class="logos">
+          <li data-name="UW Foster School of Business"><img src="img/edu/uw-dark.svg" alt="University of Washington"></li>
+          <li class="w" data-name="Indian School of Business"><img src="img/edu/isb-dark.png" alt="Indian School of Business"></li>
+          <li data-name="University of Delhi"><img src="img/edu/du-dark.png" alt="University of Delhi"></li>
+        </ul></div>
+      </div>
+      </div>
+      {DECK}
       </div>
       <section class="cm" aria-label="Clients"><p class="cm-label">My AI is used on projects for</p><div class="cm-viewport"><div class="cm-track">{cm}</div></div></section>
+      <dl class="stats">
+        <div><dd>$3M</dd><dt>Incremental ARR from AI tiers</dt></div>
+        <div><dd>61% <span class="ar">→</span> 84%</dd><dt>AI answer acceptance</dt></div>
+        <div><dd>&gt;80%</dd><dt>Agent task completion</dt></div>
+        <div><dd>100+</dd><dt>Enterprise tenants served</dt></div>
+      </dl>
     </section>
 
     <div class="ticker"><span>Agentic AI</span><span>✳</span><span>Evals &amp; guardrails</span><span>✳</span><span>Multimodal RAG</span><span>✳</span><span>Enterprise AI</span></div>

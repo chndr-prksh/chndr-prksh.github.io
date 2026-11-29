@@ -50,6 +50,22 @@
     t.addEventListener('pointermove', function (e) { var r = t.getBoundingClientRect(); t.style.setProperty('--mx', (e.clientX - r.left) + 'px'); t.style.setProperty('--my', (e.clientY - r.top) + 'px'); });
   });
 
+  /* hero deck: cycles featured case studies */
+  var deck = document.querySelector('.deck');
+  if (deck) {
+    var cards = deck.querySelectorAll('.dk'), dots = deck.querySelectorAll('.deck__dots button'), di = 0, dt = null, n = cards.length;
+    function place(i) {
+      di = (i + n) % n;
+      cards.forEach(function (c, j) { var p = (j - di + n) % n; c.dataset.pos = p > 2 ? 'x' : p; c.tabIndex = p === 0 ? 0 : -1; c.setAttribute('aria-hidden', String(p !== 0)); });
+      dots.forEach(function (d, j) { d.classList.toggle('on', j === di); });
+    }
+    function start() { if (!reduce && !dt) dt = setInterval(function () { place(di + 1); }, 4200); }
+    function halt() { clearInterval(dt); dt = null; }
+    dots.forEach(function (d, j) { d.addEventListener('click', function () { halt(); place(j); }); });
+    deck.addEventListener('mouseenter', halt); deck.addEventListener('mouseleave', start); deck.addEventListener('focusin', halt);
+    place(0); start();
+  }
+
   /* scale product screens inside tile art */
   function fit() {
     document.querySelectorAll('.art .stage').forEach(function (s) {
