@@ -43,7 +43,7 @@ arch = '<div class="flow">' + row([
     '<div class="flow__band"><b>Data boundary</b><span>Audio, transcripts and models stay inside the customer network. Nothing goes to a third-party API.</span></div></div>'
 
 C = dict(
-    slug='voice-to-forms', company='Laminar', crumb='Laminar · Shape', hue='#6cb6ff',
+    slug='voice-to-forms', company='Laminar', crumb='Laminar', hue='#6cb6ff',
     title='On-prem Voice to Forms',
     desc='How I led an on-premise voice AI pipeline that turns a spoken note on a construction site into a structured issue, report or form, with nothing leaving the customer’s network.',
     h1='Say it on site. <em>File it</em> without typing, or the cloud.',
@@ -60,7 +60,7 @@ C = dict(
 
         ('context', 'Context', 'Two problems in one', prose(
             '<p class="lead">There were two blockers. Forms were too slow to fill on site, and the customers who most needed better records couldn’t use cloud AI at all.</p>',
-            '<p>Shape already used AI to turn rough site notes and photos into structured issues. But nuclear and data-centre programmes have strict data-residency and security rules, and audio of their sites can’t go to a third-party API. Those same programmes have the strictest record-keeping requirements. They had the most to gain and couldn’t use the feature.</p>') +
+            '<p>The platform already used AI to turn rough site notes and photos into structured issues. But nuclear and data-centre programmes have strict data-residency and security rules, and audio of their sites can’t go to a third-party API. Those same programmes have the strictest record-keeping requirements. They had the most to gain and couldn’t use the feature.</p>') +
             reframe('“Add voice input to the app.”', 'Let anyone on any site turn speech into a correct, structured record, without the data ever leaving the customer’s network.')),
 
         ('discovery', 'Discovery', 'What we heard on site', insights([

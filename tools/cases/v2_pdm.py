@@ -44,7 +44,7 @@ anno = ''.join(f'<div class="anno"><span class="cnum">{n}</span><div><h4>{h}</h4
 body = f'''
     <header class="sec pm-hero">
       <div class="wrap">
-        {crumbs('Laminar', 'Laminar · Shape')}
+        {crumbs('Laminar', 'Laminar')}
         <p class="pm-kicker">Asset TC-02 · tower crane · Riverside Data Hall</p>
         <h1 class="h1">The breakdown <em>that didn’t happen</em></h1>
         <p class="sec-lede">When a crane fails, a whole crew stands still. The warning signs were already in the daily diaries. Nobody was reading them together. I led an agent that does, and this is one replay of it working, day by day.</p>

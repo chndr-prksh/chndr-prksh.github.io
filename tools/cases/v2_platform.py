@@ -132,7 +132,7 @@ pillars = '''<div class="cols-3" style="margin-top:28px">
 body = f'''
     <header class="sec hero-p">
       <div class="wrap">
-        {crumbs('Laminar', 'Laminar · Shape · Flagship')}
+        {crumbs('Laminar', 'Laminar · Flagship')}
         <h1 class="h1">Turning a project database into <em>a platform for agents</em></h1>
         <p class="sec-lede" style="max-width:58ch">100+ enterprises kept asking for “an agent that…”. Instead of building each one, I owned the platform that lets them build their own, safely, on their own project data.</p>
         {meta_line([('Role', 'Senior AI PM · end-to-end owner'), ('Scope', 'Data pipeline · builder · Policy Studio · governance · evals · monitoring'), ('Partners', 'Engineering, ML, design, security, solutions')])}

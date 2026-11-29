@@ -56,7 +56,7 @@ arch = '<div class="flow">' + row([
     node('Work order', 'drafted into the maintenance system')]) + '</div>'
 
 C = dict(
-    slug='predictive-maintenance', company='Laminar', crumb='Laminar · Shape', hue='#4fd1c5',
+    slug='predictive-maintenance', company='Laminar', crumb='Laminar', hue='#4fd1c5',
     title='Predictive Maintenance Agent',
     desc='How I led a predictive maintenance agent that reads construction site diaries, scores failure risk for each asset and acts before plant breakdowns stop critical work.',
     h1='Catching plant failures <em>before</em> they stop the job',

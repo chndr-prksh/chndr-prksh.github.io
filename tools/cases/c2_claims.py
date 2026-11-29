@@ -52,7 +52,7 @@ arch = '<div class="flow">' + row([
     node('Feedback', 'reviewer edits become eval cases')]) + '</div>'
 
 C = dict(
-    slug='claims-agent', company='Laminar', crumb='Laminar · Shape', hue='#ff9e6b',
+    slug='claims-agent', company='Laminar', crumb='Laminar', hue='#ff9e6b',
     title='Claims Agent',
     desc='How I led an AI agent that turns a construction project’s daily records into a cited claim chronology, and shows reviewers where the evidence is thin.',
     h1='From scattered site records to <em>a defensible claim</em>',
@@ -68,7 +68,7 @@ C = dict(
             'Commercial teams start from a cited draft instead of a blank page, and see weak spots while there’s still time to close them. A person makes every entitlement call.')),
 
         ('context', 'Context', 'Why claims, and why us', prose(
-            '<p class="lead">Shape’s core promise is that site work leaves a record. Daily diaries, issues, chat and photos become a searchable history of the project.</p>',
+            '<p class="lead">The platform’s core promise is that site work leaves a record. Daily diaries, issues, chat and photos become a searchable history of the project.</p>',
             '<p>That history is exactly what a claim needs, but it was stored for the people who run the site, not for the people who argue a claim. Commercial teams still rebuilt the story by hand. We already held the evidence. The product gap was <strong>turning records into an argument</strong>, and doing it in a way a dispute would hold up against.</p>') +
             reframe('“Can AI write our claims?”', 'Show me the strongest true story my records support, and exactly where it’s weak.')),
 

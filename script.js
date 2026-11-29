@@ -232,6 +232,30 @@
     }
   }
 
+
+  /* Hero deck: cycles featured case studies */
+  var deck = document.querySelector('.deck');
+  if (deck) {
+    var deckCards = deck.querySelectorAll('.dk'), deckDots = deck.querySelectorAll('.deck__dots button'), deckI = 0, deckT = null, n = deckCards.length;
+    function place(i) {
+      deckI = (i + n) % n;
+      deckCards.forEach(function (c, j) {
+        var pos = (j - deckI + n) % n;
+        c.dataset.pos = pos > 2 ? 'x' : pos;
+        c.tabIndex = pos === 0 ? 0 : -1;
+        c.setAttribute('aria-hidden', String(pos !== 0));
+      });
+      deckDots.forEach(function (d, j) { d.classList.toggle('on', j === deckI); d.setAttribute('aria-selected', String(j === deckI)); });
+    }
+    function start() { if (!reduce && !deckT) deckT = setInterval(function () { place(deckI + 1); }, 4200); }
+    function halt() { clearInterval(deckT); deckT = null; }
+    deckDots.forEach(function (d, j) { d.addEventListener('click', function () { halt(); place(j); }); });
+    deck.addEventListener('mouseenter', halt);
+    deck.addEventListener('mouseleave', start);
+    deck.addEventListener('focusin', halt);
+    place(0); start();
+  }
+
   /* murmur card: drifting crowd of dots that "react" in waves */
   var canvas = document.querySelector('.v-murmur canvas');
   if (canvas && canvas.getContext) {

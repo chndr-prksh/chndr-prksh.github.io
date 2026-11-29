@@ -61,7 +61,7 @@ boundary = '''<div class="bmap">
       <div class="bm bm--node"><small>On-prem inference node · 1 GPU server</small>
         <div class="bm-inner"><span>Voice detection</span><span>Speech recognition + site vocabulary</span><span>Extractor LLM (schema)</span><span>Validator</span></div></div>
       <div class="bm-arr">→</div>
-      <div class="bm"><small>Shape</small><b>Issue Tracker · reports · forms</b><span>transcript attached to record</span></div>
+      <div class="bm"><small>Laminar platform</small><b>Issue Tracker · reports · forms</b><span>transcript attached to record</span></div>
     </div>
   </div>
   <div class="bmap__out"><b>Cloud speech APIs</b><span>Best accuracy out of the box, but blocked for regulated customers.</span></div>
@@ -70,7 +70,7 @@ boundary = '''<div class="bmap">
 body = f'''
     <header class="sec v-hero">
       <div class="wrap">
-        {crumbs('Laminar', 'Laminar · Shape')}
+        {crumbs('Laminar', 'Laminar')}
         <h1 class="h1">Say it on site. <em>File it</em> without typing, or the cloud.</h1>
         <p class="sec-lede">Site teams record issues wearing gloves, in noise, often with no signal. Some of our customers’ sites can’t send audio to any cloud. I led an on-prem voice pipeline that turns one spoken sentence into a correct, structured record.</p>
         {meta_line([('Role', 'Senior AI PM · 0→1 owner'), ('Users', 'Site engineers, supervisors, safety and quality inspectors'), ('Constraint', 'No audio or text leaves the customer network')])}

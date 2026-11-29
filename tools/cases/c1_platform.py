@@ -121,18 +121,18 @@ arch = '<div class="flow">' + row([
     node('Policy engine', 'customer rules checked before and after every step', 'hot'),
     node('Guardrails', 'grounding check, PII, confidence → escalate', 'warn')]) + row([
     node('Approval queue', 'people approve high-impact actions', 'human', small='Outputs'),
-    node('Actions', 'Shape modules, Procore, ACC, SharePoint, Power BI'),
+    node('Actions', 'Laminar modules, Procore, ACC, SharePoint, Power BI'),
     node('Audit log', 'every retrieval, tool call, policy hit and approval')]) + \
     '<div class="flow__band"><b>Across every layer</b><span>Traces</span><span>Golden sets</span><span>LLM-as-judge</span><span>Regression gates</span><span>SLOs &amp; alerts</span><span>Cost per task</span></div></div>' + \
     '<div class="legend"><span><i class="l-hot"></i>Where most of the product work was</span><span><i class="l-human"></i>Human in the loop</span></div>'
 
 C = dict(
-    slug='agent-platform', company='Laminar', crumb='Laminar · Shape', hue='#8b7bff',
+    slug='agent-platform', company='Laminar', crumb='Laminar', hue='#8b7bff',
     title='Enterprise AI Agent Platform',
     desc='How I led a 0→1 platform that lets 100+ enterprises build purpose-built AI agents on their own project data: data pipeline, agent builder, Policy Studio, governance and evals.',
     h1='Turning a project database into <em>a platform for agents</em>',
     dek='Our enterprise customers capture a steady stream of site activity every day: diaries, issues, photos, chat, forms and schedules. I owned, end to end, the platform that lets them build their own purpose-built AI agents on that data, and do it safely. That covered the data pipeline, the agent builder, security and governance, a Policy Studio for their own rules, and the evals and monitoring that kept it all trustworthy.',
-    meta=[('Role', 'Senior AI PM · end-to-end owner'), ('Company', 'Laminar · Shape, enterprise SaaS'),
+    meta=[('Role', 'Senior AI PM · end-to-end owner'), ('Company', 'Laminar, enterprise SaaS'),
           ('Scope', 'Data pipeline · agent builder · Policy Studio · security &amp; governance · evals &amp; monitoring'),
           ('Worked with', 'Engineering, ML, design, security, solutions and customer success')],
     outcomes=[('$3M', 'incremental ARR from packaged AI tiers', False), ('&gt;80%', 'agent task completion', False),

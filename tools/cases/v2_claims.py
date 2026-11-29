@@ -40,7 +40,7 @@ rule = '''<div class="draft">
 body = f'''
     <header class="sec c-hero">
       <div class="wrap">
-        {crumbs('Laminar', 'Laminar · Shape')}
+        {crumbs('Laminar', 'Laminar')}
         <div class="cover reveal">
           <div class="cover__top"><span>Case file</span><span>EOT-07 · Riverside Data Hall, Phase 2</span><span class="stamp">Evidence-backed</span></div>
           <h1>From scattered site records to <em>a defensible claim</em></h1>
@@ -55,7 +55,7 @@ body = f'''
 
     <div class="wrap brief">
       {exhibit('A', 'The evidence, as it really lives',
-               '<p class="lede2">Everything a claim needs already existed in Shape, scattered across six formats and stored for running the site, not for arguing a claim. Commercial teams rebuilt the story by hand, weeks later.</p>' + collage,
+               '<p class="lede2">Everything a claim needs already existed on the platform, scattered across six formats and stored for running the site, not for arguing a claim. Commercial teams rebuilt the story by hand, weeks later.</p>' + collage,
                'A timeline problem before a writing problem', 'Sitting with commercial managers showed me the hard part wasn’t the prose. It was linking each event to the activity it affected and to who caused it. So the agent builds the chronology first and writes the narrative from it.')}
       {exhibit('B', 'The chronology, with its gaps',
                '<p class="lede2">Each event is dated, linked to schedule activities, and backed by its sources. Missing evidence is shown, not hidden.</p>' + chrono,

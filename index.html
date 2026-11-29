@@ -16,7 +16,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=7">
+  <link rel="stylesheet" href="styles.css?v=10">
   <link rel="stylesheet" href="case.css?v=13">
   <script>
     (function () {
@@ -57,30 +57,41 @@
     <!-- HERO -->
     <section class="hero" id="top">
       <div class="hero__bg" aria-hidden="true">
-        <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
-        <div class="grid-lines"></div>
+        <div class="blob b1"></div><div class="blob b2"></div>
       </div>
       <div class="wrap hero__inner">
         <div class="hero__grid">
-        <figure class="console reveal" aria-label="Demo: how I define good before shipping">
-          <div class="console__bar">
-            <span class="console__lights" aria-hidden="true"><i></i><i></i><i></i></span>
-            <span class="console__title">~/build-in-public</span>
-            <span class="console__live"><span class="dot"></span> demo</span>
+        <div class="deck reveal" aria-label="Featured case studies">
+          <div class="deck__cards">
+            <a class="dk" href="work/agent-platform/" style="--h:#8b7bff" tabindex="-1">
+              <span class="dk__top"><img src="img/logos/laminar.webp" alt="" width="20" height="20">Laminar<em>Product tour</em></span>
+              <span class="dk__vis" aria-hidden="true"><span class="mv-trace"><i><b>read</b><span class="tk"><s style="left:4%;width:22%;background:#2f5bea"></s></span></i><i><b>policy</b><span class="tk"><s style="left:27%;width:4%;background:#8b7bff"></s></span></i><i><b>llm</b><span class="tk"><s style="left:32%;width:38%;background:#a855f7"></s></span></i><i><b>ground</b><span class="tk"><s style="left:71%;width:6%;background:#0f9f8f"></s></span></i><i><b>tool</b><span class="tk"><s style="left:78%;width:4%;background:#d9822b"></s></span></i><i><b>approve</b><span class="tk"><s style="left:83%;width:14%;background:#c4302b"></s></span></i></span></span>
+              <span class="dk__t">Enterprise AI Agent Platform</span>
+              <span class="dk__o">$3M ARR · &gt;80% task completion</span>
+            </a><a class="dk" href="work/predictive-maintenance/" style="--h:#4fd1c5" tabindex="-1">
+              <span class="dk__top"><img src="img/logos/laminar.webp" alt="" width="20" height="20">Laminar<em>Incident replay</em></span>
+              <span class="dk__vis" aria-hidden="true"><svg class="mv-risk" viewBox="0 0 300 120" preserveAspectRatio="none"><line x1="0" x2="300" y1="42" y2="42" stroke="#ff6b63" stroke-dasharray="4 4"/><polyline points="0,100 23,99 46,84 69,85 92,80 115,64 138,61 161,54 184,34 207,34 230,95 253,100 276,102 300,103" fill="none" stroke="#4fd1c5" stroke-width="2.5"/><circle cx="184" cy="34" r="5" fill="#ff6b63"/><text x="184" y="22" fill="#ff6b63" font-size="10" text-anchor="middle" font-family="monospace">ALERT</text><circle cx="230" cy="95" r="4" fill="#4fd1c5"/></svg></span>
+              <span class="dk__t">Predictive Maintenance Agent</span>
+              <span class="dk__o">The breakdown that didn’t happen</span>
+            </a><a class="dk" href="work/trinkerr-feed/" style="--h:#ffb347" tabindex="-1">
+              <span class="dk__top"><img src="img/logos/trinkerr.svg" alt="" width="20" height="20">Trinkerr<em>Ranking lab</em></span>
+              <span class="dk__vis" aria-hidden="true"><span class="mv-feed"><i class=""><em>1</em><span>Bank Nifty levels thread</span><s style="width:92%"></s></i><i class=""><em>2</em><span>Q3 IT results recap</span><s style="width:76%"></s></i><i class="bad"><em>6</em><span>🚀 INFY to 2000!!</span><s style="width:8%"></s></i></span></span>
+              <span class="dk__t">Personalized Feed</span>
+              <span class="dk__o">+15% session time · +12% retention</span>
+            </a><a class="dk" href="work/voice-to-forms/" style="--h:#6cb6ff" tabindex="-1">
+              <span class="dk__top"><img src="img/logos/laminar.webp" alt="" width="20" height="20">Laminar<em>Walkthrough</em></span>
+              <span class="dk__vis" aria-hidden="true"><span class="mv-voice"><span class="w"><i style="height:39%"></i><i style="height:63%"></i><i style="height:49%"></i><i style="height:68%"></i><i style="height:70%"></i><i style="height:25%"></i><i style="height:21%"></i><i style="height:86%"></i><i style="height:40%"></i><i style="height:38%"></i><i style="height:99%"></i><i style="height:57%"></i><i style="height:86%"></i><i style="height:58%"></i><i style="height:71%"></i><i style="height:32%"></i><i style="height:70%"></i><i style="height:89%"></i><i style="height:61%"></i><i style="height:79%"></i><i style="height:73%"></i><i style="height:25%"></i><i style="height:80%"></i><i style="height:67%"></i><i style="height:44%"></i><i style="height:22%"></i></span><span class="arr">→</span><span class="f"><b>L3 · C4</b><b>Fire stopping</b><b class="lo">Drylining?</b></span></span></span>
+              <span class="dk__t">On-prem Voice to Forms</span>
+              <span class="dk__o">Speech to a filed issue, no cloud</span>
+            </a><a class="dk" href="work/claims-agent/" style="--h:#ff9e6b" tabindex="-1">
+              <span class="dk__top"><img src="img/logos/laminar.webp" alt="" width="20" height="20">Laminar<em>Case file</em></span>
+              <span class="dk__vis" aria-hidden="true"><span class="mv-claims"><i class=""><b>03</b></i><i class=""><b>04</b></i><i class=""><b>05</b></i><i class=""><b>06</b></i><i class=""><b>11</b></i><i class="gap"><b>14–16</b></i><i class=""><b>21</b></i></span><span class="mv-cite">“…crane stood down for six hours <u>D-0303</u>”</span></span>
+              <span class="dk__t">Claims Agent</span>
+              <span class="dk__o">Every fact cited, every gap flagged</span>
+            </a>
           </div>
-          <div class="console__tabs" role="tablist" aria-label="Demo runs">
-            <button role="tab" class="is-active" data-run="0">shipgate</button>
-            <button role="tab" data-run="1">facet</button>
-            <button role="tab" data-run="2">ledgerline</button>
-          </div>
-          <pre class="console__body" id="consoleBody" aria-live="off"></pre>
-          <div class="console__foot">
-            <span class="verdict" id="verdict">…</span>
-            <span class="console__note" id="consoleNote">Define "good" before you ship.</span>
-          </div>
-          <div class="console__progress" aria-hidden="true"><span id="consoleProgress"></span></div>
-          <figcaption class="console__badge">Evals first, then launch</figcaption>
-        </figure>
+          <div class="deck__nav"><span class="deck__lbl">Case studies</span><span class="deck__dots" role="tablist"><button aria-label="Show case study 1"></button><button aria-label="Show case study 2"></button><button aria-label="Show case study 3"></button><button aria-label="Show case study 4"></button><button aria-label="Show case study 5"></button></span></div>
+        </div>
         <div class="hero__text">
         <p class="eyebrow reveal"><span class="dot"></span> Senior AI Product Manager · San Francisco, CA</p>
         <h1 class="hero__title reveal">
@@ -95,14 +106,12 @@
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
           </a>
           <a class="btn btn--ghost" href="https://www.linkedin.com/in/chndrprksh/" target="_blank" rel="noopener">LinkedIn</a>
-          <a class="btn btn--ghost" href="https://github.com/chndr-prksh" target="_blank" rel="noopener">GitHub</a>
         </div>
         <div class="proof reveal">
           <div class="proof__group">
             <span class="proof__label">Built AI at</span>
             <ul class="stack">
               <li data-name="Laminar"><img src="img/logos/laminar.webp" width="64" height="64" alt="Laminar"></li>
-              <li data-name="Shape" class="pad"><img src="img/logos/shape.webp" width="64" height="64" alt="Shape"></li>
               <li data-name="Trinkerr"><img src="img/logos/trinkerr.svg" width="64" height="64" alt="Trinkerr"></li>
               <li data-name="Inveskia (co-founded)"><img src="img/logos/inveskia.webp" width="64" height="64" alt="Inveskia"></li>
             </ul>
@@ -351,13 +360,12 @@
             <div class="role__when">
               <div class="role__logos">
                 <span class="logo-tile"><img src="img/logos/laminar.webp" width="64" height="64" alt="Laminar logo"></span>
-                <span class="logo-tile logo-tile--sm"><img src="img/logos/shape.webp" width="64" height="64" alt="Shape logo"></span>
               </div>
               <span>Dec 2023 — Jul 2026</span><span class="role__where">San Francisco, CA</span>
             </div>
             <div class="role__body">
               <h3>Senior AI Product Manager <span class="at">@ Laminar</span></h3>
-              <p class="role__ctx">Enterprise SaaS · <a href="https://www.laminarprojects.com" target="_blank" rel="noopener">Laminar</a> &amp; <a href="https://www.shape.construction" target="_blank" rel="noopener">Shape</a>, a work-management platform for 100+ enterprises managing $10B+ in annual project value</p>
+              <p class="role__ctx">Enterprise SaaS · <a href="https://www.laminarprojects.com" target="_blank" rel="noopener">Laminar</a>, a work-management platform for 100+ enterprises managing $10B+ in annual project value</p>
               <ul>
                 <li>Owned the AI product portfolio: identified high-value AI workflows, shaped strategy and monetization, and launched packaged AI tiers that drove <strong>$3M in incremental ARR</strong>.</li>
                 <li>Led 0→1 multi-agent solutions that synthesize documents, images, chats, forms and tables into grounded, actionable outputs — with autonomy boundaries, tool permissions and confidence-based escalation, reaching <strong>&gt;80% task completion</strong> and near-zero critical incidents.</li>
@@ -472,6 +480,6 @@
     </div>
   </footer>
 
-  <script src="script.js?v=7" defer></script>
+  <script src="script.js?v=9" defer></script>
 </body>
 </html>
