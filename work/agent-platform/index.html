@@ -16,10 +16,71 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../../styles.css?v=12">
-  <link rel="stylesheet" href="../../case.css?v=12">
-  <link rel="stylesheet" href="../../cs2.css?v=12">
+  <link rel="stylesheet" href="../../styles.css?v=13">
+  <link rel="stylesheet" href="../../case.css?v=13">
+  <link rel="stylesheet" href="../../cs2.css?v=13">
   <style>
+.vi .s-tbl td { padding: 11px 14px; }
+.vi .mic { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--a-brand-soft); font-size: 13px; }
+.audio { display: grid; grid-template-columns: 30px 1fr auto; gap: 10px; align-items: center; padding: 8px 10px; border-radius: 10px; background: var(--a-bg); box-shadow: 0 0 0 .5px var(--a-line); }
+.audio .play { width: 28px; height: 28px; border-radius: 50%; background: var(--a-brand); position: relative; cursor: pointer; }
+.audio .play::after { content: ""; position: absolute; left: 11px; top: 8px; border-left: 9px solid #fff; border-top: 6px solid transparent; border-bottom: 6px solid transparent; }
+.audio.on .play::after { left: 9px; top: 9px; width: 3px; height: 10px; border: 0; background: #fff; box-shadow: 6px 0 0 #fff; }
+.audio .aw { display: flex; align-items: center; gap: 2px; height: 26px; }
+.audio .aw i { flex: 1; border-radius: 2px; background: var(--a-faint); opacity: .55; }
+.audio.on .aw i { background: var(--a-brand); opacity: 1; animation: pw 1s ease-in-out infinite; }
+.preview .s-app { grid-template-columns: 130px minmax(0, 1fr); min-height: 460px; }
+.pv-side { align-items: center; gap: 10px; padding-top: 16px; }
+.pv-side a { flex-direction: column; gap: 6px; font-size: 11px; color: var(--a-muted); padding: 6px; width: 100%; }
+.pv-side a::before { display: none; }
+.pv-side .thumb { width: 62px; height: 80px; background: #fff; border-radius: 3px; box-shadow: 0 1px 3px rgba(0,0,0,.25); display: grid; gap: 4px; padding: 10px 8px; align-content: start; }
+.pv-side .thumb i { height: 3px; border-radius: 2px; background: #d7d7dc; }
+.pv-side .thumb i:first-child { width: 70%; background: #b4b4bb; }
+.pv-side a.on { background: transparent; color: var(--a-text); }
+.pv-side a.on .thumb { box-shadow: 0 0 0 3px var(--a-brand); }
+.pv-main { background: var(--a-bg3); padding: 22px; display: flex; flex-direction: column; gap: 14px; }
+.pg { background: #fff; color: #1d1d1f; border-radius: 2px; box-shadow: 0 2px 10px rgba(0,0,0,.18); padding: 28px 30px; min-height: 340px; font-family: "Iowan Old Style", "Fraunces", Georgia, serif; }
+.pg-k { font: 600 10.5px/1 -apple-system, sans-serif; text-transform: uppercase; letter-spacing: .08em; color: #b9462c; }
+.pg h3 { margin: 12px 0 6px; font-size: 24px; font-weight: 500; line-height: 1.15; }
+.pg-s { color: #6e6e73; font-size: 14px; }
+.pg-meta { margin: 24px 0; display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid #e5e5ea; border-bottom: 1px solid #e5e5ea; }
+.pg-meta div { padding: 12px 8px; font-size: 22px; }
+.pg-meta small { display: block; font: 500 10px/1.2 -apple-system, sans-serif; color: #8e8e93; margin-bottom: 4px; }
+.pg-f { font: 400 11.5px/1.4 -apple-system, sans-serif; color: #8e8e93; }
+.pg-t { width: 100%; border-collapse: collapse; margin-top: 12px; font: 400 12.5px/1.4 -apple-system, sans-serif; }
+.pg-t th { text-align: left; font-weight: 600; color: #6e6e73; border-bottom: 1px solid #d1d1d6; padding: 6px 4px; font-size: 11px; }
+.pg-t td { border-bottom: 1px solid #ececf0; padding: 7px 4px; }
+.pg-t tr.gap td { color: #d70015; background: rgba(255,59,48,.06); }
+.pg-t .s-cite { background: rgba(0,122,255,.12); color: #007aff; }
+.pg-ph { margin-top: 14px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.pg-ph i { display: block; height: 110px; border-radius: 2px; background: linear-gradient(160deg, #9aa3a8, #6b7378 60%, #b5a78c); }
+.pg-ph i.b { background: linear-gradient(160deg, #8a96a3, #4f5d6b 55%, #c9a26a); }
+.pg-ph i.c { background: linear-gradient(160deg, #a7b0b8, #77828c 50%, #d8c3a0); }
+.pg-ph small { display: block; margin-top: 6px; font: 400 10.5px/1.3 -apple-system, sans-serif; color: #6e6e73; }
+.pg-src { margin-top: 12px; display: grid; gap: 7px; font: 400 12.5px/1.4 -apple-system, sans-serif; list-style: none; padding: 0; }
+.pg-src b { display: inline-block; width: 86px; color: #007aff; font-weight: 600; }
+.pv-bar { display: flex; align-items: center; gap: 12px; }
+.rep { display: flex; align-items: center; gap: 12px; }
+.ring { width: 66px; height: 66px; border-radius: 50%; display: grid; place-items: center; text-align: center; background: conic-gradient(#ff9f0a 0 92%, var(--a-fill) 0); position: relative; flex: none; }
+.ring::before { content: ""; position: absolute; inset: 6px; border-radius: 50%; background: var(--a-bg); }
+.ring b, .ring small { position: relative; }
+.ring b { font-size: 19px; line-height: 1; display: block; }
+.ring small { font-size: 8.5px; color: var(--a-muted); }
+.rep-t b { display: block; font-size: 14px; }
+.rep-t span { font-size: 11px; color: var(--a-muted); }
+.cbars { display: flex; align-items: flex-end; gap: 5px; height: 64px; margin-top: 8px; }
+.cbars i { flex: 1; border-radius: 4px 4px 2px 2px; background: linear-gradient(180deg, #ff9f0a, #ff7a00); transition: height .4s; }
+.shot { margin-top: 22px; }
+.shot__cap { margin-top: 12px; font-size: 13.5px; color: var(--faint); }
+.shot__cap b { color: var(--muted); font-weight: 600; }
+.scroll-x { overflow-x: auto; padding-bottom: 10px; }
+.scroll-x > .screen { min-width: 860px; }
+.side-by { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 34px; align-items: center; }
+.side-by p { font-size: 16px; line-height: 1.65; color: var(--muted); }
+.side-by p + p { margin-top: 12px; }
+.side-by b { color: var(--text); }
+@media (max-width: 900px) { .side-by { grid-template-columns: 1fr; } .side-by .phone { justify-self: center; } }
+
 .hero-p { padding-top: clamp(40px, 6vw, 80px); overflow: hidden; }
 .hero-p::before { content: ""; position: absolute; width: 700px; height: 700px; right: -200px; top: -300px; border-radius: 50%; background: radial-gradient(closest-side, var(--hue), transparent); opacity: .16; filter: blur(30px); pointer-events: none; }
 .h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(42px, 6.6vw, 88px); line-height: .98; letter-spacing: -0.035em; max-width: 15ch; }
@@ -200,8 +261,8 @@
     </div>
     <div class="s-panel">
       <div><span class="s-lbl">Step · Create early-warning</span><div class="s-input">Tool: change_tracker.create_notice</div></div>
-      <div><span class="s-lbl">Autonomy</span><div class="s-seg"><span>Suggest</span><span class="on">Approve</span><span>Act</span></div>
-        <p class="s-faint" style="margin-top:6px;font-size:10.5px">Write tools default to “Approve”.</p></div>
+      <div><span class="s-lbl">Autonomy</span><div class="s-seg"><span data-vals='{"au": "Drafts only. A person does the action."}'>Suggest</span><span class="on" data-vals='{"au": "Write tools default to “Approve”."}'>Approve</span><span data-vals='{"au": "⚠︎ Acts without review. Needs an admin override."}'>Act</span></div>
+        <p class="s-faint" data-k="au" style="margin-top:6px;font-size:10.5px">Write tools default to “Approve”.</p></div>
       <div><span class="s-lbl">Escalate below confidence</span><div class="s-row"><div class="s-bar-h" style="flex:1"><i style="width:75%"></i></div><b style="font-size:11.5px">0.75</b></div></div>
       <div><span class="s-lbl">Policies applied</span><div style="display:flex;gap:5px;flex-wrap:wrap"><span class="s-pill brand">No rates to subcontractors</span><span class="s-pill brand">Cite every fact</span><span class="s-pill brand">PII redaction</span></div></div>
       <div class="s-card" style="margin-top:auto"><span class="s-lbl">Release gate</span>
@@ -221,7 +282,8 @@
     </div>
     <div class="s-main">
       <div class="s-head"><div><h6>Commercial confidentiality</h6><p>Applies to all agents · owner: Commercial Director</p></div>
-        <div class="s-seg"><span>Shadow</span><span class="on">Enforce</span></div></div>
+        <div class="s-seg"><span data-vals='{"pm": "<span class="s-pill warn sdot">Shadow mode · logging only</span>"}'>Shadow</span><span class="on" data-vals='{"pm": "<span class="s-pill ok sdot">Enforcing · all agents</span>"}'>Enforce</span></div></div>
+      <div data-k="pm" style="margin:-6px 0 10px"><span class="s-pill ok sdot">Enforcing · all agents</span></div>
       <div class="s-grid2">
         <div class="s-card"><span class="s-lbl">Policy, in plain language</span>
           <p style="font-size:12.5px;line-height:1.55">Commercial rates, margins and contract values must never be shown to anyone with a <b>Subcontractor</b> role — redact them and tell the user why.</p></div>
@@ -265,12 +327,12 @@
         <div class="step__screen"><div class="screen"><div class="s-bar"><span class="lights"><i></i><i></i><i></i></span><span class="url">Agent Studio › Monitoring</span></div>
   <div class="s-app no-side">
     <div class="s-main">
-      <div class="s-head"><div><h6>Quality &amp; cost · all agents</h6><p>Production · last 30 days · 100+ tenants</p></div><div class="s-seg"><span>7d</span><span class="on">30d</span><span>90d</span></div></div>
+      <div class="s-head"><div><h6>Quality &amp; cost · all agents</h6><p data-k="rng">Production · last 30 days · 100+ tenants</p></div><div class="s-seg"><span data-vals='{"tc": "84%", "aa": "86%", "jh": "0.90", "cpt": "$0.04", "rng": "Production · last 7 days · 100+ tenants"}'>7d</span><span class="on" data-vals='{"tc": "82%", "aa": "84%", "jh": "0.89", "cpt": "$0.04", "rng": "Production · last 30 days · 100+ tenants"}'>30d</span><span data-vals='{"tc": "79%", "aa": "78%", "jh": "0.86", "cpt": "$0.05", "rng": "Production · last 90 days · 100+ tenants"}'>90d</span></div></div>
       <div class="s-grid4">
-        <div class="s-card s-kpi"><span class="s-lbl">Task completion</span><b>82%</b><span class="d up">SLO ≥ 80%</span></div>
-        <div class="s-card s-kpi"><span class="s-lbl">Answer acceptance</span><b>84%</b><span class="d up">from 61%</span></div>
-        <div class="s-card s-kpi"><span class="s-lbl">Judge ↔ human</span><b>0.89</b><span class="s-faint">agreement</span></div>
-        <div class="s-card s-kpi"><span class="s-lbl">Cost / task</span><b>$0.04</b><span class="d up">SLO ≤ $0.05</span></div>
+        <div class="s-card s-kpi"><span class="s-lbl">Task completion</span><b data-k="tc">82%</b><span class="d up">SLO ≥ 80%</span></div>
+        <div class="s-card s-kpi"><span class="s-lbl">Answer acceptance</span><b data-k="aa">84%</b><span class="d up">from 61%</span></div>
+        <div class="s-card s-kpi"><span class="s-lbl">Judge ↔ human</span><b data-k="jh">0.89</b><span class="s-faint">agreement</span></div>
+        <div class="s-card s-kpi"><span class="s-lbl">Cost / task</span><b data-k="cpt">$0.04</b><span class="d up">SLO ≤ $0.05</span></div>
       </div>
       <div class="s-card" style="margin-top:8px"><div class="s-row"><span class="s-lbl" style="margin:0">Golden-set pass rate by release</span><span class="s-faint" style="font-size:10.5px">— — gate 80%</span></div>
         <div class="s-spark" style="margin-top:8px"><svg viewBox="0 0 100 100" preserveAspectRatio="none">
@@ -336,8 +398,8 @@
     </div>
     <div class="s-panel">
       <div><span class="s-lbl">Step · Create early-warning</span><div class="s-input">Tool: change_tracker.create_notice</div></div>
-      <div><span class="s-lbl">Autonomy</span><div class="s-seg"><span>Suggest</span><span class="on">Approve</span><span>Act</span></div>
-        <p class="s-faint" style="margin-top:6px;font-size:10.5px">Write tools default to “Approve”.</p></div>
+      <div><span class="s-lbl">Autonomy</span><div class="s-seg"><span data-vals='{"au": "Drafts only. A person does the action."}'>Suggest</span><span class="on" data-vals='{"au": "Write tools default to “Approve”."}'>Approve</span><span data-vals='{"au": "⚠︎ Acts without review. Needs an admin override."}'>Act</span></div>
+        <p class="s-faint" data-k="au" style="margin-top:6px;font-size:10.5px">Write tools default to “Approve”.</p></div>
       <div><span class="s-lbl">Escalate below confidence</span><div class="s-row"><div class="s-bar-h" style="flex:1"><i style="width:75%"></i></div><b style="font-size:11.5px">0.75</b></div></div>
       <div><span class="s-lbl">Policies applied</span><div style="display:flex;gap:5px;flex-wrap:wrap"><span class="s-pill brand">No rates to subcontractors</span><span class="s-pill brand">Cite every fact</span><span class="s-pill brand">PII redaction</span></div></div>
       <div class="s-card" style="margin-top:auto"><span class="s-lbl">Release gate</span>
@@ -354,7 +416,8 @@
     </div>
     <div class="s-main">
       <div class="s-head"><div><h6>Commercial confidentiality</h6><p>Applies to all agents · owner: Commercial Director</p></div>
-        <div class="s-seg"><span>Shadow</span><span class="on">Enforce</span></div></div>
+        <div class="s-seg"><span data-vals='{"pm": "<span class="s-pill warn sdot">Shadow mode · logging only</span>"}'>Shadow</span><span class="on" data-vals='{"pm": "<span class="s-pill ok sdot">Enforcing · all agents</span>"}'>Enforce</span></div></div>
+      <div data-k="pm" style="margin:-6px 0 10px"><span class="s-pill ok sdot">Enforcing · all agents</span></div>
       <div class="s-grid2">
         <div class="s-card"><span class="s-lbl">Policy, in plain language</span>
           <p style="font-size:12.5px;line-height:1.55">Commercial rates, margins and contract values must never be shown to anyone with a <b>Subcontractor</b> role — redact them and tell the user why.</p></div>
@@ -392,12 +455,12 @@
   </div></div></div></div><div class="stage__item" data-i="4"><div class="screen"><div class="s-bar"><span class="lights"><i></i><i></i><i></i></span><span class="url">Agent Studio › Monitoring</span></div>
   <div class="s-app no-side">
     <div class="s-main">
-      <div class="s-head"><div><h6>Quality &amp; cost · all agents</h6><p>Production · last 30 days · 100+ tenants</p></div><div class="s-seg"><span>7d</span><span class="on">30d</span><span>90d</span></div></div>
+      <div class="s-head"><div><h6>Quality &amp; cost · all agents</h6><p data-k="rng">Production · last 30 days · 100+ tenants</p></div><div class="s-seg"><span data-vals='{"tc": "84%", "aa": "86%", "jh": "0.90", "cpt": "$0.04", "rng": "Production · last 7 days · 100+ tenants"}'>7d</span><span class="on" data-vals='{"tc": "82%", "aa": "84%", "jh": "0.89", "cpt": "$0.04", "rng": "Production · last 30 days · 100+ tenants"}'>30d</span><span data-vals='{"tc": "79%", "aa": "78%", "jh": "0.86", "cpt": "$0.05", "rng": "Production · last 90 days · 100+ tenants"}'>90d</span></div></div>
       <div class="s-grid4">
-        <div class="s-card s-kpi"><span class="s-lbl">Task completion</span><b>82%</b><span class="d up">SLO ≥ 80%</span></div>
-        <div class="s-card s-kpi"><span class="s-lbl">Answer acceptance</span><b>84%</b><span class="d up">from 61%</span></div>
-        <div class="s-card s-kpi"><span class="s-lbl">Judge ↔ human</span><b>0.89</b><span class="s-faint">agreement</span></div>
-        <div class="s-card s-kpi"><span class="s-lbl">Cost / task</span><b>$0.04</b><span class="d up">SLO ≤ $0.05</span></div>
+        <div class="s-card s-kpi"><span class="s-lbl">Task completion</span><b data-k="tc">82%</b><span class="d up">SLO ≥ 80%</span></div>
+        <div class="s-card s-kpi"><span class="s-lbl">Answer acceptance</span><b data-k="aa">84%</b><span class="d up">from 61%</span></div>
+        <div class="s-card s-kpi"><span class="s-lbl">Judge ↔ human</span><b data-k="jh">0.89</b><span class="s-faint">agreement</span></div>
+        <div class="s-card s-kpi"><span class="s-lbl">Cost / task</span><b data-k="cpt">$0.04</b><span class="d up">SLO ≤ $0.05</span></div>
       </div>
       <div class="s-card" style="margin-top:8px"><div class="s-row"><span class="s-lbl" style="margin:0">Golden-set pass rate by release</span><span class="s-faint" style="font-size:10.5px">— — gate 80%</span></div>
         <div class="s-spark" style="margin-top:8px"><svg viewBox="0 0 100 100" preserveAspectRatio="none">
@@ -453,6 +516,34 @@
       <div class="tr__note">Early-warning notice issued, with 5 citations</div></div>
   </div>
   <div class="legend"><span><i style="border-color:var(--hue);background:color-mix(in srgb,var(--hue) 20%,transparent)"></i>Governance control fired</span><span><i style="border-style:dashed"></i>Human in the loop</span><span>Every row is written to the audit log.</span></div>
+        <div class="shot scroll-x reveal"><div class="screen"><div class="s-bar"><span class="lights"><i></i><i></i><i></i></span><span class="url">Agent Studio — Approvals</span></div>
+  <div class="s-app wide-side">
+    <div class="s-side"><div class="org"><i></i>Agent Studio</div><a>Agents</a><a class="on">Approvals</a><a>Audit log</a><span class="grp">Quality</span><a>Evals</a><a>Monitoring</a></div>
+    <div class="s-main"><div class="s-head"><div><h6>Approvals</h6><p>14 waiting · oldest 5 h</p></div><div class="s-seg"><span class="on">Mine</span><span>Team</span></div></div>
+      <table class="s-tbl"><tbody><tr data-swap="0" class=sel><td><b>Early-warning notice</b><br><span class="s-faint">Delay early-warning · Riverside Data Hall</span></td><td><span class="s-pill warn">0.68</span></td></tr><tr data-swap="1"><td><b>Client weekly summary</b><br><span class="s-faint">Weekly roll-up · Harbour Campus</span></td><td><span class="s-pill warn">0.71</span></td></tr><tr data-swap="2"><td><b>Close safety observation</b><br><span class="s-faint">Safety follow-up · North Data Centre</span></td><td><span class="s-pill warn">0.62</span></td></tr></tbody></table></div>
+    <div class="s-panel" data-swap-target><div class="s-row"><span class="s-pill warn sdot">Needs approval</span><span class="s-faint">confidence 0.68 &lt; 0.75</span></div>
+      <h6 style="margin:2px 0 0;font-size:15px;font-weight:700">Early-warning notice</h6><p class="s-faint" style="margin-top:-6px">Delay early-warning · Riverside Data Hall</p>
+      <div class="s-card"><span class="s-lbl">Proposed action</span>Create notice: L3 steel delay is likely to affect the L3 deck pour (critical path).</div>
+      <div><span class="s-lbl">Evidence</span><span class="s-cite">D-0303</span> <span class="s-cite">ISS-214</span> <span class="s-cite">P6-L3-140</span> </div>
+      <div class="s-card" style="font-size:11.5px"><span class="s-lbl">Policy checks</span>✓ No commercial values for subcontractors &nbsp; ✓ Every fact cited</div>
+      <div style="display:flex;gap:6px;margin-top:auto"><span class="s-btn pri">Approve</span><span class="s-btn">Reject</span></div></div>
+  </div><template data-for="0"><div class="s-row"><span class="s-pill warn sdot">Needs approval</span><span class="s-faint">confidence 0.68 &lt; 0.75</span></div>
+      <h6 style="margin:2px 0 0;font-size:15px;font-weight:700">Early-warning notice</h6><p class="s-faint" style="margin-top:-6px">Delay early-warning · Riverside Data Hall</p>
+      <div class="s-card"><span class="s-lbl">Proposed action</span>Create notice: L3 steel delay is likely to affect the L3 deck pour (critical path).</div>
+      <div><span class="s-lbl">Evidence</span><span class="s-cite">D-0303</span> <span class="s-cite">ISS-214</span> <span class="s-cite">P6-L3-140</span> </div>
+      <div class="s-card" style="font-size:11.5px"><span class="s-lbl">Policy checks</span>✓ No commercial values for subcontractors &nbsp; ✓ Every fact cited</div>
+      <div style="display:flex;gap:6px;margin-top:auto"><span class="s-btn pri">Approve</span><span class="s-btn">Reject</span></div></template><template data-for="1"><div class="s-row"><span class="s-pill warn sdot">Needs approval</span><span class="s-faint">confidence 0.71 &lt; 0.75</span></div>
+      <h6 style="margin:2px 0 0;font-size:15px;font-weight:700">Client weekly summary</h6><p class="s-faint" style="margin-top:-6px">Weekly roll-up · Harbour Campus</p>
+      <div class="s-card"><span class="s-lbl">Proposed action</span>Send summary to client: 3 activities slipped, 2 recovered; RFI-88 still blocking façade.</div>
+      <div><span class="s-lbl">Evidence</span><span class="s-cite">D-0311</span> </div>
+      <div class="s-card" style="font-size:11.5px"><span class="s-lbl">Policy checks</span>✓ No commercial values for subcontractors &nbsp; ✓ Every fact cited</div>
+      <div style="display:flex;gap:6px;margin-top:auto"><span class="s-btn pri">Approve</span><span class="s-btn">Reject</span></div></template><template data-for="2"><div class="s-row"><span class="s-pill warn sdot">Needs approval</span><span class="s-faint">confidence 0.62 &lt; 0.75</span></div>
+      <h6 style="margin:2px 0 0;font-size:15px;font-weight:700">Close safety observation</h6><p class="s-faint" style="margin-top:-6px">Safety follow-up · North Data Centre</p>
+      <div class="s-card"><span class="s-lbl">Proposed action</span>Mark OBS-41 as closed: photo shows guard rail reinstated.</div>
+      <div><span class="s-lbl">Evidence</span><span class="s-cite">PH-0306</span> </div>
+      <div class="s-card" style="font-size:11.5px"><span class="s-lbl">Policy checks</span>✓ No commercial values for subcontractors &nbsp; ✓ Every fact cited</div>
+      <div style="display:flex;gap:6px;margin-top:auto"><span class="s-btn pri">Approve</span><span class="s-btn">Reject</span></div></template></div></div>
+        <p class="shot__cap"><b>Where the escalation lands.</b> Low-confidence and high-impact actions wait here with their evidence and policy checks. Click a row, then Approve or Reject.</p>
         <div class="cols-3" style="margin-top:28px">
   <div class="tile"><small>Visibility</small><h4>Every run is a trace</h4><p>Retrievals, model calls, tool proposals, policy decisions and approvals, searchable per tenant and per agent.</p></div>
   <div class="tile"><small>Evaluation</small><h4>Every change is gated</h4><p>Golden sets plus a judge calibrated against experts. A prompt, model or retrieval change can’t ship if it’s worse.</p></div>
@@ -511,8 +602,12 @@
       <a href="../../">Home ↑</a>
     </div>
   </footer>
-  <script src="../../case.js?v=12" defer></script>
+  <script src="../../case.js?v=13" defer></script>
   <script>
+document.addEventListener('click', function (e) {
+  var p = e.target.closest('.audio .play'); if (p) { p.parentElement.classList.toggle('on'); }
+});
+
 (function () {
   var stage = document.querySelector('.stage');
   if (!stage) return;

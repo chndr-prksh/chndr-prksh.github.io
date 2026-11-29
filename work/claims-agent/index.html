@@ -16,10 +16,71 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../../styles.css?v=12">
-  <link rel="stylesheet" href="../../case.css?v=12">
-  <link rel="stylesheet" href="../../cs2.css?v=12">
+  <link rel="stylesheet" href="../../styles.css?v=13">
+  <link rel="stylesheet" href="../../case.css?v=13">
+  <link rel="stylesheet" href="../../cs2.css?v=13">
   <style>
+.vi .s-tbl td { padding: 11px 14px; }
+.vi .mic { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--a-brand-soft); font-size: 13px; }
+.audio { display: grid; grid-template-columns: 30px 1fr auto; gap: 10px; align-items: center; padding: 8px 10px; border-radius: 10px; background: var(--a-bg); box-shadow: 0 0 0 .5px var(--a-line); }
+.audio .play { width: 28px; height: 28px; border-radius: 50%; background: var(--a-brand); position: relative; cursor: pointer; }
+.audio .play::after { content: ""; position: absolute; left: 11px; top: 8px; border-left: 9px solid #fff; border-top: 6px solid transparent; border-bottom: 6px solid transparent; }
+.audio.on .play::after { left: 9px; top: 9px; width: 3px; height: 10px; border: 0; background: #fff; box-shadow: 6px 0 0 #fff; }
+.audio .aw { display: flex; align-items: center; gap: 2px; height: 26px; }
+.audio .aw i { flex: 1; border-radius: 2px; background: var(--a-faint); opacity: .55; }
+.audio.on .aw i { background: var(--a-brand); opacity: 1; animation: pw 1s ease-in-out infinite; }
+.preview .s-app { grid-template-columns: 130px minmax(0, 1fr); min-height: 460px; }
+.pv-side { align-items: center; gap: 10px; padding-top: 16px; }
+.pv-side a { flex-direction: column; gap: 6px; font-size: 11px; color: var(--a-muted); padding: 6px; width: 100%; }
+.pv-side a::before { display: none; }
+.pv-side .thumb { width: 62px; height: 80px; background: #fff; border-radius: 3px; box-shadow: 0 1px 3px rgba(0,0,0,.25); display: grid; gap: 4px; padding: 10px 8px; align-content: start; }
+.pv-side .thumb i { height: 3px; border-radius: 2px; background: #d7d7dc; }
+.pv-side .thumb i:first-child { width: 70%; background: #b4b4bb; }
+.pv-side a.on { background: transparent; color: var(--a-text); }
+.pv-side a.on .thumb { box-shadow: 0 0 0 3px var(--a-brand); }
+.pv-main { background: var(--a-bg3); padding: 22px; display: flex; flex-direction: column; gap: 14px; }
+.pg { background: #fff; color: #1d1d1f; border-radius: 2px; box-shadow: 0 2px 10px rgba(0,0,0,.18); padding: 28px 30px; min-height: 340px; font-family: "Iowan Old Style", "Fraunces", Georgia, serif; }
+.pg-k { font: 600 10.5px/1 -apple-system, sans-serif; text-transform: uppercase; letter-spacing: .08em; color: #b9462c; }
+.pg h3 { margin: 12px 0 6px; font-size: 24px; font-weight: 500; line-height: 1.15; }
+.pg-s { color: #6e6e73; font-size: 14px; }
+.pg-meta { margin: 24px 0; display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid #e5e5ea; border-bottom: 1px solid #e5e5ea; }
+.pg-meta div { padding: 12px 8px; font-size: 22px; }
+.pg-meta small { display: block; font: 500 10px/1.2 -apple-system, sans-serif; color: #8e8e93; margin-bottom: 4px; }
+.pg-f { font: 400 11.5px/1.4 -apple-system, sans-serif; color: #8e8e93; }
+.pg-t { width: 100%; border-collapse: collapse; margin-top: 12px; font: 400 12.5px/1.4 -apple-system, sans-serif; }
+.pg-t th { text-align: left; font-weight: 600; color: #6e6e73; border-bottom: 1px solid #d1d1d6; padding: 6px 4px; font-size: 11px; }
+.pg-t td { border-bottom: 1px solid #ececf0; padding: 7px 4px; }
+.pg-t tr.gap td { color: #d70015; background: rgba(255,59,48,.06); }
+.pg-t .s-cite { background: rgba(0,122,255,.12); color: #007aff; }
+.pg-ph { margin-top: 14px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.pg-ph i { display: block; height: 110px; border-radius: 2px; background: linear-gradient(160deg, #9aa3a8, #6b7378 60%, #b5a78c); }
+.pg-ph i.b { background: linear-gradient(160deg, #8a96a3, #4f5d6b 55%, #c9a26a); }
+.pg-ph i.c { background: linear-gradient(160deg, #a7b0b8, #77828c 50%, #d8c3a0); }
+.pg-ph small { display: block; margin-top: 6px; font: 400 10.5px/1.3 -apple-system, sans-serif; color: #6e6e73; }
+.pg-src { margin-top: 12px; display: grid; gap: 7px; font: 400 12.5px/1.4 -apple-system, sans-serif; list-style: none; padding: 0; }
+.pg-src b { display: inline-block; width: 86px; color: #007aff; font-weight: 600; }
+.pv-bar { display: flex; align-items: center; gap: 12px; }
+.rep { display: flex; align-items: center; gap: 12px; }
+.ring { width: 66px; height: 66px; border-radius: 50%; display: grid; place-items: center; text-align: center; background: conic-gradient(#ff9f0a 0 92%, var(--a-fill) 0); position: relative; flex: none; }
+.ring::before { content: ""; position: absolute; inset: 6px; border-radius: 50%; background: var(--a-bg); }
+.ring b, .ring small { position: relative; }
+.ring b { font-size: 19px; line-height: 1; display: block; }
+.ring small { font-size: 8.5px; color: var(--a-muted); }
+.rep-t b { display: block; font-size: 14px; }
+.rep-t span { font-size: 11px; color: var(--a-muted); }
+.cbars { display: flex; align-items: flex-end; gap: 5px; height: 64px; margin-top: 8px; }
+.cbars i { flex: 1; border-radius: 4px 4px 2px 2px; background: linear-gradient(180deg, #ff9f0a, #ff7a00); transition: height .4s; }
+.shot { margin-top: 22px; }
+.shot__cap { margin-top: 12px; font-size: 13.5px; color: var(--faint); }
+.shot__cap b { color: var(--muted); font-weight: 600; }
+.scroll-x { overflow-x: auto; padding-bottom: 10px; }
+.scroll-x > .screen { min-width: 860px; }
+.side-by { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 34px; align-items: center; }
+.side-by p { font-size: 16px; line-height: 1.65; color: var(--muted); }
+.side-by p + p { margin-top: 12px; }
+.side-by b { color: var(--text); }
+@media (max-width: 900px) { .side-by { grid-template-columns: 1fr; } .side-by .phone { justify-self: center; } }
+
 .c-hero { padding-top: clamp(36px, 5vw, 70px); padding-bottom: 40px; }
 .cover { --ink: #1b1a17; --paper: #fbf8f1; position: relative; margin-top: 6px; padding: clamp(26px, 4vw, 48px); border-radius: 6px; background: var(--paper); color: var(--ink); box-shadow: 0 1px 0 rgba(0,0,0,.05), 0 30px 60px -30px rgba(0,0,0,.5); background-image: linear-gradient(90deg, transparent 54px, rgba(214, 90, 60, .25) 54px, rgba(214, 90, 60, .25) 55px, transparent 55px); }
 .cover__top { display: flex; gap: 10px 24px; flex-wrap: wrap; align-items: center; font: 500 11.5px/1 var(--mono); text-transform: uppercase; letter-spacing: .08em; color: #6b665c; padding-left: 40px; }
@@ -81,7 +142,7 @@
 .draft .cut span { display: block; margin-top: 4px; font: 500 12px/1.4 var(--mono); color: #c4302b; }
 
 .scr { overflow-x: auto; padding-bottom: 8px; }
-.scr .screen { min-width: 860px; }
+.scr .screen { min-width: 740px; }
 .ex--wide .ex__main { min-width: 0; }
 
 .proc { list-style: none; counter-reset: p; margin-top: 18px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
@@ -229,15 +290,35 @@
         <aside class="ex__note"><span>PM note</span><h4>The agent never submits</h4><p>It drafts and assembles an evidence pack. The commercial team decides entitlement, tone and submission. It’s less “magic” in a demo, and far more trust from the people who are accountable.</p></aside>
       </section>
       <section class="ex reveal ex--wide">
-        <div class="ex__main"><p class="ex__k">Exhibit E</p><h2>How it works</h2><div class="flow"><div class="flow__row" style="--cols:5"><div class="node"><small>Contemporaneous records</small><b>Site diaries</b><span>labour, plant, stand-downs</span></div><div class="node"><b>Issues</b><span>blockers with timestamps</span></div><div class="node"><b>Channels</b><span>site chat, supplier messages</span></div><div class="node"><b>Photos</b><span>time and location from metadata</span></div><div class="node"><b>Schedule</b><span>baseline vs. actual</span></div></div><div class="flow__row chain" style="--cols:5"><div class="node"><small>Agents</small><b>Event extractor</b><span>turns each record into dated events</span></div><div class="node node--hot"><b>Linker</b><span>events → activities, parties, locations</span></div><div class="node"><b>Chronology builder</b><span>one ordered, de-duplicated timeline</span></div><div class="node node--hot"><b>Narrative drafter</b><span>cite every fact or drop it</span></div><div class="node node--hot"><b>Gap finder</b><span>weak or missing evidence</span></div></div><div class="flow__row" style="--cols:3"><div class="node node--human"><small>People decide</small><b>Commercial reviewer</b><span>edits, decides position, signs off</span></div><div class="node"><b>Evidence pack</b><span>chronological PDF with every source attached</span></div><div class="node"><b>Feedback</b><span>reviewer edits become eval cases</span></div></div></div></div>
+        <div class="ex__main"><p class="ex__k">Exhibit E</p><h2>The output</h2><p class="lede2">What leaves the building: a chronological evidence pack where every statement links to its source. Click through the pages.</p><div class="scr"><div class="screen preview"><div class="s-bar"><span class="lights"><i></i><i></i><i></i></span><span class="url">EOT-07 Evidence Pack.pdf — 4 pages</span></div>
+  <div class="s-app">
+    <div class="s-side pv-side"><a data-swap="0" class=on><span class="thumb"><i></i><i></i><i></i></span>Cover</a><a data-swap="1"><span class="thumb"><i></i><i></i><i></i></span>Chronology</a><a data-swap="2"><span class="thumb"><i></i><i></i><i></i></span>Photos</a><a data-swap="3"><span class="thumb"><i></i><i></i><i></i></span>Sources</a></div>
+    <div class="s-main pv-main"><div data-swap-target><div class="pg"><p class="pg-k">Evidence pack · EOT-07</p><h3>Late structural steel delivery, Level 3</h3><p class="pg-s">Riverside Data Hall, Phase 2 · delay window 03–21 Mar</p>
+      <div class="pg-meta"><div><small>Events</small>14</div><div><small>Sources</small>14</div><div><small>Unsupported statements</small>0</div><div><small>Open gaps</small>1</div></div>
+      <p class="pg-f">Prepared by Claims Agent · reviewed and signed by the Commercial team</p></div></div>
+      <div class="pv-bar"><span class="s-btn">Export evidence pack</span><span class="s-faint">Every statement links to its source record</span></div></div>
+  </div><template data-for="0"><div class="pg"><p class="pg-k">Evidence pack · EOT-07</p><h3>Late structural steel delivery, Level 3</h3><p class="pg-s">Riverside Data Hall, Phase 2 · delay window 03–21 Mar</p>
+      <div class="pg-meta"><div><small>Events</small>14</div><div><small>Sources</small>14</div><div><small>Unsupported statements</small>0</div><div><small>Open gaps</small>1</div></div>
+      <p class="pg-f">Prepared by Claims Agent · reviewed and signed by the Commercial team</p></div></template><template data-for="1"><div class="pg"><p class="pg-k">Section 2 · Chronology</p><table class="pg-t"><tr><th>Date</th><th>Event</th><th>Source</th></tr>
+      <tr><td>03 Mar</td><td>Delivery missed; crane stood down 6 h</td><td><span class="s-cite">D-0303</span></td></tr>
+      <tr><td>04 Mar</td><td>Supplier confirms 11 Mar</td><td><span class="s-cite">CH-118</span></td></tr>
+      <tr><td>05 Mar</td><td>L3 erection blocked (critical path)</td><td><span class="s-cite">ISS-214</span> <span class="s-cite">P6-L3-140</span></td></tr>
+      <tr><td>06 Mar</td><td>Laydown area empty</td><td><span class="s-cite">PH-0306</span></td></tr>
+      <tr><td>11 Mar</td><td>Partial delivery, ~40%</td><td><span class="s-cite">D-0311</span></td></tr>
+      <tr class="gap"><td>14–16 Mar</td><td>No record: requested from site</td><td>—</td></tr>
+      <tr><td>21 Mar</td><td>Erection complete</td><td><span class="s-cite">D-0321</span></td></tr></table></div></template><template data-for="2"><div class="pg"><p class="pg-k">Appendix A · Photographs</p><div class="pg-ph"><div><i></i><small>PH-0306 · 06 Mar 07:58 · gridline C laydown</small></div><div><i class="b"></i><small>PH-0311 · 11 Mar 10:12 · partial delivery</small></div><div><i class="c"></i><small>PH-0321 · 21 Mar 16:40 · erection complete</small></div></div></div></template><template data-for="3"><div class="pg"><p class="pg-k">Appendix B · Source index</p><ol class="pg-src"><li><b>D-0303</b> Site diary, 03 Mar, Shift Manager</li><li><b>CH-118</b> Site chat, 04 Mar 08:12</li><li><b>ISS-214</b> Issue, opened 05 Mar</li><li><b>P6-L3-140</b> Programme activity, rev. 14</li><li><b>PH-0306</b> Photo, 06 Mar 07:58</li><li><b>D-0311</b> Site diary, 11 Mar</li><li><b>E-0312</b> Email, 12 Mar</li><li><b>D-0321</b> Site diary, 21 Mar</li></ol></div></template></div></div></div>
+        <aside class="ex__note"><span>PM note</span><h4>The pack is the product</h4><p>Commercial teams are judged on what they submit, so I designed backwards from the evidence pack. Every page carries its sources, and a gap is shown, never quietly papered over.</p></aside>
+      </section>
+      <section class="ex reveal ex--wide">
+        <div class="ex__main"><p class="ex__k">Exhibit F</p><h2>How it works</h2><div class="flow"><div class="flow__row" style="--cols:5"><div class="node"><small>Contemporaneous records</small><b>Site diaries</b><span>labour, plant, stand-downs</span></div><div class="node"><b>Issues</b><span>blockers with timestamps</span></div><div class="node"><b>Channels</b><span>site chat, supplier messages</span></div><div class="node"><b>Photos</b><span>time and location from metadata</span></div><div class="node"><b>Schedule</b><span>baseline vs. actual</span></div></div><div class="flow__row chain" style="--cols:5"><div class="node"><small>Agents</small><b>Event extractor</b><span>turns each record into dated events</span></div><div class="node node--hot"><b>Linker</b><span>events → activities, parties, locations</span></div><div class="node"><b>Chronology builder</b><span>one ordered, de-duplicated timeline</span></div><div class="node node--hot"><b>Narrative drafter</b><span>cite every fact or drop it</span></div><div class="node node--hot"><b>Gap finder</b><span>weak or missing evidence</span></div></div><div class="flow__row" style="--cols:3"><div class="node node--human"><small>People decide</small><b>Commercial reviewer</b><span>edits, decides position, signs off</span></div><div class="node"><b>Evidence pack</b><span>chronological PDF with every source attached</span></div><div class="node"><b>Feedback</b><span>reviewer edits become eval cases</span></div></div></div></div>
         <aside class="ex__note"><span>PM note</span><h4>Why a pipeline, not one big prompt</h4><p>Each specialised step (extract, link, build the timeline, draft, find gaps) can be tested on its own, so a citation failure is traced to its cause rather than argued about.</p></aside>
       </section>
       <section class="ex reveal">
-        <div class="ex__main"><p class="ex__k">Exhibit F</p><h2>Alternatives considered</h2><div class="tbl-wrap"><table class="tbl"><thead><tr><th>Option</th><th>Upside</th><th>Downside</th><th>Call</th></tr></thead><tbody><tr><td>Chat with project records</td><td>Already existed; flexible</td><td>No timeline or causality; nothing to audit</td><td><span class="v v--no">Not enough</span></td></tr><tr><td>Fill in a claim template</td><td>Predictable</td><td>Can’t reason across photos, chat and schedules</td><td><span class="v v--no">Rejected</span></td></tr><tr><td>One long-context model pass</td><td>Simple to build</td><td>Weak citations, high cost, doesn’t scale to a full project history</td><td><span class="v v--no">Rejected</span></td></tr><tr class="pick"><td>Specialised agents with cite-or-drop</td><td>Each step testable; citations enforced</td><td>More parts to run</td><td><span class="v v--go">The bet</span></td></tr></tbody></table></div></div>
+        <div class="ex__main"><p class="ex__k">Exhibit G</p><h2>Alternatives considered</h2><div class="tbl-wrap"><table class="tbl"><thead><tr><th>Option</th><th>Upside</th><th>Downside</th><th>Call</th></tr></thead><tbody><tr><td>Chat with project records</td><td>Already existed; flexible</td><td>No timeline or causality; nothing to audit</td><td><span class="v v--no">Not enough</span></td></tr><tr><td>Fill in a claim template</td><td>Predictable</td><td>Can’t reason across photos, chat and schedules</td><td><span class="v v--no">Rejected</span></td></tr><tr><td>One long-context model pass</td><td>Simple to build</td><td>Weak citations, high cost, doesn’t scale to a full project history</td><td><span class="v v--no">Rejected</span></td></tr><tr class="pick"><td>Specialised agents with cite-or-drop</td><td>Each step testable; citations enforced</td><td>More parts to run</td><td><span class="v v--go">The bet</span></td></tr></tbody></table></div></div>
         <aside class="ex__note"><span>PM note</span><h4>Photos are evidence too</h4><p>Vision captions plus photo metadata (time and location) let “the laydown area was empty on 6 March” be proven. I limited processing to the delay window to control cost.</p></aside>
       </section>
       <section class="ex reveal ex--wide">
-        <div class="ex__main"><p class="ex__k">Exhibit G</p><h2>How we knew it was right</h2><div class="mtree">
+        <div class="ex__main"><p class="ex__k">Exhibit H</p><h2>How we knew it was right</h2><div class="mtree">
             <div class="ns"><h5>North star</h5><p>Evidence packs accepted by reviewers with only light edits</p><small>It counts value the commercial team actually used, not drafts generated.</small></div>
             <div><h5>Input metrics — what we move</h5><ul><li>Time to first cited draft<span>from a blank page</span></li><li>Citation support rate<span>sentence ↔ source</span></li><li>Gap recall vs. experts<span>missed gaps are costly</span></li><li>Reviewer edit distance<span>how much was rewritten</span></li></ul></div>
             <div class="guard"><h5>Guardrails — what must not break</h5><ul><li>Unsupported statements in exported packs<span>target 0</span></li><li>Wrong event-to-activity links<span>blocks release</span></li><li>Reviewer override rate<span>trust signal</span></li></ul></div>
@@ -276,7 +357,11 @@
       <a href="../../">Home ↑</a>
     </div>
   </footer>
-  <script src="../../case.js?v=12" defer></script>
-  <script></script>
+  <script src="../../case.js?v=13" defer></script>
+  <script>
+document.addEventListener('click', function (e) {
+  var p = e.target.closest('.audio .play'); if (p) { p.parentElement.classList.toggle('on'); }
+});
+</script>
 </body>
 </html>

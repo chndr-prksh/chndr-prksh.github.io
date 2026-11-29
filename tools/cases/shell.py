@@ -2,7 +2,7 @@
 import os
 from lib import SITE, CASES, BLURB, LOGO, ICON_SUN, ICON_MOON
 
-V = '12'
+V = '13'
 
 
 def shell(slug, title, desc, hue, company, crumb, body, css='', js='', body_class=''):

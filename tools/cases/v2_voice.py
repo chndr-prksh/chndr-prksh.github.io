@@ -2,6 +2,7 @@
 from lib import mtree, evalstack
 from shell import shell, crumbs, sec_head, meta_line
 from c4_voice import phone2
+import screens2
 
 import random
 random.seed(7)
@@ -99,7 +100,15 @@ body = f'''
 
     <section class="sec sec--tint">
       <div class="wrap">
-        {sec_head('03 — Where it runs', 'The data boundary <em>is the product</em>',
+        {sec_head('03 — Where it lands', 'In the office, it’s <em>just a better issue</em>',
+                  'Voice-captured issues arrive in the same tracker as everything else, structured, assigned and with the recording and transcript attached. Click an issue, then press play.')}
+        <div class="scroll-x reveal">{screens2.issue_inbox()}</div>
+      </div>
+    </section>
+
+    <section class="sec">
+      <div class="wrap">
+        {sec_head('04 — Where it runs', 'The data boundary <em>is the product</em>',
                   'For nuclear and data-centre programmes, the question wasn’t “how accurate is it?” but “where does the audio go?”. So I specified the whole pipeline to fit on one server inside their network, and made that the standard package.')}
         {boundary}
         <div class="cols-3" style="margin-top:16px">
@@ -110,9 +119,9 @@ body = f'''
       </div>
     </section>
 
-    <section class="sec">
+    <section class="sec sec--tint">
       <div class="wrap">
-        {sec_head('04 — Quality', 'Measured on <em>site audio</em>, not benchmarks')}
+        {sec_head('05 — Quality', 'Measured on <em>site audio</em>, not benchmarks')}
         {evalstack([
             ('Site audio golden set', 'Real recordings grouped by noise level, accent and trade, with expert transcripts and expected fields.', 'before release'),
             ('Error rate on site terms', 'Gridlines, tags and trade names scored separately, because that’s where generic models fail.', 'every model change'),
@@ -126,9 +135,9 @@ body = f'''
       </div>
     </section>
 
-    <section class="sec sec--tint">
+    <section class="sec">
       <div class="wrap">
-        {sec_head('05 — Looking back', 'What I’d do <em>differently</em>')}
+        {sec_head('06 — Looking back', 'What I’d do <em>differently</em>')}
         <div class="reflect">
           <div><i>1</i><h4>Record site audio before picking a model</h4><p>Benchmarks misled us early. A small set of real site recordings told us more than any leaderboard.</p></div>
           <div><i>2</i><h4>The server is part of the product</h4><p>Install time, monitoring and updates on customer hardware mattered as much as accuracy. I’d spec them from day one.</p></div>
@@ -138,7 +147,7 @@ body = f'''
     </section>
 '''
 
-css = '''
+css = screens2.CSS + '''
 .v-hero { padding-top: clamp(40px, 6vw, 80px); }
 .h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(40px, 6vw, 80px); line-height: 1; letter-spacing: -0.035em; max-width: 16ch; }
 .h1 em { font-style: italic; color: var(--hue); }
@@ -242,7 +251,7 @@ css = '''
 @media (prefers-reduced-motion: reduce) { .wav i { animation: none; } }
 '''
 
-js = '''
+js = screens2.JS + '''
 (function () {
   var btns = document.querySelectorAll('.st'), views = document.querySelectorAll('.sv');
   function show(i) {

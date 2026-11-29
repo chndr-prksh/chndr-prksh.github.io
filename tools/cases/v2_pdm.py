@@ -2,6 +2,7 @@
 import json
 from lib import mtree
 from shell import shell, crumbs, sec_head, meta_line
+import screens2
 
 DAYS = [
     # day, weekday, risk, note, signals, event, kind
@@ -52,7 +53,7 @@ body = f'''
       </div>
     </header>
 
-    <section class="sec replay" id="replay">
+    <section class="sec sec--tint replay" id="replay">
       <div class="wrap">
         <div class="replay__top">
           <div><p class="ch-num">01 — Replay</p><h2 class="h2">14 days in the life of one crane</h2></div>
@@ -78,9 +79,17 @@ body = f'''
       </div>
     </section>
 
+    <section class="sec">
+      <div class="wrap">
+        {sec_head('02 — The product', 'The board a planner opens <em>every morning</em>',
+                  'Assets are ranked by what a failure would stop on the schedule, not just by risk. Click any asset to see why it’s flagged, then draft the work order.')}
+        <div class="scroll-x reveal">{screens2.asset_board()}</div>
+      </div>
+    </section>
+
     <section class="sec sec--tint">
       <div class="wrap">
-        {sec_head('02 — The key decision', 'LLMs read and explain. <em>A model predicts.</em>',
+        {sec_head('03 — The key decision', 'LLMs read and explain. <em>A model predicts.</em>',
                   'The tempting pitch was “ask the LLM if the crane will fail”. But an LLM isn’t a calibrated forecaster, and you can’t backtest a vibe. So I split the work three ways, each part doing what it’s good at.')}
         <div class="labour">
           <div class="lab"><small>Step 1 · LLM</small><h4>Read</h4><div class="io"><span class="in">“stood down 25 min, same leak at slew ring”</span><span class="arr">↓</span><span class="out">{{asset: TC-02, component: slew-ring hydraulics, symptom: leak, repeat: true, downtime_min: 25}}</span></div><p>Turns messy diary text into typed events. Checked against labelled notes.</p></div>
@@ -97,7 +106,7 @@ body = f'''
 
     <section class="sec">
       <div class="wrap">
-        {sec_head('03 — Alert design', 'An alert people <em>don’t ignore</em>',
+        {sec_head('04 — Alert design', 'An alert people <em>don’t ignore</em>',
                   'Plant managers had already learned to tune out systems that cry wolf. So the alert itself was the product. Each part of it answers an objection I heard in discovery.')}
         <div class="alertgrid"><div>{alert}</div><div class="annos">{anno}</div></div>
       </div>
@@ -105,7 +114,7 @@ body = f'''
 
     <section class="sec sec--tint">
       <div class="wrap">
-        {sec_head('04 — The threshold', 'Where to alert is <em>a business decision</em>, not a model setting',
+        {sec_head('05 — The threshold', 'Where to alert is <em>a business decision</em>, not a model setting',
                   'I set the threshold with operations by pricing each outcome, then capped alerts per site per week so precision couldn’t quietly erode.')}
         <div class="matrix">
           <div class="mx-h"></div><div class="mx-h">Asset fails</div><div class="mx-h">Asset is fine</div>
@@ -117,7 +126,7 @@ body = f'''
 
     <section class="sec">
       <div class="wrap">
-        {sec_head('05 — Proving it', 'Backtest, shadow, then a few sites, <em>in that order</em>')}
+        {sec_head('06 — Proving it', 'Backtest, shadow, then a few sites, <em>in that order</em>')}
         <ol class="road">
           <li><small>Step 1</small><b>Backtest</b><span>Replayed past diaries against known breakdowns: were they flagged, and how early?</span><em>exit: useful warning time on most failures</em></li>
           <li><small>Step 2</small><b>Shadow</b><span>Scored live but showed nothing, then compared with what actually broke.</span><em>exit: precision at the agreed threshold</em></li>
@@ -133,7 +142,7 @@ body = f'''
 
     <section class="sec sec--tint">
       <div class="wrap">
-        {sec_head('06 — Looking back', 'What I’d do <em>differently</em>')}
+        {sec_head('07 — Looking back', 'What I’d do <em>differently</em>')}
         <div class="reflect">
           <div><i>1</i><h4>Collect outcome labels from day one</h4><p>The model is only as good as its record of what actually broke. I’d add a one-tap “what failed” field to the diary before building any model.</p></div>
           <div><i>2</i><h4>Let the alert budget vary by site</h4><p>Sites differ a lot in how noisy their diaries are. A single global cap was too blunt.</p></div>
@@ -143,7 +152,7 @@ body = f'''
     </section>
 '''
 
-css = '''
+css = screens2.CSS + '''
 .pm-hero { padding-top: clamp(40px, 6vw, 80px); }
 .pm-kicker { font: 500 12px/1 var(--mono); color: var(--hue); text-transform: uppercase; letter-spacing: .08em; margin-bottom: 16px; display: flex; align-items: center; gap: 10px; }
 .pm-kicker::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--hue); box-shadow: 0 0 0 5px color-mix(in srgb, var(--hue) 22%, transparent); animation: blink 2s infinite; }
@@ -248,7 +257,7 @@ css = '''
 }
 '''
 
-js = '''
+js = screens2.JS + '''
 (function () {
   var D = ''' + data + ''';
   var chart = document.getElementById('chart'), daysEl = document.getElementById('days');

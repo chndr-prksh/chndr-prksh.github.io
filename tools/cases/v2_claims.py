@@ -2,6 +2,7 @@
 from lib import table, mtree
 from shell import shell, crumbs, meta_line
 from c2_claims import workspace, arch
+import screens2
 
 
 def exhibit(letter, title, body, note_h, note_p, wide=False):
@@ -65,15 +66,17 @@ body = f'''
                'Precision over recall', 'In a dispute, one invented fact undermines the whole document. I made “cite or drop” a hard constraint, not a style guide. Drafts got shorter, and reviewers preferred adding to deleting.')}
       {exhibit('D', 'The workspace', '<p class="lede2">Three views at once: what happened, the argument, and how strong it is. Every citation opens its source.</p>' + f'<div class="scr">{workspace}</div>',
                'The agent never submits', 'It drafts and assembles an evidence pack. The commercial team decides entitlement, tone and submission. It’s less “magic” in a demo, and far more trust from the people who are accountable.', wide=True)}
-      {exhibit('E', 'How it works', arch,
+      {exhibit('E', 'The output', '<p class="lede2">What leaves the building: a chronological evidence pack where every statement links to its source. Click through the pages.</p>' + f'<div class="scr">{screens2.evidence_pack()}</div>',
+               'The pack is the product', 'Commercial teams are judged on what they submit, so I designed backwards from the evidence pack. Every page carries its sources, and a gap is shown, never quietly papered over.', wide=True)}
+      {exhibit('F', 'How it works', arch,
                'Why a pipeline, not one big prompt', 'Each specialised step (extract, link, build the timeline, draft, find gaps) can be tested on its own, so a citation failure is traced to its cause rather than argued about.', wide=True)}
-      {exhibit('F', 'Alternatives considered', table(['Option', 'Upside', 'Downside', 'Call'], [
+      {exhibit('G', 'Alternatives considered', table(['Option', 'Upside', 'Downside', 'Call'], [
                 ['Chat with project records', 'Already existed; flexible', 'No timeline or causality; nothing to audit', '<span class="v v--no">Not enough</span>'],
                 ['Fill in a claim template', 'Predictable', 'Can’t reason across photos, chat and schedules', '<span class="v v--no">Rejected</span>'],
                 ['One long-context model pass', 'Simple to build', 'Weak citations, high cost, doesn’t scale to a full project history', '<span class="v v--no">Rejected</span>'],
                 ['Specialised agents with cite-or-drop', 'Each step testable; citations enforced', 'More parts to run', '<span class="v v--go">The bet</span>']], pick=3),
                'Photos are evidence too', 'Vision captions plus photo metadata (time and location) let “the laydown area was empty on 6 March” be proven. I limited processing to the delay window to control cost.')}
-      {exhibit('G', 'How we knew it was right', mtree('Evidence packs accepted by reviewers with only light edits',
+      {exhibit('H', 'How we knew it was right', mtree('Evidence packs accepted by reviewers with only light edits',
                 'It counts value the commercial team actually used, not drafts generated.',
                 [('Time to first cited draft', 'from a blank page'), ('Citation support rate', 'sentence ↔ source'), ('Gap recall vs. experts', 'missed gaps are costly'), ('Reviewer edit distance', 'how much was rewritten')],
                 [('Unsupported statements in exported packs', 'target 0'), ('Wrong event-to-activity links', 'blocks release'), ('Reviewer override rate', 'trust signal')]) +
@@ -97,7 +100,7 @@ body = f'''
     </div>
 '''
 
-css = '''
+css = screens2.CSS + '''
 .c-hero { padding-top: clamp(36px, 5vw, 70px); padding-bottom: 40px; }
 .cover { --ink: #1b1a17; --paper: #fbf8f1; position: relative; margin-top: 6px; padding: clamp(26px, 4vw, 48px); border-radius: 6px; background: var(--paper); color: var(--ink); box-shadow: 0 1px 0 rgba(0,0,0,.05), 0 30px 60px -30px rgba(0,0,0,.5); background-image: linear-gradient(90deg, transparent 54px, rgba(214, 90, 60, .25) 54px, rgba(214, 90, 60, .25) 55px, transparent 55px); }
 .cover__top { display: flex; gap: 10px 24px; flex-wrap: wrap; align-items: center; font: 500 11.5px/1 var(--mono); text-transform: uppercase; letter-spacing: .08em; color: #6b665c; padding-left: 40px; }
@@ -159,7 +162,7 @@ css = '''
 .draft .cut span { display: block; margin-top: 4px; font: 500 12px/1.4 var(--mono); color: #c4302b; }
 
 .scr { overflow-x: auto; padding-bottom: 8px; }
-.scr .screen { min-width: 860px; }
+.scr .screen { min-width: 740px; }
 .ex--wide .ex__main { min-width: 0; }
 
 .proc { list-style: none; counter-reset: p; margin-top: 18px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
@@ -198,4 +201,4 @@ css = '''
 
 shell('claims-agent', 'Claims Agent',
       'How I led an AI agent that turns a construction project’s daily records into a cited claim chronology, and shows reviewers where the evidence is thin.',
-      '#ff9e6b', 'Laminar', '', body, css, '')
+      '#ff9e6b', 'Laminar', '', body, css, screens2.JS)

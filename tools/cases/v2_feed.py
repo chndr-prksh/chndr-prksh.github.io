@@ -3,6 +3,7 @@ import json
 from lib import mtree
 from shell import shell, crumbs, sec_head, meta_line
 from c5_trinkerr import feed as feed_phone
+import screens2
 
 POSTS = [
     dict(id='A', who='StockGuru99', rep=.15, txt='🚀 INFY to 2000 by Friday!! Load up NOW before it’s too late', age=3, click=.92, mean=.18, hide=.35, watch=1, tip=1, tick='INFY'),
@@ -107,7 +108,18 @@ body = f'''
 
     <section class="sec">
       <div class="wrap">
-        {sec_head('04 — Experiment readouts', 'What we tested, <em>and what moved</em>', 'Each test had a pre-registered primary metric and guardrails (hide rate, report rate, creator concentration).')}
+        {sec_head('04 — The creator side', 'Give creators a reason to post <em>quality</em>')}
+        <div class="side-by reveal">{screens2.creator_phone()}
+          <div><p><b>Reputation, not likes.</b> A creator’s score comes from how often peers save and discuss their analysis. That score feeds the ranker, so good analysis earns reach.</p>
+          <p><b>Feedback creators can act on.</b> Insights show what drove reach, nudging toward threads and analysis rather than hot takes.</p>
+          <p><b>Result:</b> <span style="color:var(--hue)">+31% creator participation</span>. Switch Week and Month to explore.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec sec--tint">
+      <div class="wrap">
+        {sec_head('05 — Experiment readouts', 'What we tested, <em>and what moved</em>', 'Each test had a pre-registered primary metric and guardrails (hide rate, report rate, creator concentration).')}
         <div class="ros">{ros}</div>
         {mtree('Weekly retained traders who engage meaningfully',
                'It ties the feed to whether traders come back and find value, not just whether they scroll.',
@@ -116,9 +128,9 @@ body = f'''
       </div>
     </section>
 
-    <section class="sec sec--tint">
+    <section class="sec">
       <div class="wrap">
-        {sec_head('05 — Looking back', 'What I’d do <em>differently</em>')}
+        {sec_head('06 — Looking back', 'What I’d do <em>differently</em>')}
         <div class="reflect">
           <div><i>1</i><h4>Long-term holdout from day one</h4><p>Early wins looked bigger because of novelty. A holdout from the first test would have saved several debates.</p></div>
           <div><i>2</i><h4>Compliance in the objective, early</h4><p>Their view of what must never be boosted improved the ranker, not just its safety.</p></div>
@@ -128,7 +140,7 @@ body = f'''
     </section>
 '''
 
-css = '''
+css = screens2.CSS + '''
 .f-hero { padding-top: clamp(40px, 6vw, 80px); }
 .f-hero__grid { display: grid; grid-template-columns: minmax(0, 1.4fr) auto; gap: 50px; align-items: center; }
 .f-hero__phone { transform: rotate(3deg); }
@@ -231,7 +243,7 @@ css = '''
 }
 '''
 
-js = '''
+js = screens2.JS + '''
 (function () {
   var P = ''' + json.dumps(POSTS) + ''';
   var list = document.getElementById('ranked'), cap = document.getElementById('cap');

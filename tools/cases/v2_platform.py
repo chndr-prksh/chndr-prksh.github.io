@@ -2,6 +2,7 @@
 from lib import bar, table, mtree
 from shell import shell, crumbs, sec_head, meta_line
 from c1_platform import builder, policy, evals
+import screens2
 
 S = '../../'
 
@@ -168,6 +169,8 @@ body = f'''
         {sec_head('03 — Anatomy of one run', 'What actually happens when <em>an agent acts</em>',
                   'Security reviewers didn’t want promises. They wanted to see a run. This is the trace of one “delay early-warning” run. Every highlighted row is a control I specified, firing at the moment it matters.')}
         {trace}
+        <div class="shot scroll-x reveal">{screens2.approval_queue()}</div>
+        <p class="shot__cap"><b>Where the escalation lands.</b> Low-confidence and high-impact actions wait here with their evidence and policy checks. Click a row, then Approve or Reject.</p>
         {pillars}
       </div>
     </section>
@@ -211,7 +214,7 @@ body = f'''
     </section>
 '''
 
-css = '''
+css = screens2.CSS + '''
 .hero-p { padding-top: clamp(40px, 6vw, 80px); overflow: hidden; }
 .hero-p::before { content: ""; position: absolute; width: 700px; height: 700px; right: -200px; top: -300px; border-radius: 50%; background: radial-gradient(closest-side, var(--hue), transparent); opacity: .16; filter: blur(30px); pointer-events: none; }
 .h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(42px, 6.6vw, 88px); line-height: .98; letter-spacing: -0.035em; max-width: 15ch; }
@@ -291,7 +294,7 @@ css = '''
 @media (max-width: 600px) { .asks__wall { grid-template-columns: 1fr; } .road { grid-template-columns: 1fr; } }
 '''
 
-js = '''
+js = screens2.JS + '''
 (function () {
   var stage = document.querySelector('.stage');
   if (!stage) return;

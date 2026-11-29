@@ -16,10 +16,71 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../../styles.css?v=12">
-  <link rel="stylesheet" href="../../case.css?v=12">
-  <link rel="stylesheet" href="../../cs2.css?v=12">
+  <link rel="stylesheet" href="../../styles.css?v=13">
+  <link rel="stylesheet" href="../../case.css?v=13">
+  <link rel="stylesheet" href="../../cs2.css?v=13">
   <style>
+.vi .s-tbl td { padding: 11px 14px; }
+.vi .mic { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--a-brand-soft); font-size: 13px; }
+.audio { display: grid; grid-template-columns: 30px 1fr auto; gap: 10px; align-items: center; padding: 8px 10px; border-radius: 10px; background: var(--a-bg); box-shadow: 0 0 0 .5px var(--a-line); }
+.audio .play { width: 28px; height: 28px; border-radius: 50%; background: var(--a-brand); position: relative; cursor: pointer; }
+.audio .play::after { content: ""; position: absolute; left: 11px; top: 8px; border-left: 9px solid #fff; border-top: 6px solid transparent; border-bottom: 6px solid transparent; }
+.audio.on .play::after { left: 9px; top: 9px; width: 3px; height: 10px; border: 0; background: #fff; box-shadow: 6px 0 0 #fff; }
+.audio .aw { display: flex; align-items: center; gap: 2px; height: 26px; }
+.audio .aw i { flex: 1; border-radius: 2px; background: var(--a-faint); opacity: .55; }
+.audio.on .aw i { background: var(--a-brand); opacity: 1; animation: pw 1s ease-in-out infinite; }
+.preview .s-app { grid-template-columns: 130px minmax(0, 1fr); min-height: 460px; }
+.pv-side { align-items: center; gap: 10px; padding-top: 16px; }
+.pv-side a { flex-direction: column; gap: 6px; font-size: 11px; color: var(--a-muted); padding: 6px; width: 100%; }
+.pv-side a::before { display: none; }
+.pv-side .thumb { width: 62px; height: 80px; background: #fff; border-radius: 3px; box-shadow: 0 1px 3px rgba(0,0,0,.25); display: grid; gap: 4px; padding: 10px 8px; align-content: start; }
+.pv-side .thumb i { height: 3px; border-radius: 2px; background: #d7d7dc; }
+.pv-side .thumb i:first-child { width: 70%; background: #b4b4bb; }
+.pv-side a.on { background: transparent; color: var(--a-text); }
+.pv-side a.on .thumb { box-shadow: 0 0 0 3px var(--a-brand); }
+.pv-main { background: var(--a-bg3); padding: 22px; display: flex; flex-direction: column; gap: 14px; }
+.pg { background: #fff; color: #1d1d1f; border-radius: 2px; box-shadow: 0 2px 10px rgba(0,0,0,.18); padding: 28px 30px; min-height: 340px; font-family: "Iowan Old Style", "Fraunces", Georgia, serif; }
+.pg-k { font: 600 10.5px/1 -apple-system, sans-serif; text-transform: uppercase; letter-spacing: .08em; color: #b9462c; }
+.pg h3 { margin: 12px 0 6px; font-size: 24px; font-weight: 500; line-height: 1.15; }
+.pg-s { color: #6e6e73; font-size: 14px; }
+.pg-meta { margin: 24px 0; display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid #e5e5ea; border-bottom: 1px solid #e5e5ea; }
+.pg-meta div { padding: 12px 8px; font-size: 22px; }
+.pg-meta small { display: block; font: 500 10px/1.2 -apple-system, sans-serif; color: #8e8e93; margin-bottom: 4px; }
+.pg-f { font: 400 11.5px/1.4 -apple-system, sans-serif; color: #8e8e93; }
+.pg-t { width: 100%; border-collapse: collapse; margin-top: 12px; font: 400 12.5px/1.4 -apple-system, sans-serif; }
+.pg-t th { text-align: left; font-weight: 600; color: #6e6e73; border-bottom: 1px solid #d1d1d6; padding: 6px 4px; font-size: 11px; }
+.pg-t td { border-bottom: 1px solid #ececf0; padding: 7px 4px; }
+.pg-t tr.gap td { color: #d70015; background: rgba(255,59,48,.06); }
+.pg-t .s-cite { background: rgba(0,122,255,.12); color: #007aff; }
+.pg-ph { margin-top: 14px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.pg-ph i { display: block; height: 110px; border-radius: 2px; background: linear-gradient(160deg, #9aa3a8, #6b7378 60%, #b5a78c); }
+.pg-ph i.b { background: linear-gradient(160deg, #8a96a3, #4f5d6b 55%, #c9a26a); }
+.pg-ph i.c { background: linear-gradient(160deg, #a7b0b8, #77828c 50%, #d8c3a0); }
+.pg-ph small { display: block; margin-top: 6px; font: 400 10.5px/1.3 -apple-system, sans-serif; color: #6e6e73; }
+.pg-src { margin-top: 12px; display: grid; gap: 7px; font: 400 12.5px/1.4 -apple-system, sans-serif; list-style: none; padding: 0; }
+.pg-src b { display: inline-block; width: 86px; color: #007aff; font-weight: 600; }
+.pv-bar { display: flex; align-items: center; gap: 12px; }
+.rep { display: flex; align-items: center; gap: 12px; }
+.ring { width: 66px; height: 66px; border-radius: 50%; display: grid; place-items: center; text-align: center; background: conic-gradient(#ff9f0a 0 92%, var(--a-fill) 0); position: relative; flex: none; }
+.ring::before { content: ""; position: absolute; inset: 6px; border-radius: 50%; background: var(--a-bg); }
+.ring b, .ring small { position: relative; }
+.ring b { font-size: 19px; line-height: 1; display: block; }
+.ring small { font-size: 8.5px; color: var(--a-muted); }
+.rep-t b { display: block; font-size: 14px; }
+.rep-t span { font-size: 11px; color: var(--a-muted); }
+.cbars { display: flex; align-items: flex-end; gap: 5px; height: 64px; margin-top: 8px; }
+.cbars i { flex: 1; border-radius: 4px 4px 2px 2px; background: linear-gradient(180deg, #ff9f0a, #ff7a00); transition: height .4s; }
+.shot { margin-top: 22px; }
+.shot__cap { margin-top: 12px; font-size: 13.5px; color: var(--faint); }
+.shot__cap b { color: var(--muted); font-weight: 600; }
+.scroll-x { overflow-x: auto; padding-bottom: 10px; }
+.scroll-x > .screen { min-width: 860px; }
+.side-by { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 34px; align-items: center; }
+.side-by p { font-size: 16px; line-height: 1.65; color: var(--muted); }
+.side-by p + p { margin-top: 12px; }
+.side-by b { color: var(--text); }
+@media (max-width: 900px) { .side-by { grid-template-columns: 1fr; } .side-by .phone { justify-self: center; } }
+
 .v-hero { padding-top: clamp(40px, 6vw, 80px); }
 .h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(40px, 6vw, 80px); line-height: 1; letter-spacing: -0.035em; max-width: 16ch; }
 .h1 em { font-style: italic; color: var(--hue); }
@@ -197,7 +258,54 @@
 
     <section class="sec sec--tint">
       <div class="wrap">
-        <div class="sec-head reveal"><p class="ch-num">03 — Where it runs</p><h2>The data boundary <em>is the product</em></h2><p class="sec-lede">For nuclear and data-centre programmes, the question wasn’t “how accurate is it?” but “where does the audio go?”. So I specified the whole pipeline to fit on one server inside their network, and made that the standard package.</p></div>
+        <div class="sec-head reveal"><p class="ch-num">03 — Where it lands</p><h2>In the office, it’s <em>just a better issue</em></h2><p class="sec-lede">Voice-captured issues arrive in the same tracker as everything else, structured, assigned and with the recording and transcript attached. Click an issue, then press play.</p></div>
+        <div class="scroll-x reveal"><div class="screen"><div class="s-bar"><span class="lights"><i></i><i></i><i></i></span><span class="url">Issue Tracker — Riverside Data Hall</span></div>
+  <div class="s-app wide-side vi">
+    <div class="s-side"><div class="org"><i></i>Issue Tracker</div><a class="on">Inbox</a><a>Assigned to me</a><a>Overdue</a><span class="grp">Filters</span><a>Captured by voice</a><a>Fire stopping</a><a>Safety</a></div>
+    <div class="s-main" style="padding:12px 0 0">
+      <div class="s-head" style="padding:0 14px"><div><h6>Inbox</h6><p>Today · 9 new · 6 captured by voice</p></div><div class="s-seg"><span class="on">All</span><span>Voice</span></div></div>
+      <table class="s-tbl"><tbody><tr data-swap="0" class="sel"><td><span class="mic">🎙</span></td><td><b>Missing fire stopping at cable tray penetration</b><br><span class="s-faint">ISS-231 · L3 · C4 · Riser 2</span></td><td><span class="s-pill bad">High</span></td></tr><tr data-swap="1"><td><span class="mic">🎙</span></td><td><b>Damaged insulation on chilled-water pipe</b><br><span class="s-faint">ISS-229 · L2 · Plant room</span></td><td><span class="s-pill warn">Medium</span></td></tr><tr data-swap="2"><td><span class="mic">🎙</span></td><td><b>Unsecured cable drums at loading bay</b><br><span class="s-faint">ISS-226 · Ground · Loading bay</span></td><td><span class="s-pill bad">High</span></td></tr></tbody></table>
+    </div>
+    <div class="s-panel" data-swap-target><div class="s-row"><span class="s-pill brand sdot">Filed by voice · on-prem</span><span class="s-faint">ISS-231</span></div>
+      <h6 style="margin:2px 0 0;font-size:15px;font-weight:700;letter-spacing:-.01em">Missing fire stopping at cable tray penetration</h6>
+      <div class="audio"><span class="play" role="button" aria-label="Play recording"></span><div class="aw"><i style="height:30%"></i><i style="height:60%"></i><i style="height:45%"></i><i style="height:80%"></i><i style="height:55%"></i><i style="height:90%"></i><i style="height:40%"></i><i style="height:70%"></i><i style="height:35%"></i><i style="height:65%"></i><i style="height:50%"></i><i style="height:85%"></i><i style="height:45%"></i><i style="height:60%"></i><i style="height:30%"></i><i style="height:75%"></i><i style="height:55%"></i><i style="height:40%"></i><i style="height:65%"></i><i style="height:35%"></i><i style="height:50%"></i><i style="height:70%"></i><i style="height:45%"></i><i style="height:30%"></i></div><span class="s-faint">0:11</span></div>
+      <div class="s-card" style="font-size:12px;line-height:1.55"><span class="s-lbl">Transcript</span>“Fire stopping missing around the cable tray penetration, level three, gridline C4, riser two side. Looks like the drylining crew skipped it. Needs fixing before the inspection Friday.”</div>
+      <div class="s-grid2">
+        <div class="s-card"><span class="s-lbl">Location</span>L3 · C4 · Riser 2</div><div class="s-card"><span class="s-lbl">Category</span>Fire stopping</div>
+        <div class="s-card"><span class="s-lbl">Responsible</span>Northside Drylining Ltd</div><div class="s-card"><span class="s-lbl">Priority · due</span>High · Thu</div>
+      </div>
+      <div class="s-row s-faint" style="font-size:11px"><span>Captured by J. Okafor · confirmed on phone</span><span>Audio stayed on site ✓</span></div></div>
+  </div><template data-for="0"><div class="s-row"><span class="s-pill brand sdot">Filed by voice · on-prem</span><span class="s-faint">ISS-231</span></div>
+      <h6 style="margin:2px 0 0;font-size:15px;font-weight:700;letter-spacing:-.01em">Missing fire stopping at cable tray penetration</h6>
+      <div class="audio"><span class="play" role="button" aria-label="Play recording"></span><div class="aw"><i style="height:30%"></i><i style="height:60%"></i><i style="height:45%"></i><i style="height:80%"></i><i style="height:55%"></i><i style="height:90%"></i><i style="height:40%"></i><i style="height:70%"></i><i style="height:35%"></i><i style="height:65%"></i><i style="height:50%"></i><i style="height:85%"></i><i style="height:45%"></i><i style="height:60%"></i><i style="height:30%"></i><i style="height:75%"></i><i style="height:55%"></i><i style="height:40%"></i><i style="height:65%"></i><i style="height:35%"></i><i style="height:50%"></i><i style="height:70%"></i><i style="height:45%"></i><i style="height:30%"></i></div><span class="s-faint">0:11</span></div>
+      <div class="s-card" style="font-size:12px;line-height:1.55"><span class="s-lbl">Transcript</span>“Fire stopping missing around the cable tray penetration, level three, gridline C4, riser two side. Looks like the drylining crew skipped it. Needs fixing before the inspection Friday.”</div>
+      <div class="s-grid2">
+        <div class="s-card"><span class="s-lbl">Location</span>L3 · C4 · Riser 2</div><div class="s-card"><span class="s-lbl">Category</span>Fire stopping</div>
+        <div class="s-card"><span class="s-lbl">Responsible</span>Northside Drylining Ltd</div><div class="s-card"><span class="s-lbl">Priority · due</span>High · Thu</div>
+      </div>
+      <div class="s-row s-faint" style="font-size:11px"><span>Captured by J. Okafor · confirmed on phone</span><span>Audio stayed on site ✓</span></div></template><template data-for="1"><div class="s-row"><span class="s-pill brand sdot">Filed by voice · on-prem</span><span class="s-faint">ISS-229</span></div>
+      <h6 style="margin:2px 0 0;font-size:15px;font-weight:700;letter-spacing:-.01em">Damaged insulation on chilled-water pipe</h6>
+      <div class="audio"><span class="play" role="button" aria-label="Play recording"></span><div class="aw"><i style="height:30%"></i><i style="height:60%"></i><i style="height:45%"></i><i style="height:80%"></i><i style="height:55%"></i><i style="height:90%"></i><i style="height:40%"></i><i style="height:70%"></i><i style="height:35%"></i><i style="height:65%"></i><i style="height:50%"></i><i style="height:85%"></i><i style="height:45%"></i><i style="height:60%"></i><i style="height:30%"></i><i style="height:75%"></i><i style="height:55%"></i><i style="height:40%"></i><i style="height:65%"></i><i style="height:35%"></i><i style="height:50%"></i><i style="height:70%"></i><i style="height:45%"></i><i style="height:30%"></i></div><span class="s-faint">0:08</span></div>
+      <div class="s-card" style="font-size:12px;line-height:1.55"><span class="s-lbl">Transcript</span>“Chilled water pipe in the level two plant room, insulation’s torn about a metre, near the second valve. Coolair to sort it before handover.”</div>
+      <div class="s-grid2">
+        <div class="s-card"><span class="s-lbl">Location</span>L2 · Plant room</div><div class="s-card"><span class="s-lbl">Category</span>Mechanical</div>
+        <div class="s-card"><span class="s-lbl">Responsible</span>Coolair Services</div><div class="s-card"><span class="s-lbl">Priority · due</span>Medium · Mon</div>
+      </div>
+      <div class="s-row s-faint" style="font-size:11px"><span>Captured by S. Patel · confirmed on phone</span><span>Audio stayed on site ✓</span></div></template><template data-for="2"><div class="s-row"><span class="s-pill brand sdot">Filed by voice · on-prem</span><span class="s-faint">ISS-226</span></div>
+      <h6 style="margin:2px 0 0;font-size:15px;font-weight:700;letter-spacing:-.01em">Unsecured cable drums at loading bay</h6>
+      <div class="audio"><span class="play" role="button" aria-label="Play recording"></span><div class="aw"><i style="height:30%"></i><i style="height:60%"></i><i style="height:45%"></i><i style="height:80%"></i><i style="height:55%"></i><i style="height:90%"></i><i style="height:40%"></i><i style="height:70%"></i><i style="height:35%"></i><i style="height:65%"></i><i style="height:50%"></i><i style="height:85%"></i><i style="height:45%"></i><i style="height:60%"></i><i style="height:30%"></i><i style="height:75%"></i><i style="height:55%"></i><i style="height:40%"></i><i style="height:65%"></i><i style="height:35%"></i><i style="height:50%"></i><i style="height:70%"></i><i style="height:45%"></i><i style="height:30%"></i></div><span class="s-faint">0:06</span></div>
+      <div class="s-card" style="font-size:12px;line-height:1.55"><span class="s-lbl">Transcript</span>“Three cable drums at the loading bay not chocked, on the slope. Brightline need to secure them today.”</div>
+      <div class="s-grid2">
+        <div class="s-card"><span class="s-lbl">Location</span>Ground · Loading bay</div><div class="s-card"><span class="s-lbl">Category</span>Safety</div>
+        <div class="s-card"><span class="s-lbl">Responsible</span>Brightline Electrical</div><div class="s-card"><span class="s-lbl">Priority · due</span>High · Today</div>
+      </div>
+      <div class="s-row s-faint" style="font-size:11px"><span>Captured by M. Lewis · confirmed on phone</span><span>Audio stayed on site ✓</span></div></template></div></div>
+      </div>
+    </section>
+
+    <section class="sec">
+      <div class="wrap">
+        <div class="sec-head reveal"><p class="ch-num">04 — Where it runs</p><h2>The data boundary <em>is the product</em></h2><p class="sec-lede">For nuclear and data-centre programmes, the question wasn’t “how accurate is it?” but “where does the audio go?”. So I specified the whole pipeline to fit on one server inside their network, and made that the standard package.</p></div>
         <div class="bmap">
   <div class="bmap__net">
     <span class="bmap__tag">Customer network · nothing crosses this line</span>
@@ -222,9 +330,9 @@
       </div>
     </section>
 
-    <section class="sec">
+    <section class="sec sec--tint">
       <div class="wrap">
-        <div class="sec-head reveal"><p class="ch-num">04 — Quality</p><h2>Measured on <em>site audio</em>, not benchmarks</h2></div>
+        <div class="sec-head reveal"><p class="ch-num">05 — Quality</p><h2>Measured on <em>site audio</em>, not benchmarks</h2></div>
         <div class="evalstack"><div><i>L1</i><b>Site audio golden set</b><p>Real recordings grouped by noise level, accent and trade, with expert transcripts and expected fields.</p><span class="when">before release</span></div><div><i>L2</i><b>Error rate on site terms</b><p>Gridlines, tags and trade names scored separately, because that’s where generic models fail.</p><span class="when">every model change</span></div><div><i>L3</i><b>Field-level accuracy</b><p>Exact match per field, plus whether low confidence was correctly flagged.</p><span class="when">every model change</span></div><div><i>L4</i><b>Target-hardware performance</b><p>p95 latency and throughput on the customer’s reference server.</p><span class="when">per release</span></div><div><i>L5</i><b>Edits on confirm</b><p>Which fields people correct, recorded on-prem without audio.</p><span class="when">production</span></div></div>
         <div class="mtree">
             <div class="ns"><h5>North star</h5><p>Voice captures submitted without re-typing</p><small>It measures captures that became a correct record, not microphone taps.</small></div>
@@ -234,9 +342,9 @@
       </div>
     </section>
 
-    <section class="sec sec--tint">
+    <section class="sec">
       <div class="wrap">
-        <div class="sec-head reveal"><p class="ch-num">05 — Looking back</p><h2>What I’d do <em>differently</em></h2></div>
+        <div class="sec-head reveal"><p class="ch-num">06 — Looking back</p><h2>What I’d do <em>differently</em></h2></div>
         <div class="reflect">
           <div><i>1</i><h4>Record site audio before picking a model</h4><p>Benchmarks misled us early. A small set of real site recordings told us more than any leaderboard.</p></div>
           <div><i>2</i><h4>The server is part of the product</h4><p>Install time, monitoring and updates on customer hardware mattered as much as accuracy. I’d spec them from day one.</p></div>
@@ -260,8 +368,12 @@
       <a href="../../">Home ↑</a>
     </div>
   </footer>
-  <script src="../../case.js?v=12" defer></script>
+  <script src="../../case.js?v=13" defer></script>
   <script>
+document.addEventListener('click', function (e) {
+  var p = e.target.closest('.audio .play'); if (p) { p.parentElement.classList.toggle('on'); }
+});
+
 (function () {
   var btns = document.querySelectorAll('.st'), views = document.querySelectorAll('.sv');
   function show(i) {

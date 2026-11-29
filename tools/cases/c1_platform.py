@@ -29,8 +29,8 @@ builder = f'''<div class="screen">{bar('Agent Studio › Agents › Delay early-
     </div>
     <div class="s-panel">
       <div><span class="s-lbl">Step · Create early-warning</span><div class="s-input">Tool: change_tracker.create_notice</div></div>
-      <div><span class="s-lbl">Autonomy</span><div class="s-seg"><span>Suggest</span><span class="on">Approve</span><span>Act</span></div>
-        <p class="s-faint" style="margin-top:6px;font-size:10.5px">Write tools default to “Approve”.</p></div>
+      <div><span class="s-lbl">Autonomy</span><div class="s-seg"><span data-vals='{{"au": "Drafts only. A person does the action."}}'>Suggest</span><span class="on" data-vals='{{"au": "Write tools default to “Approve”."}}'>Approve</span><span data-vals='{{"au": "⚠︎ Acts without review. Needs an admin override."}}'>Act</span></div>
+        <p class="s-faint" data-k="au" style="margin-top:6px;font-size:10.5px">Write tools default to “Approve”.</p></div>
       <div><span class="s-lbl">Escalate below confidence</span><div class="s-row"><div class="s-bar-h" style="flex:1"><i style="width:75%"></i></div><b style="font-size:11.5px">0.75</b></div></div>
       <div><span class="s-lbl">Policies applied</span><div style="display:flex;gap:5px;flex-wrap:wrap"><span class="s-pill brand">No rates to subcontractors</span><span class="s-pill brand">Cite every fact</span><span class="s-pill brand">PII redaction</span></div></div>
       <div class="s-card" style="margin-top:auto"><span class="s-lbl">Release gate</span>
@@ -49,7 +49,8 @@ policy = f'''<div class="screen">{bar('Agent Studio › Policy Studio › Commer
     </div>
     <div class="s-main">
       <div class="s-head"><div><h6>Commercial confidentiality</h6><p>Applies to all agents · owner: Commercial Director</p></div>
-        <div class="s-seg"><span>Shadow</span><span class="on">Enforce</span></div></div>
+        <div class="s-seg"><span data-vals='{{"pm": "<span class=\"s-pill warn sdot\">Shadow mode · logging only</span>"}}'>Shadow</span><span class="on" data-vals='{{"pm": "<span class=\"s-pill ok sdot\">Enforcing · all agents</span>"}}'>Enforce</span></div></div>
+      <div data-k="pm" style="margin:-6px 0 10px"><span class="s-pill ok sdot">Enforcing · all agents</span></div>
       <div class="s-grid2">
         <div class="s-card"><span class="s-lbl">Policy, in plain language</span>
           <p style="font-size:12.5px;line-height:1.55">Commercial rates, margins and contract values must never be shown to anyone with a <b>Subcontractor</b> role — redact them and tell the user why.</p></div>
@@ -77,12 +78,12 @@ dots = ''.join(f'<circle cx="{i * 100 / 9:.1f}%" cy="{100 - (p - 60) * 2.5:.1f}%
 evals = f'''<div class="screen">{bar('Agent Studio › Monitoring')}
   <div class="s-app no-side">
     <div class="s-main">
-      <div class="s-head"><div><h6>Quality &amp; cost · all agents</h6><p>Production · last 30 days · 100+ tenants</p></div><div class="s-seg"><span>7d</span><span class="on">30d</span><span>90d</span></div></div>
+      <div class="s-head"><div><h6>Quality &amp; cost · all agents</h6><p data-k="rng">Production · last 30 days · 100+ tenants</p></div><div class="s-seg"><span data-vals='{{"tc": "84%", "aa": "86%", "jh": "0.90", "cpt": "$0.04", "rng": "Production · last 7 days · 100+ tenants"}}'>7d</span><span class="on" data-vals='{{"tc": "82%", "aa": "84%", "jh": "0.89", "cpt": "$0.04", "rng": "Production · last 30 days · 100+ tenants"}}'>30d</span><span data-vals='{{"tc": "79%", "aa": "78%", "jh": "0.86", "cpt": "$0.05", "rng": "Production · last 90 days · 100+ tenants"}}'>90d</span></div></div>
       <div class="s-grid4">
-        <div class="s-card s-kpi"><span class="s-lbl">Task completion</span><b>82%</b><span class="d up">SLO ≥ 80%</span></div>
-        <div class="s-card s-kpi"><span class="s-lbl">Answer acceptance</span><b>84%</b><span class="d up">from 61%</span></div>
-        <div class="s-card s-kpi"><span class="s-lbl">Judge ↔ human</span><b>0.89</b><span class="s-faint">agreement</span></div>
-        <div class="s-card s-kpi"><span class="s-lbl">Cost / task</span><b>$0.04</b><span class="d up">SLO ≤ $0.05</span></div>
+        <div class="s-card s-kpi"><span class="s-lbl">Task completion</span><b data-k="tc">82%</b><span class="d up">SLO ≥ 80%</span></div>
+        <div class="s-card s-kpi"><span class="s-lbl">Answer acceptance</span><b data-k="aa">84%</b><span class="d up">from 61%</span></div>
+        <div class="s-card s-kpi"><span class="s-lbl">Judge ↔ human</span><b data-k="jh">0.89</b><span class="s-faint">agreement</span></div>
+        <div class="s-card s-kpi"><span class="s-lbl">Cost / task</span><b data-k="cpt">$0.04</b><span class="d up">SLO ≤ $0.05</span></div>
       </div>
       <div class="s-card" style="margin-top:8px"><div class="s-row"><span class="s-lbl" style="margin:0">Golden-set pass rate by release</span><span class="s-faint" style="font-size:10.5px">— — gate 80%</span></div>
         <div class="s-spark" style="margin-top:8px"><svg viewBox="0 0 100 100" preserveAspectRatio="none">
