@@ -5,16 +5,7 @@
 
   document.getElementById('year').textContent = new Date().getFullYear();
 
-  /* Theme toggle */
-  var themeBtn = document.getElementById('themeToggle');
-  function currentTheme() {
-    return root.dataset.theme || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
-  }
-  themeBtn.addEventListener('click', function () {
-    var next = currentTheme() === 'dark' ? 'light' : 'dark';
-    root.dataset.theme = next;
-    localStorage.setItem('theme', next);
-  });
+  localStorage.removeItem('theme');
 
   /* Nav: scrolled state + mobile menu */
   var nav = document.getElementById('nav');

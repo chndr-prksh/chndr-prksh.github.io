@@ -5,14 +5,7 @@
   var y = document.getElementById('year');
   if (y) y.textContent = new Date().getFullYear();
 
-  /* Theme */
-  var themeBtn = document.getElementById('themeToggle');
-  themeBtn.addEventListener('click', function () {
-    var cur = root.dataset.theme || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
-    var next = cur === 'dark' ? 'light' : 'dark';
-    root.dataset.theme = next;
-    localStorage.setItem('theme', next);
-  });
+  localStorage.removeItem('theme');
 
   /* Nav + mobile menu */
   var nav = document.getElementById('nav');

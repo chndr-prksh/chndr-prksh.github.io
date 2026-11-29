@@ -2,7 +2,7 @@
 import os
 from lib import SITE, CASES, BLURB, LOGO, ICON_SUN, ICON_MOON
 
-V = '13'
+V = '14'
 
 
 def shell(slug, title, desc, hue, company, crumb, body, css='', js='', body_class=''):
@@ -16,8 +16,8 @@ def shell(slug, title, desc, hue, company, crumb, body, css='', js='', body_clas
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>{title} · Case study · Chandra Prakash</title>
   <meta name="description" content="{desc}">
-  <meta name="theme-color" content="#0b0c10" media="(prefers-color-scheme: dark)">
-  <meta name="theme-color" content="#f6f4ef" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0b0c10">
+  <meta name="color-scheme" content="dark">
   <meta property="og:title" content="{title} — a case study by Chandra Prakash">
   <meta property="og:description" content="{desc}">
   <meta property="og:type" content="article">
@@ -31,7 +31,6 @@ def shell(slug, title, desc, hue, company, crumb, body, css='', js='', body_clas
   <link rel="stylesheet" href="../../case.css?v={V}">
   <link rel="stylesheet" href="../../cs2.css?v={V}">
   <style>{css}</style>
-  <script>(function () {{ var t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; }})();</script>
 </head>
 <body class="{body_class}" style="--hue:{hue}">
   <a class="skip" href="#main">Skip to content</a>
@@ -49,7 +48,6 @@ def shell(slug, title, desc, hue, company, crumb, body, css='', js='', body_clas
         <a href="../../#contact">Contact</a>
       </nav>
       <div class="nav__actions">
-        <button class="icon-btn" id="themeToggle" aria-label="Toggle color theme">{ICON_SUN}{ICON_MOON}</button>
         <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks"><span></span><span></span></button>
       </div>
     </div>

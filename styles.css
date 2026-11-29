@@ -26,45 +26,7 @@
   color-scheme: dark;
 }
 
-:root[data-theme="light"] {
-  --bg: #f6f4ef;
-  --bg-2: #eeebe3;
-  --surface: rgba(20, 20, 30, 0.03);
-  --surface-2: rgba(20, 20, 30, 0.06);
-  --line: rgba(20, 20, 30, 0.1);
-  --line-2: rgba(20, 20, 30, 0.2);
-  --text: #15161a;
-  --muted: #5b5d66;
-  --faint: #8a8c94;
-  --accent: #4d7c0f;
-  --accent-2: #5b4bdb;
-  --accent-3: #d9612b;
-  --accent-ink: #ffffff;
-  --glow: rgba(77, 124, 15, 0.12);
-  --shadow: 0 30px 60px -35px rgba(30, 30, 40, 0.35);
-  color-scheme: light;
-}
 
-@media (prefers-color-scheme: light) {
-  :root:not([data-theme]) {
-    --bg: #f6f4ef;
-    --bg-2: #eeebe3;
-    --surface: rgba(20, 20, 30, 0.03);
-    --surface-2: rgba(20, 20, 30, 0.06);
-    --line: rgba(20, 20, 30, 0.1);
-    --line-2: rgba(20, 20, 30, 0.2);
-    --text: #15161a;
-    --muted: #5b5d66;
-    --faint: #8a8c94;
-    --accent: #4d7c0f;
-    --accent-2: #5b4bdb;
-    --accent-3: #d9612b;
-    --accent-ink: #ffffff;
-    --glow: rgba(77, 124, 15, 0.12);
-    --shadow: 0 30px 60px -35px rgba(30, 30, 40, 0.35);
-    color-scheme: light;
-  }
-}
 
 /* ---------- Base ---------- */
 *, *::before, *::after { box-sizing: border-box; }
@@ -132,12 +94,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .icon-btn:hover { border-color: var(--line-2); background: var(--surface-2); }
 .icon-btn svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
 .i-moon { display: none; }
-:root[data-theme="light"] .i-sun { display: none; }
-:root[data-theme="light"] .i-moon { display: block; }
-@media (prefers-color-scheme: light) {
-  :root:not([data-theme]) .i-sun { display: none; }
-  :root:not([data-theme]) .i-moon { display: block; }
-}
+
 .menu-btn { display: none; position: relative; }
 .menu-btn span {
   position: absolute; left: 11px; right: 11px; height: 1.6px; background: currentColor; border-radius: 2px;
@@ -172,8 +129,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .b1 { width: 46vmax; height: 46vmax; background: var(--accent-2); top: -18vmax; right: -12vmax; animation: float1 22s ease-in-out infinite; }
 .b2 { width: 34vmax; height: 34vmax; background: var(--accent); bottom: -14vmax; left: -10vmax; opacity: .28; animation: float2 26s ease-in-out infinite; }
 .b3 { width: 22vmax; height: 22vmax; background: var(--accent-3); top: 30%; left: 45%; opacity: .25; animation: float3 30s ease-in-out infinite; }
-:root[data-theme="light"] .blob { opacity: .22; }
-@media (prefers-color-scheme: light) { :root:not([data-theme]) .blob { opacity: .22; } }
+
 .grid-lines {
   position: absolute; inset: 0;
   background-image:
@@ -705,7 +661,7 @@ kbd { font: 500 12px/1 var(--mono); padding: 3px 7px; border-radius: 6px; border
 .edu-card__yr { font: 500 12px/1 var(--mono); color: var(--accent); text-transform: uppercase; letter-spacing: .06em; }
 /* dark mode: put transparent logos on a soft light plate so dark marks stay legible */
 :root[data-theme="dark"] .edu-card__logo, :root:not([data-theme]) .edu-card__logo { background: #f4f2ec; border-radius: 14px; padding: 8px 12px; height: 72px; align-self: flex-start; }
-@media (prefers-color-scheme: light) { :root:not([data-theme]) .edu-card__logo { background: transparent; padding: 0; height: 60px; } }
+
 
 @media (max-width: 1000px) {
   .card--feature { grid-column: span 3; }
@@ -835,3 +791,20 @@ kbd { font: 500 12px/1 var(--mono); padding: 3px 7px; border-radius: 6px; border
 .mv-trace i::after { content: none; }
 .mv-trace .tk { position: relative; height: 10px; border-radius: 3px; background: repeating-linear-gradient(90deg, var(--line) 0 1px, transparent 1px 25%); }
 .mv-trace s { position: absolute; top: 0; bottom: 0; height: auto; margin: 0; max-width: none; border-radius: 3px; }
+
+/* ================= v6: dark only — logos as light marks on dark glass ================= */
+.stack li, .stack:hover li, .logo-tile {
+  background: linear-gradient(180deg, rgba(255,255,255,.075), rgba(255,255,255,.025));
+  border: 1px solid var(--line-2); box-shadow: inset 0 1px 0 rgba(255,255,255,.06), 0 10px 24px -16px rgba(0,0,0,.8);
+}
+.stack li img, .stack li.pad img { object-fit: contain; padding: 8px; border-radius: 0; }
+.stack li img[src*="inveskia"] { padding: 4px; }
+.logo-tile img { padding: 9px; object-fit: contain; }
+.logo-tile img[src*="inveskia"] { padding: 5px; }
+.edu-card__logo { background: transparent !important; padding: 0 !important; height: 58px !important; border-radius: 0 !important; }
+.edu-card__logo img { max-width: 170px; }
+.dk { background: var(--bg-2); backdrop-filter: none; -webkit-backdrop-filter: none; }
+.dk[data-pos="1"], .dk[data-pos="2"] { background: #15171c; }
+.stack li:has(img[src*="isb"]), .stack li:has(img[src*="inveskia"]) { width: 70px; }
+.stack li img[src*="isb"], .stack li img[src*="inveskia"] { padding: 10px 9px; }
+.logo-tile:has(img[src*="inveskia"]) { width: 76px; }
