@@ -6,7 +6,7 @@ from c1_platform import builder
 from c4_voice import phone2
 from c5_trinkerr import feed as feed_phone
 
-V = '34'
+V = '36'
 
 def strip_live(html):  # tile art is decorative: no templates, no nested links
     html = re.sub(r'<template[\s\S]*?</template>', '', html)
@@ -132,6 +132,7 @@ def cm_items(hidden=False):
 cm = f'<ul class="cm-group">{cm_items()}</ul><ul class="cm-group" aria-hidden="true">{cm_items(True)}</ul>'
 
 DECK = open(os.path.join(os.path.dirname(__file__), 'parts', 'deck.html')).read().strip().replace(' reveal', '')
+CLIENTS = ''.join((f'<span class="cm-logo" style="--src:url({src});--w:{w}px" role="img" aria-label="{n}" title="{n} · {tag}"></span>' if src else f'<span class="cm-word" title="{n} · {tag}">{n}</span>') for src, n, tag, w in clients)
 html = f'''<!doctype html>
 <html lang="en">
 <head>
@@ -173,12 +174,9 @@ html = f'''<!doctype html>
       <div class="hero-text">
       <div class="eyebrow"><span class="status"></span> Senior AI Product Manager · San Francisco, CA</div>
       <h1>I build AI products <span class="accent">— and the tools behind them.</span></h1>
-      <p class="lede">9+ years shipping 0→1 AI products — agents, multimodal RAG and evals. I also build what I spec.</p>
-      <div class="sub">Building thoughtful AI products for complex real-world problems at
-        <span class="at-chip"><img src="{L}" alt="">Laminar</span></div>
+      <p class="lede">9+ years shipping <strong>0→1 AI/ML products</strong> (agents, multimodal RAG and evals) for complex, real-world problems, most recently at <span class="at-chip"><img src="{L}" alt="">Laminar</span>. I also build what I spec.</p>
       <div class="actions">
         <a class="btn-pill" href="#work">Read case studies ↓</a>
-        <a class="btn-ghost" href="https://www.linkedin.com/in/chndrprksh/" target="_blank" rel="noopener">LinkedIn ↗</a>
         <button class="text-btn" id="aboutToggle" type="button" aria-expanded="false" aria-controls="about">A little about me</button>
       </div>
       <div class="about" id="about" hidden>
@@ -187,11 +185,6 @@ html = f'''<!doctype html>
         <p>I also build what I spec. Evals tooling, on-device voice AI and developer tools all live on my GitHub, because prototypes settle debates faster than documents.</p>
       </div>
       <div class="proof">
-        <div class="pgrp"><span class="plbl">Built AI at</span><ul class="logos">
-          <li data-name="Laminar"><img src="img/logos/laminar-dark.png" alt="Laminar"></li>
-          <li data-name="Trinkerr"><img src="img/logos/trinkerr-dark.svg" alt="Trinkerr"></li>
-          <li class="w" data-name="Inveskia (co-founded)"><img src="img/logos/inveskia-dark.png" alt="Inveskia"></li>
-        </ul></div>
         <div class="pgrp"><span class="plbl">Studied at</span><ul class="logos">
           <li data-name="UW Foster School of Business"><img src="img/edu/uw-dark.svg" alt="University of Washington"></li>
           <li class="w" data-name="Indian School of Business"><img src="img/edu/isb-dark.png" alt="Indian School of Business"></li>
@@ -201,16 +194,19 @@ html = f'''<!doctype html>
       </div>
       {DECK}
       </div>
-      <section class="cm" aria-label="Clients"><p class="cm-label">My AI is used on projects for</p><div class="cm-viewport"><div class="cm-track">{cm}</div></div></section>
-      <dl class="stats">
-        <div><dd>$3M</dd><dt>Incremental ARR from AI tiers</dt></div>
-        <div><dd>61% <span class="ar">→</span> 84%</dd><dt>AI answer acceptance</dt></div>
-        <div><dd>&gt;80%</dd><dt>Agent task completion</dt></div>
-        <div><dd>100+</dd><dt>Enterprise tenants served</dt></div>
-      </dl>
+      <section class="signals-board" aria-label="At a glance">
+        <div class="sb">
+          <div class="sb-c"><span class="sb-k">Experience</span><b>9+ yrs</b><p>0→1 AI/ML and data products · Senior AI PM, ex-founder</p></div>
+          <div class="sb-c"><span class="sb-k">Business impact</span><b>$3M ARR</b><p>from packaged AI tiers I launched</p></div>
+          <div class="sb-c"><span class="sb-k">AI quality</span><b>61→84%</b><p>answer acceptance · &gt;80% agent task completion · ≈0 critical incidents</p></div>
+          <div class="sb-c"><span class="sb-k">Scale</span><b>100+</b><p>enterprise tenants ($10B+ project value) · 1M+ users at Trinkerr</p></div>
+        </div>
+        <div class="sb-row">
+          <div class="sb-dom"><span class="sb-k">Domains</span><span class="chips"><i>Enterprise SaaS</i><i>Construction &amp; infrastructure</i><i>Data centers &amp; nuclear</i><i>Fintech &amp; trading</i></span></div>
+          <div class="sb-cl"><span class="sb-k">AI used on projects for</span><span class="cl-logos">{CLIENTS}</span></div>
+        </div>
+      </section>
     </section>
-
-    <div class="ticker"><span>Agentic AI</span><span>✳</span><span>Evals &amp; guardrails</span><span>✳</span><span>Multimodal RAG</span><span>✳</span><span>Enterprise AI</span></div>
 
     <section class="section" id="work">
       <div class="section-head reveal"><h2>Complexity, made<br>more human.</h2><p class="intro">A selection of AI products I led, across enterprise agents, field operations and consumer fintech. Each case study runs from the first signal to measured impact.</p></div>
